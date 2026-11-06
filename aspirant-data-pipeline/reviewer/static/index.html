@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aspirant — Content Verification & Review Portal</title>
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card-hover: #27354f;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-hover: #0284c7;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    header {
+      background-color: #111827;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo-area { display: flex; align-items: center; gap: 12px; }
+    .logo-icon {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--primary), #2563eb);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: bold; font-size: 18px; color: #fff;
+    }
+    .badge {
+      font-size: 11px; padding: 3px 8px; border-radius: 12px;
+      font-weight: 600; text-transform: uppercase;
+    }
+    .badge-pending { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+    .badge-approved { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
+    .badge-review { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+    .layout {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      flex: 1;
+      overflow: hidden;
+    }
+    .sidebar {
+      background: #111827;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .sidebar-header {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+    .pill {
+      background: var(--bg-card); border: 1px solid var(--border);
+      color: var(--text-muted); font-size: 11px; font-weight: 600;
+      padding: 4px 10px; border-radius: 14px; cursor: pointer;
+    }
+    .pill.active { background: var(--primary); color: #000; border-color: var(--primary); }
+    .q-list { flex: 1; overflow-y: auto; padding: 12px; }
+    .q-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 8px; padding: 12px; margin-bottom: 8px; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .q-card:hover { background: var(--bg-card-hover); }
+    .q-card.selected { border-color: var(--primary); background: #1e293b; }
+    .editor-pane {
+      display: flex; flex-direction: column; overflow-y: auto; padding: 24px;
+    }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 20px; margin-bottom: 20px;
+    }
+    .card-title {
+      font-size: 13px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--primary); margin-bottom: 12px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
+    input, textarea, select {
+      width: 100%; background: #0b0f19; border: 1px solid var(--border);
+      border-radius: 6px; padding: 10px 12px; color: var(--text);
+      font-family: inherit; font-size: 13px; margin-bottom: 14px;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none; border-color: var(--primary);
+    }
+    .option-row {
+      display: grid; grid-template-columns: 36px 1fr 1fr 40px; gap: 10px;
+      align-items: center; margin-bottom: 10px;
+    }
+    .opt-circle {
+      width: 32px; height: 32px; border-radius: 50%; background: #0b0f19;
+      border: 1px solid var(--border); display: flex; align-items: center;
+      justify-content: center; font-weight: bold; font-size: 13px; color: var(--primary);
+    }
+    .btn {
+      padding: 8px 16px; border-radius: 6px; font-weight: 600; font-size: 13px;
+      cursor: pointer; border: none; display: inline-flex; align-items: center; gap: 6px;
+      transition: opacity 0.15s ease;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-approve { background: var(--success); color: #fff; }
+    .btn-review { background: var(--warning); color: #000; }
+    .btn-reject { background: var(--danger); color: #fff; }
+    .btn-save { background: var(--primary); color: #000; }
+    .btn-export { background: #6366f1; color: #fff; }
+    .action-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 24px; background: #111827; border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-area">
+      <div class="logo-icon">A</div>
+      <div>
+        <h1 style="font-size: 17px; font-weight: 700;">Aspirant Verification Portal</h1>
+        <p style="font-size: 11px; color: var(--text-muted);">Step 1: Content Cleaning, Topic Reclassification & Approval</p>
+      </div>
+    </div>
+    <div style="display: flex; gap: 10px;">
+      <button class="btn btn-export" onclick="exportVerified()">
+        📥 Export Approved to Supabase
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Left Sidebar: Question List -->
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span style="font-size: 13px; font-weight: 700;">Question Queue (<span id="total-count">0</span>)</span>
+        </div>
+        <div class="filter-pills">
+          <div class="pill active" onclick="setFilter('all', this)">All</div>
+          <div class="pill" onclick="setFilter('pending_review', this)">Pending</div>
+          <div class="pill" onclick="setFilter('needs_manual_review', this)">Needs Review</div>
+          <div class="pill" onclick="setFilter('approved', this)">Approved</div>
+        </div>
+      </div>
+      <div class="q-list" id="q-list-container">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+
+    <!-- Right Pane: Active Question Editor -->
+    <div class="editor-pane" id="editor-container">
+      <div style="text-align: center; color: var(--text-muted); margin-top: 100px;">
+        Loading questions from database pipeline...
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let questions = [];
+    let syllabus = {};
+    let selectedQ = null;
+    let currentFilter = 'all';
+
+    async function init() {
+      try {
+        const [qRes, sRes] = await Promise.all([
+          fetch('/api/questions'),
+          fetch('/api/syllabus')
+        ]);
+        questions = await qRes.json();
+        syllabus = await sRes.json();
+        renderQueue();
+        if (questions.length > 0) {
+          selectQuestion(questions[0].question_code);
+        }
+      } catch (err) {
+        document.getElementById('editor-container').innerHTML = 
+          `<div style="color: #ef4444; padding: 20px;">Error loading data: ${err}</div>`;
+      }
+    }
+
+    function setFilter(status, el) {
+      currentFilter = status;
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      renderQueue();
+    }
+
+    function renderQueue() {
+      const container = document.getElementById('q-list-container');
+      const filtered = questions.filter(q => currentFilter === 'all' || q.verification_status === currentFilter);
+      document.getElementById('total-count').innerText = filtered.length;
+
+      container.innerHTML = filtered.map(q => {
+        const isSel = selectedQ && selectedQ.question_code === q.question_code;
+        const badgeClass = q.verification_status === 'approved' ? 'badge-approved' :
+                           q.verification_status === 'needs_manual_review' ? 'badge-review' : 'badge-pending';
+        return `
+          <div class="q-card ${isSel ? 'selected' : ''}" onclick="selectQuestion('${q.question_code}')">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <span style="font-size: 11px; font-weight: 700; color: var(--primary);">Q.${q.question_number}</span>
+              <span class="badge ${badgeClass}">${q.verification_status.replace('_', ' ')}</span>
+            </div>
+            <p style="font-size: 12px; color: #f3f4f6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 6px;">
+              ${q.question_text_en}
+            </p>
+            <div style="font-size: 10px; color: var(--text-muted); display: flex; justify-content: space-between;">
+              <span>${q.suggested_classification ? q.suggested_classification.subject : 'General'}</span>
+              <span>Key: <strong>${q.correct_answer || 'N/A'}</strong></span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectQuestion(qCode) {
+      selectedQ = questions.find(q => q.question_code === qCode);
+      renderQueue();
+      renderEditor();
+    }
+
+    function renderEditor() {
+      if (!selectedQ) return;
+      const sugg = selectedQ.suggested_classification || {};
+      const optsEn = selectedQ.options_en || {};
+      const optsTa = selectedQ.options_ta || {};
+
+      // Build syllabus topics options
+      let topicOptions = '';
+      if (syllabus && syllabus.chapters) {
+        syllabus.chapters.forEach(ch => {
+          (ch.topics || []).forEach(t => {
+            const isMatch = sugg.topic === t.name;
+            topicOptions += `<option value="${t.name}" ${isMatch ? 'selected' : ''}>${ch.chapter_number}. ${ch.title} > ${t.name}</option>`;
+          });
+        });
+      }
+
+      document.getElementById('editor-container').innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+          <div>
+            <h2 style="font-size: 18px; font-weight: 700;">${selectedQ.question_code}</h2>
+            <p style="font-size: 12px; color: var(--text-muted);">
+              Paper: ${selectedQ.exam_group} ${selectedQ.exam_year} · Question #${selectedQ.question_number} · Source Page: ${selectedQ.source_page || 1}
+            </p>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button class="btn btn-approve" onclick="updateStatus('approved')">✓ Approve</button>
+            <button class="btn btn-review" onclick="updateStatus('needs_manual_review')">⚠ Flag for Review</button>
+            <button class="btn btn-reject" onclick="updateStatus('rejected')">✕ Reject</button>
+          </div>
+        </div>
+
+        <!-- Topic Classification & AI Confidence -->
+        <div class="card">
+          <div class="card-title">
+            <span>Syllabus Mapping & AI Confidence</span>
+            <span style="color: ${sugg.confidence_score >= 0.75 ? '#4ade80' : '#fcd34d'}">
+              Confidence: ${(sugg.confidence_score * 100).toFixed(1)}%
+            </span>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+            <div>
+              <label>Subject</label>
+              <input id="edit-subject" value="${sugg.subject || 'Science'}" />
+            </div>
+            <div>
+              <label>Reassign Chapter & Topic</label>
+              <select id="edit-topic">
+                ${topicOptions}
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bilingual Question Statements -->
+        <div class="card">
+          <div class="card-title">Bilingual Question Statements (Fix OCR typos directly)</div>
+          <label>English Statement</label>
+          <textarea id="edit-text-en" rows="3">${selectedQ.question_text_en || ''}</textarea>
+
+          <label>Tamil Statement (தமிழ் வடிவம்)</label>
+          <textarea id="edit-text-ta" rows="3">${selectedQ.question_text_ta || ''}</textarea>
+        </div>
+
+        <!-- Options & Answer Key -->
+        <div class="card">
+          <div class="card-title">
+            <span>Options & Official Answer Key</span>
+            <span style="font-size: 11px; color: var(--text-muted);">Select radio button for the verified correct option</span>
+          </div>
+          ${['A', 'B', 'C', 'D', 'E'].map(optKey => `
+            <div class="option-row">
+              <div class="opt-circle">${optKey}</div>
+              <input id="opt-en-${optKey}" value="${optsEn[optKey] || ''}" placeholder="English option ${optKey}" />
+              <input id="opt-ta-${optKey}" value="${optsTa[optKey] || ''}" placeholder="தமிழ் வடிவம் ${optKey}" />
+              <div style="text-align: center;">
+                <input type="radio" name="correct_opt" value="${optKey}" ${selectedQ.correct_answer === optKey ? 'checked' : ''} style="width: 18px; height: 18px; margin: 0; cursor: pointer;" />
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <!-- Reviewer Notes & Save -->
+        <div class="card">
+          <div class="card-title">Reviewer Signature</div>
+          <div style="display: grid; grid-template-columns: 200px 1fr 140px; gap: 14px; align-items: end;">
+            <div>
+              <label>Reviewer Name</label>
+              <input id="edit-reviewer" value="Admin Verified" />
+            </div>
+            <div>
+              <label>Verification Notes / OCR Corrections</label>
+              <input id="edit-notes" placeholder="e.g. Verified with 2022 TNPSC key and Samacheer Unit 1" />
+            </div>
+            <button class="btn btn-save" style="margin-bottom: 14px; height: 40px;" onclick="saveEdits()">
+              💾 Save Edits
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    async function saveEdits(newStatus) {
+      if (!selectedQ) return;
+
+      const checkedRadio = document.querySelector('input[name="correct_opt"]:checked');
+      const correctAns = checkedRadio ? checkedRadio.value : selectedQ.correct_answer;
+
+      const optsEn = {};
+      const optsTa = {};
+      ['A', 'B', 'C', 'D', 'E'].forEach(k => {
+        const enVal = document.getElementById(`opt-en-${k}`)?.value;
+        const taVal = document.getElementById(`opt-ta-${k}`)?.value;
+        if (enVal) optsEn[k] = enVal;
+        if (taVal) optsTa[k] = taVal;
+      });
+
+      const payload = {
+        question_code: selectedQ.question_code,
+        question_text_en: document.getElementById('edit-text-en').value,
+        question_text_ta: document.getElementById('edit-text-ta').value,
+        options_en: optsEn,
+        options_ta: optsTa,
+        correct_answer: correctAns,
+        verification_status: newStatus || selectedQ.verification_status,
+        suggested_classification: {
+          ...selectedQ.suggested_classification,
+          subject: document.getElementById('edit-subject').value,
+          topic: document.getElementById('edit-topic').value
+        },
+        reviewer_name: document.getElementById('edit-reviewer').value,
+        review_notes: document.getElementById('edit-notes').value
+      };
+
+      const res = await fetch('/api/update_question', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+
+      if (data.success) {
+        // Update local object
+        Object.assign(selectedQ, payload);
+        renderQueue();
+        renderEditor();
+        alert('Changes saved successfully!');
+      } else {
+        alert('Error saving changes: ' + data.error);
+      }
+    }
+
+    function updateStatus(status) {
+      saveEdits(status);
+    }
+
+    async function exportVerified() {
+      const res = await fetch('/api/export_verified', { method: 'POST' });
+      const data = await res.json();
+      if (data.success) {
+        alert(`Exported ${data.approved_count} approved questions to Supabase migration!\nFile: ${data.export_file}`);
+      } else {
+        alert('Export error: ' + data.error);
+      }
+    }
+
+    window.onload = init;
+  </script>
+</body>
+</html>
