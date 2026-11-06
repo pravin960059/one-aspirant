@@ -118,3 +118,4 @@ class QuestionParser:
                 ta_text = parts[1].strip()
 
         return (en_text or text, ta_text)
+

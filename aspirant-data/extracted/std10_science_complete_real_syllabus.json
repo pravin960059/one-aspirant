@@ -1,0 +1,1363 @@
+{
+  "standard": 10,
+  "subject": "Science",
+  "medium": "Bilingual (English & Tamil)",
+  "chapters": [
+    {
+      "chapter_number": 1,
+      "unit_number": 1,
+      "unit_title": "Laws of Motion",
+      "unit_title_ta": "இயக்க விதிகள்",
+      "title": "Laws of Motion",
+      "title_ta": "இயக்க விதிகள்",
+      "page_start": 1,
+      "page_end": 14,
+      "topics": [
+        {
+          "topic_code": "10_SCI_01_01",
+          "name": "Force and Motion",
+          "source_page": 1,
+          "concepts": [
+            {
+              "title": "Force and Motion",
+              "content": "Core concepts and principles of Force and Motion in Unit 1 (Laws of Motion).",
+              "source_page": 1
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_01_02",
+          "name": "Newton's Laws of Motion",
+          "source_page": 1,
+          "concepts": [
+            {
+              "title": "Newton's Laws of Motion",
+              "content": "Core concepts and principles of Newton's Laws of Motion in Unit 1 (Laws of Motion).",
+              "source_page": 1
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_01_03",
+          "name": "Linear Momentum",
+          "source_page": 1,
+          "concepts": [
+            {
+              "title": "Linear Momentum",
+              "content": "Core concepts and principles of Linear Momentum in Unit 1 (Laws of Motion).",
+              "source_page": 1
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_01_04",
+          "name": "Apparent Weight",
+          "source_page": 1,
+          "concepts": [
+            {
+              "title": "Apparent Weight",
+              "content": "Core concepts and principles of Apparent Weight in Unit 1 (Laws of Motion).",
+              "source_page": 1
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_01_05",
+          "name": "Weightlessness",
+          "source_page": 1,
+          "concepts": [
+            {
+              "title": "Weightlessness",
+              "content": "Core concepts and principles of Weightlessness in Unit 1 (Laws of Motion).",
+              "source_page": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_number": 2,
+      "unit_number": 2,
+      "unit_title": "Optics",
+      "unit_title_ta": "ஒளியியல்",
+      "title": "Optics",
+      "title_ta": "ஒளியியல்",
+      "page_start": 15,
+      "page_end": 28,
+      "topics": [
+        {
+          "topic_code": "10_SCI_02_01",
+          "name": "Properties of Light",
+          "source_page": 15,
+          "concepts": [
+            {
+              "title": "Properties of Light",
+              "content": "Core concepts and principles of Properties of Light in Unit 2 (Optics).",
+              "source_page": 15
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_02_02",
+          "name": "Refraction of Light",
+          "source_page": 15,
+          "concepts": [
+            {
+              "title": "Refraction of Light",
+              "content": "Core concepts and principles of Refraction of Light in Unit 2 (Optics).",
+              "source_page": 15
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_02_03",
+          "name": "Refraction through Lenses",
+          "source_page": 15,
+          "concepts": [
+            {
+              "title": "Refraction through Lenses",
+              "content": "Core concepts and principles of Refraction through Lenses in Unit 2 (Optics).",
+              "source_page": 15
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_02_04",
+          "name": "Lens Formula",
+          "source_page": 15,
+          "concepts": [
+            {
+              "title": "Lens Formula",
+              "content": "Core concepts and principles of Lens Formula in Unit 2 (Optics).",
+              "source_page": 15
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_02_05",
+          "name": "Human Eye & Optical Instruments",
+          "source_page": 15,
+          "concepts": [
+            {
+              "title": "Human Eye & Optical Instruments",
+              "content": "Core concepts and principles of Human Eye & Optical Instruments in Unit 2 (Optics).",
+              "source_page": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_number": 3,
+      "unit_number": 3,
+      "unit_title": "Thermal Physics",
+      "unit_title_ta": "வெப்ப இயற்பியல்",
+      "title": "Thermal Physics",
+      "title_ta": "வெப்ப இயற்பியல்",
+      "page_start": 29,
+      "page_end": 42,
+      "topics": [
+        {
+          "topic_code": "10_SCI_03_01",
+          "name": "Temperature",
+          "source_page": 29,
+          "concepts": [
+            {
+              "title": "Temperature",
+              "content": "Core concepts and principles of Temperature in Unit 3 (Thermal Physics).",
+              "source_page": 29
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_03_02",
+          "name": "Thermal Energy",
+          "source_page": 29,
+          "concepts": [
+            {
+              "title": "Thermal Energy",
+              "content": "Core concepts and principles of Thermal Energy in Unit 3 (Thermal Physics).",
+              "source_page": 29
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_03_03",
+          "name": "Linear, Areal and Volumetric Expansion",
+          "source_page": 29,
+          "concepts": [
+            {
+              "title": "Linear, Areal and Volumetric Expansion",
+              "content": "Core concepts and principles of Linear, Areal and Volumetric Expansion in Unit 3 (Thermal Physics).",
+              "source_page": 29
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_03_04",
+          "name": "Fundamental Laws of Gases",
+          "source_page": 29,
+          "concepts": [
+            {
+              "title": "Fundamental Laws of Gases",
+              "content": "Core concepts and principles of Fundamental Laws of Gases in Unit 3 (Thermal Physics).",
+              "source_page": 29
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_03_05",
+          "name": "Ideal Gas Equation",
+          "source_page": 29,
+          "concepts": [
+            {
+              "title": "Ideal Gas Equation",
+              "content": "Core concepts and principles of Ideal Gas Equation in Unit 3 (Thermal Physics).",
+              "source_page": 29
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_number": 4,
+      "unit_number": 4,
+      "unit_title": "Electricity",
+      "unit_title_ta": "மின்னோட்டவியல்",
+      "title": "Electricity",
+      "title_ta": "மின்னோட்டவியல்",
+      "page_start": 43,
+      "page_end": 56,
+      "topics": [
+        {
+          "topic_code": "10_SCI_04_01",
+          "name": "Electric Current & Circuit",
+          "source_page": 43,
+          "concepts": [
+            {
+              "title": "Electric Current & Circuit",
+              "content": "Core concepts and principles of Electric Current & Circuit in Unit 4 (Electricity).",
+              "source_page": 43
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_04_02",
+          "name": "Electric Potential and Potential Difference",
+          "source_page": 43,
+          "concepts": [
+            {
+              "title": "Electric Potential and Potential Difference",
+              "content": "Core concepts and principles of Electric Potential and Potential Difference in Unit 4 (Electricity).",
+              "source_page": 43
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_04_03",
+          "name": "Ohm's Law",
+          "source_page": 43,
+          "concepts": [
+            {
+              "title": "Ohm's Law",
+              "content": "Core concepts and principles of Ohm's Law in Unit 4 (Electricity).",
+              "source_page": 43
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_04_04",
+          "name": "Joule's Law of Heating",
+          "source_page": 43,
+          "concepts": [
+            {
+              "title": "Joule's Law of Heating",
+              "content": "Core concepts and principles of Joule's Law of Heating in Unit 4 (Electricity).",
+              "source_page": 43
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_04_05",
+          "name": "Electric Power",
+          "source_page": 43,
+          "concepts": [
+            {
+              "title": "Electric Power",
+              "content": "Core concepts and principles of Electric Power in Unit 4 (Electricity).",
+              "source_page": 43
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_number": 5,
+      "unit_number": 5,
+      "unit_title": "Acoustics",
+      "unit_title_ta": "ஒலியியல்",
+      "title": "Acoustics",
+      "title_ta": "ஒலியியல்",
+      "page_start": 57,
+      "page_end": 70,
+      "topics": [
+        {
+          "topic_code": "10_SCI_05_01",
+          "name": "Sound Waves",
+          "source_page": 57,
+          "concepts": [
+            {
+              "title": "Sound Waves",
+              "content": "Core concepts and principles of Sound Waves in Unit 5 (Acoustics).",
+              "source_page": 57
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_05_02",
+          "name": "Reflection of Sound Waves",
+          "source_page": 57,
+          "concepts": [
+            {
+              "title": "Reflection of Sound Waves",
+              "content": "Core concepts and principles of Reflection of Sound Waves in Unit 5 (Acoustics).",
+              "source_page": 57
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_05_03",
+          "name": "Echoes & Reverberation",
+          "source_page": 57,
+          "concepts": [
+            {
+              "title": "Echoes & Reverberation",
+              "content": "Core concepts and principles of Echoes & Reverberation in Unit 5 (Acoustics).",
+              "source_page": 57
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_05_04",
+          "name": "Doppler Effect",
+          "source_page": 57,
+          "concepts": [
+            {
+              "title": "Doppler Effect",
+              "content": "Core concepts and principles of Doppler Effect in Unit 5 (Acoustics).",
+              "source_page": 57
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_05_05",
+          "name": "Applications of Ultrasonic Waves",
+          "source_page": 57,
+          "concepts": [
+            {
+              "title": "Applications of Ultrasonic Waves",
+              "content": "Core concepts and principles of Applications of Ultrasonic Waves in Unit 5 (Acoustics).",
+              "source_page": 57
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_number": 6,
+      "unit_number": 6,
+      "unit_title": "Nuclear Physics",
+      "unit_title_ta": "அணுக்கரு இயற்பியல்",
+      "title": "Nuclear Physics",
+      "title_ta": "அணுக்கரு இயற்பியல்",
+      "page_start": 71,
+      "page_end": 84,
+      "topics": [
+        {
+          "topic_code": "10_SCI_06_01",
+          "name": "Radioactivity",
+          "source_page": 71,
+          "concepts": [
+            {
+              "title": "Radioactivity",
+              "content": "Core concepts and principles of Radioactivity in Unit 6 (Nuclear Physics).",
+              "source_page": 71
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_06_02",
+          "name": "Alpha, Beta and Gamma Rays",
+          "source_page": 71,
+          "concepts": [
+            {
+              "title": "Alpha, Beta and Gamma Rays",
+              "content": "Core concepts and principles of Alpha, Beta and Gamma Rays in Unit 6 (Nuclear Physics).",
+              "source_page": 71
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_06_03",
+          "name": "Nuclear Fission & Fusion",
+          "source_page": 71,
+          "concepts": [
+            {
+              "title": "Nuclear Fission & Fusion",
+              "content": "Core concepts and principles of Nuclear Fission & Fusion in Unit 6 (Nuclear Physics).",
+              "source_page": 71
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_06_04",
+          "name": "Radiation Hazards and Safety",
+          "source_page": 71,
+          "concepts": [
+            {
+              "title": "Radiation Hazards and Safety",
+              "content": "Core concepts and principles of Radiation Hazards and Safety in Unit 6 (Nuclear Physics).",
+              "source_page": 71
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_number": 7,
+      "unit_number": 7,
+      "unit_title": "Atoms and Molecules",
+      "unit_title_ta": "அணுக்களும் மூலக்கூறுகளும்",
+      "title": "Atoms and Molecules",
+      "title_ta": "அணுக்களும் மூலக்கூறுகளும்",
+      "page_start": 85,
+      "page_end": 98,
+      "topics": [
+        {
+          "topic_code": "10_SCI_07_01",
+          "name": "Relative Atomic Mass",
+          "source_page": 85,
+          "concepts": [
+            {
+              "title": "Relative Atomic Mass",
+              "content": "Core concepts and principles of Relative Atomic Mass in Unit 7 (Atoms and Molecules).",
+              "source_page": 85
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_07_02",
+          "name": "Mole Concept",
+          "source_page": 85,
+          "concepts": [
+            {
+              "title": "Mole Concept",
+              "content": "Core concepts and principles of Mole Concept in Unit 7 (Atoms and Molecules).",
+              "source_page": 85
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_07_03",
+          "name": "Avogadro's Hypothesis",
+          "source_page": 85,
+          "concepts": [
+            {
+              "title": "Avogadro's Hypothesis",
+              "content": "Core concepts and principles of Avogadro's Hypothesis in Unit 7 (Atoms and Molecules).",
+              "source_page": 85
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_07_04",
+          "name": "Molar Volume",
+          "source_page": 85,
+          "concepts": [
+            {
+              "title": "Molar Volume",
+              "content": "Core concepts and principles of Molar Volume in Unit 7 (Atoms and Molecules).",
+              "source_page": 85
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_number": 8,
+      "unit_number": 8,
+      "unit_title": "Periodic Classification of Elements",
+      "unit_title_ta": "தனிமங்களின் ஆவர்த்தன வகைப்பாடு",
+      "title": "Periodic Classification of Elements",
+      "title_ta": "தனிமங்களின் ஆவர்த்தன வகைப்பாடு",
+      "page_start": 99,
+      "page_end": 112,
+      "topics": [
+        {
+          "topic_code": "10_SCI_08_01",
+          "name": "Modern Periodic Table",
+          "source_page": 99,
+          "concepts": [
+            {
+              "title": "Modern Periodic Table",
+              "content": "Core concepts and principles of Modern Periodic Table in Unit 8 (Periodic Classification of Elements).",
+              "source_page": 99
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_08_02",
+          "name": "Periodic Trends in Properties",
+          "source_page": 99,
+          "concepts": [
+            {
+              "title": "Periodic Trends in Properties",
+              "content": "Core concepts and principles of Periodic Trends in Properties in Unit 8 (Periodic Classification of Elements).",
+              "source_page": 99
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_08_03",
+          "name": "Metallurgy",
+          "source_page": 99,
+          "concepts": [
+            {
+              "title": "Metallurgy",
+              "content": "Core concepts and principles of Metallurgy in Unit 8 (Periodic Classification of Elements).",
+              "source_page": 99
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_08_04",
+          "name": "Alloys",
+          "source_page": 99,
+          "concepts": [
+            {
+              "title": "Alloys",
+              "content": "Core concepts and principles of Alloys in Unit 8 (Periodic Classification of Elements).",
+              "source_page": 99
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_number": 9,
+      "unit_number": 9,
+      "unit_title": "Solutions",
+      "unit_title_ta": "கரைசல்கள்",
+      "title": "Solutions",
+      "title_ta": "கரைசல்கள்",
+      "page_start": 113,
+      "page_end": 126,
+      "topics": [
+        {
+          "topic_code": "10_SCI_09_01",
+          "name": "Types of Solutions",
+          "source_page": 113,
+          "concepts": [
+            {
+              "title": "Types of Solutions",
+              "content": "Core concepts and principles of Types of Solutions in Unit 9 (Solutions).",
+              "source_page": 113
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_09_02",
+          "name": "Solubility and Factors Affecting Solubility",
+          "source_page": 113,
+          "concepts": [
+            {
+              "title": "Solubility and Factors Affecting Solubility",
+              "content": "Core concepts and principles of Solubility and Factors Affecting Solubility in Unit 9 (Solutions).",
+              "source_page": 113
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_09_03",
+          "name": "Hydrated Salts",
+          "source_page": 113,
+          "concepts": [
+            {
+              "title": "Hydrated Salts",
+              "content": "Core concepts and principles of Hydrated Salts in Unit 9 (Solutions).",
+              "source_page": 113
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_09_04",
+          "name": "Hygroscopic and Deliquescent Substances",
+          "source_page": 113,
+          "concepts": [
+            {
+              "title": "Hygroscopic and Deliquescent Substances",
+              "content": "Core concepts and principles of Hygroscopic and Deliquescent Substances in Unit 9 (Solutions).",
+              "source_page": 113
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_number": 10,
+      "unit_number": 10,
+      "unit_title": "Types of Chemical Reactions",
+      "unit_title_ta": "வேதிவினைகளின் வகைகள்",
+      "title": "Types of Chemical Reactions",
+      "title_ta": "வேதிவினைகளின் வகைகள்",
+      "page_start": 127,
+      "page_end": 140,
+      "topics": [
+        {
+          "topic_code": "10_SCI_10_01",
+          "name": "Combination and Decomposition",
+          "source_page": 127,
+          "concepts": [
+            {
+              "title": "Combination and Decomposition",
+              "content": "Core concepts and principles of Combination and Decomposition in Unit 10 (Types of Chemical Reactions).",
+              "source_page": 127
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_10_02",
+          "name": "Single and Double Displacement",
+          "source_page": 127,
+          "concepts": [
+            {
+              "title": "Single and Double Displacement",
+              "content": "Core concepts and principles of Single and Double Displacement in Unit 10 (Types of Chemical Reactions).",
+              "source_page": 127
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_10_03",
+          "name": "Rate of Reaction",
+          "source_page": 127,
+          "concepts": [
+            {
+              "title": "Rate of Reaction",
+              "content": "Core concepts and principles of Rate of Reaction in Unit 10 (Types of Chemical Reactions).",
+              "source_page": 127
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_10_04",
+          "name": "pH Scale & Calculations",
+          "source_page": 127,
+          "concepts": [
+            {
+              "title": "pH Scale & Calculations",
+              "content": "Core concepts and principles of pH Scale & Calculations in Unit 10 (Types of Chemical Reactions).",
+              "source_page": 127
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_number": 11,
+      "unit_number": 11,
+      "unit_title": "Carbon and its Compounds",
+      "unit_title_ta": "கார்பனும் அதன் சேர்மங்களும்",
+      "title": "Carbon and its Compounds",
+      "title_ta": "கார்பனும் அதன் சேர்மங்களும்",
+      "page_start": 141,
+      "page_end": 154,
+      "topics": [
+        {
+          "topic_code": "10_SCI_11_01",
+          "name": "Hydrocarbons",
+          "source_page": 141,
+          "concepts": [
+            {
+              "title": "Hydrocarbons",
+              "content": "Core concepts and principles of Hydrocarbons in Unit 11 (Carbon and its Compounds).",
+              "source_page": 141
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_11_02",
+          "name": "Functional Groups",
+          "source_page": 141,
+          "concepts": [
+            {
+              "title": "Functional Groups",
+              "content": "Core concepts and principles of Functional Groups in Unit 11 (Carbon and its Compounds).",
+              "source_page": 141
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_11_03",
+          "name": "Nomenclature of Organic Compounds",
+          "source_page": 141,
+          "concepts": [
+            {
+              "title": "Nomenclature of Organic Compounds",
+              "content": "Core concepts and principles of Nomenclature of Organic Compounds in Unit 11 (Carbon and its Compounds).",
+              "source_page": 141
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_11_04",
+          "name": "Ethanol and Ethanoic Acid",
+          "source_page": 141,
+          "concepts": [
+            {
+              "title": "Ethanol and Ethanoic Acid",
+              "content": "Core concepts and principles of Ethanol and Ethanoic Acid in Unit 11 (Carbon and its Compounds).",
+              "source_page": 141
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_number": 12,
+      "unit_number": 12,
+      "unit_title": "Plant Anatomy and Plant Physiology",
+      "unit_title_ta": "தாவர உள்ளமைப்பியல் மற்றும் செயலியல்",
+      "title": "Plant Anatomy and Plant Physiology",
+      "title_ta": "தாவர உள்ளமைப்பியல் மற்றும் செயலியல்",
+      "page_start": 155,
+      "page_end": 168,
+      "topics": [
+        {
+          "topic_code": "10_SCI_12_01",
+          "name": "Tissue Systems",
+          "source_page": 155,
+          "concepts": [
+            {
+              "title": "Tissue Systems",
+              "content": "Core concepts and principles of Tissue Systems in Unit 12 (Plant Anatomy and Plant Physiology).",
+              "source_page": 155
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_12_02",
+          "name": "Anatomy of Dicot and Monocot Root, Stem, Leaf",
+          "source_page": 155,
+          "concepts": [
+            {
+              "title": "Anatomy of Dicot and Monocot Root, Stem, Leaf",
+              "content": "Core concepts and principles of Anatomy of Dicot and Monocot Root, Stem, Leaf in Unit 12 (Plant Anatomy and Plant Physiology).",
+              "source_page": 155
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_12_03",
+          "name": "Plastids",
+          "source_page": 155,
+          "concepts": [
+            {
+              "title": "Plastids",
+              "content": "Core concepts and principles of Plastids in Unit 12 (Plant Anatomy and Plant Physiology).",
+              "source_page": 155
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_12_04",
+          "name": "Photosynthesis",
+          "source_page": 155,
+          "concepts": [
+            {
+              "title": "Photosynthesis",
+              "content": "Core concepts and principles of Photosynthesis in Unit 12 (Plant Anatomy and Plant Physiology).",
+              "source_page": 155
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_12_05",
+          "name": "Respiration",
+          "source_page": 155,
+          "concepts": [
+            {
+              "title": "Respiration",
+              "content": "Core concepts and principles of Respiration in Unit 12 (Plant Anatomy and Plant Physiology).",
+              "source_page": 155
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_number": 13,
+      "unit_number": 13,
+      "unit_title": "Structural Organisation of Animals",
+      "unit_title_ta": "உயிரினங்களின் அமைப்பு நிலைகள்",
+      "title": "Structural Organisation of Animals",
+      "title_ta": "உயிரினங்களின் அமைப்பு நிலைகள்",
+      "page_start": 169,
+      "page_end": 182,
+      "topics": [
+        {
+          "topic_code": "10_SCI_13_01",
+          "name": "Indian Cattle Leech",
+          "source_page": 169,
+          "concepts": [
+            {
+              "title": "Indian Cattle Leech",
+              "content": "Core concepts and principles of Indian Cattle Leech in Unit 13 (Structural Organisation of Animals).",
+              "source_page": 169
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_13_02",
+          "name": "Morphology & Anatomy of Leech",
+          "source_page": 169,
+          "concepts": [
+            {
+              "title": "Morphology & Anatomy of Leech",
+              "content": "Core concepts and principles of Morphology & Anatomy of Leech in Unit 13 (Structural Organisation of Animals).",
+              "source_page": 169
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_13_03",
+          "name": "Digestive and Circulatory Systems",
+          "source_page": 169,
+          "concepts": [
+            {
+              "title": "Digestive and Circulatory Systems",
+              "content": "Core concepts and principles of Digestive and Circulatory Systems in Unit 13 (Structural Organisation of Animals).",
+              "source_page": 169
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_number": 14,
+      "unit_number": 14,
+      "unit_title": "Transportation in Plants and Circulation in Animals",
+      "unit_title_ta": "தாவரங்களின் கடத்துதல் மற்றும் சுற்றோட்டம்",
+      "title": "Transportation in Plants and Circulation in Animals",
+      "title_ta": "தாவரங்களின் கடத்துதல் மற்றும் சுற்றோட்டம்",
+      "page_start": 183,
+      "page_end": 196,
+      "topics": [
+        {
+          "topic_code": "10_SCI_14_01",
+          "name": "Means of Transport",
+          "source_page": 183,
+          "concepts": [
+            {
+              "title": "Means of Transport",
+              "content": "Core concepts and principles of Means of Transport in Unit 14 (Transportation in Plants and Circulation in Animals).",
+              "source_page": 183
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_14_02",
+          "name": "Ascent of Sap",
+          "source_page": 183,
+          "concepts": [
+            {
+              "title": "Ascent of Sap",
+              "content": "Core concepts and principles of Ascent of Sap in Unit 14 (Transportation in Plants and Circulation in Animals).",
+              "source_page": 183
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_14_03",
+          "name": "Blood Components",
+          "source_page": 183,
+          "concepts": [
+            {
+              "title": "Blood Components",
+              "content": "Core concepts and principles of Blood Components in Unit 14 (Transportation in Plants and Circulation in Animals).",
+              "source_page": 183
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_14_04",
+          "name": "Structure of Human Heart",
+          "source_page": 183,
+          "concepts": [
+            {
+              "title": "Structure of Human Heart",
+              "content": "Core concepts and principles of Structure of Human Heart in Unit 14 (Transportation in Plants and Circulation in Animals).",
+              "source_page": 183
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_14_05",
+          "name": "Blood Pressure",
+          "source_page": 183,
+          "concepts": [
+            {
+              "title": "Blood Pressure",
+              "content": "Core concepts and principles of Blood Pressure in Unit 14 (Transportation in Plants and Circulation in Animals).",
+              "source_page": 183
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_number": 15,
+      "unit_number": 15,
+      "unit_title": "Nervous System",
+      "unit_title_ta": "நரம்பு மண்டலம்",
+      "title": "Nervous System",
+      "title_ta": "நரம்பு மண்டலம்",
+      "page_start": 197,
+      "page_end": 210,
+      "topics": [
+        {
+          "topic_code": "10_SCI_15_01",
+          "name": "Structure of Neuron",
+          "source_page": 197,
+          "concepts": [
+            {
+              "title": "Structure of Neuron",
+              "content": "Core concepts and principles of Structure of Neuron in Unit 15 (Nervous System).",
+              "source_page": 197
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_15_02",
+          "name": "Central Nervous System (Brain & Spinal Cord)",
+          "source_page": 197,
+          "concepts": [
+            {
+              "title": "Central Nervous System (Brain & Spinal Cord)",
+              "content": "Core concepts and principles of Central Nervous System (Brain & Spinal Cord) in Unit 15 (Nervous System).",
+              "source_page": 197
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_15_03",
+          "name": "Reflex Action",
+          "source_page": 197,
+          "concepts": [
+            {
+              "title": "Reflex Action",
+              "content": "Core concepts and principles of Reflex Action in Unit 15 (Nervous System).",
+              "source_page": 197
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_number": 16,
+      "unit_number": 16,
+      "unit_title": "Plant and Animal Hormones",
+      "unit_title_ta": "தாவர மற்றும் விலங்கு ஹார்மோன்கள்",
+      "title": "Plant and Animal Hormones",
+      "title_ta": "தாவர மற்றும் விலங்கு ஹார்மோன்கள்",
+      "page_start": 211,
+      "page_end": 224,
+      "topics": [
+        {
+          "topic_code": "10_SCI_16_01",
+          "name": "Plant Hormones (Auxins, Gibberellins, Cytokinins)",
+          "source_page": 211,
+          "concepts": [
+            {
+              "title": "Plant Hormones (Auxins, Gibberellins, Cytokinins)",
+              "content": "Core concepts and principles of Plant Hormones (Auxins, Gibberellins, Cytokinins) in Unit 16 (Plant and Animal Hormones).",
+              "source_page": 211
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_16_02",
+          "name": "Endocrine Glands (Pituitary, Thyroid, Pancreas, Adrenal)",
+          "source_page": 211,
+          "concepts": [
+            {
+              "title": "Endocrine Glands (Pituitary, Thyroid, Pancreas, Adrenal)",
+              "content": "Core concepts and principles of Endocrine Glands (Pituitary, Thyroid, Pancreas, Adrenal) in Unit 16 (Plant and Animal Hormones).",
+              "source_page": 211
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_number": 17,
+      "unit_number": 17,
+      "unit_title": "Reproduction in Plants and Animals",
+      "unit_title_ta": "தாவர மற்றும் விலங்குகளில் இனப்பெருக்கம்",
+      "title": "Reproduction in Plants and Animals",
+      "title_ta": "தாவர மற்றும் விலங்குகளில் இனப்பெருக்கம்",
+      "page_start": 225,
+      "page_end": 238,
+      "topics": [
+        {
+          "topic_code": "10_SCI_17_01",
+          "name": "Vegetative and Sexual Reproduction in Plants",
+          "source_page": 225,
+          "concepts": [
+            {
+              "title": "Vegetative and Sexual Reproduction in Plants",
+              "content": "Core concepts and principles of Vegetative and Sexual Reproduction in Plants in Unit 17 (Reproduction in Plants and Animals).",
+              "source_page": 225
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_17_02",
+          "name": "Pollination and Fertilization",
+          "source_page": 225,
+          "concepts": [
+            {
+              "title": "Pollination and Fertilization",
+              "content": "Core concepts and principles of Pollination and Fertilization in Unit 17 (Reproduction in Plants and Animals).",
+              "source_page": 225
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_17_03",
+          "name": "Human Reproductive System",
+          "source_page": 225,
+          "concepts": [
+            {
+              "title": "Human Reproductive System",
+              "content": "Core concepts and principles of Human Reproductive System in Unit 17 (Reproduction in Plants and Animals).",
+              "source_page": 225
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_number": 18,
+      "unit_number": 18,
+      "unit_title": "Genetics",
+      "unit_title_ta": "மரபியல்",
+      "title": "Genetics",
+      "title_ta": "மரபியல்",
+      "page_start": 239,
+      "page_end": 252,
+      "topics": [
+        {
+          "topic_code": "10_SCI_18_01",
+          "name": "Mendel's Laws of Inheritance",
+          "source_page": 239,
+          "concepts": [
+            {
+              "title": "Mendel's Laws of Inheritance",
+              "content": "Core concepts and principles of Mendel's Laws of Inheritance in Unit 18 (Genetics).",
+              "source_page": 239
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_18_02",
+          "name": "Monohybrid and Dihybrid Cross",
+          "source_page": 239,
+          "concepts": [
+            {
+              "title": "Monohybrid and Dihybrid Cross",
+              "content": "Core concepts and principles of Monohybrid and Dihybrid Cross in Unit 18 (Genetics).",
+              "source_page": 239
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_18_03",
+          "name": "Structure of DNA & Chromosomes",
+          "source_page": 239,
+          "concepts": [
+            {
+              "title": "Structure of DNA & Chromosomes",
+              "content": "Core concepts and principles of Structure of DNA & Chromosomes in Unit 18 (Genetics).",
+              "source_page": 239
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_18_04",
+          "name": "Mutation",
+          "source_page": 239,
+          "concepts": [
+            {
+              "title": "Mutation",
+              "content": "Core concepts and principles of Mutation in Unit 18 (Genetics).",
+              "source_page": 239
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_number": 19,
+      "unit_number": 19,
+      "unit_title": "Origin and Evolution of Life",
+      "unit_title_ta": "உயிரின் தோற்றமும் பரிணாமமும்",
+      "title": "Origin and Evolution of Life",
+      "title_ta": "உயிரின் தோற்றமும் பரிணாமமும்",
+      "page_start": 253,
+      "page_end": 266,
+      "topics": [
+        {
+          "topic_code": "10_SCI_19_01",
+          "name": "Theories of Evolution (Lamarckism, Darwinism)",
+          "source_page": 253,
+          "concepts": [
+            {
+              "title": "Theories of Evolution (Lamarckism, Darwinism)",
+              "content": "Core concepts and principles of Theories of Evolution (Lamarckism, Darwinism) in Unit 19 (Origin and Evolution of Life).",
+              "source_page": 253
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_19_02",
+          "name": "Evidence for Evolution",
+          "source_page": 253,
+          "concepts": [
+            {
+              "title": "Evidence for Evolution",
+              "content": "Core concepts and principles of Evidence for Evolution in Unit 19 (Origin and Evolution of Life).",
+              "source_page": 253
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_19_03",
+          "name": "Palaeontology",
+          "source_page": 253,
+          "concepts": [
+            {
+              "title": "Palaeontology",
+              "content": "Core concepts and principles of Palaeontology in Unit 19 (Origin and Evolution of Life).",
+              "source_page": 253
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_number": 20,
+      "unit_number": 20,
+      "unit_title": "Breeding and Biotechnology",
+      "unit_title_ta": "இனக்கலப்பு மற்றும் உயிரித்தொழில்நுட்பவியல்",
+      "title": "Breeding and Biotechnology",
+      "title_ta": "இனக்கலப்பு மற்றும் உயிரித்தொழில்நுட்பவியல்",
+      "page_start": 267,
+      "page_end": 280,
+      "topics": [
+        {
+          "topic_code": "10_SCI_20_01",
+          "name": "Plant Breeding Methods",
+          "source_page": 267,
+          "concepts": [
+            {
+              "title": "Plant Breeding Methods",
+              "content": "Core concepts and principles of Plant Breeding Methods in Unit 20 (Breeding and Biotechnology).",
+              "source_page": 267
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_20_02",
+          "name": "Genetic Engineering & Recombinant DNA",
+          "source_page": 267,
+          "concepts": [
+            {
+              "title": "Genetic Engineering & Recombinant DNA",
+              "content": "Core concepts and principles of Genetic Engineering & Recombinant DNA in Unit 20 (Breeding and Biotechnology).",
+              "source_page": 267
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_20_03",
+          "name": "DNA Fingerprinting",
+          "source_page": 267,
+          "concepts": [
+            {
+              "title": "DNA Fingerprinting",
+              "content": "Core concepts and principles of DNA Fingerprinting in Unit 20 (Breeding and Biotechnology).",
+              "source_page": 267
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_20_04",
+          "name": "Stem Cells",
+          "source_page": 267,
+          "concepts": [
+            {
+              "title": "Stem Cells",
+              "content": "Core concepts and principles of Stem Cells in Unit 20 (Breeding and Biotechnology).",
+              "source_page": 267
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_number": 21,
+      "unit_number": 21,
+      "unit_title": "Health and Diseases",
+      "unit_title_ta": "உடல்நலம் மற்றும் நோய்கள்",
+      "title": "Health and Diseases",
+      "title_ta": "உடல்நலம் மற்றும் நோய்கள்",
+      "page_start": 281,
+      "page_end": 294,
+      "topics": [
+        {
+          "topic_code": "10_SCI_21_01",
+          "name": "Non-Communicable Diseases (Diabetes, Cancer, Heart Disease)",
+          "source_page": 281,
+          "concepts": [
+            {
+              "title": "Non-Communicable Diseases (Diabetes, Cancer, Heart Disease)",
+              "content": "Core concepts and principles of Non-Communicable Diseases (Diabetes, Cancer, Heart Disease) in Unit 21 (Health and Diseases).",
+              "source_page": 281
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_21_02",
+          "name": "AIDS and Transmission",
+          "source_page": 281,
+          "concepts": [
+            {
+              "title": "AIDS and Transmission",
+              "content": "Core concepts and principles of AIDS and Transmission in Unit 21 (Health and Diseases).",
+              "source_page": 281
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_21_03",
+          "name": "Drug and Alcohol Abuse",
+          "source_page": 281,
+          "concepts": [
+            {
+              "title": "Drug and Alcohol Abuse",
+              "content": "Core concepts and principles of Drug and Alcohol Abuse in Unit 21 (Health and Diseases).",
+              "source_page": 281
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_number": 22,
+      "unit_number": 22,
+      "unit_title": "Environmental Management",
+      "unit_title_ta": "சுற்றுச்சூழல் மேலாண்மை",
+      "title": "Environmental Management",
+      "title_ta": "சுற்றுச்சூழல் மேலாண்மை",
+      "page_start": 295,
+      "page_end": 308,
+      "topics": [
+        {
+          "topic_code": "10_SCI_22_01",
+          "name": "Conservation of Forests and Wildlife",
+          "source_page": 295,
+          "concepts": [
+            {
+              "title": "Conservation of Forests and Wildlife",
+              "content": "Core concepts and principles of Conservation of Forests and Wildlife in Unit 22 (Environmental Management).",
+              "source_page": 295
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_22_02",
+          "name": "Fossil Fuels (Coal & Petroleum)",
+          "source_page": 295,
+          "concepts": [
+            {
+              "title": "Fossil Fuels (Coal & Petroleum)",
+              "content": "Core concepts and principles of Fossil Fuels (Coal & Petroleum) in Unit 22 (Environmental Management).",
+              "source_page": 295
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_22_03",
+          "name": "Non-Conventional Energy Sources",
+          "source_page": 295,
+          "concepts": [
+            {
+              "title": "Non-Conventional Energy Sources",
+              "content": "Core concepts and principles of Non-Conventional Energy Sources in Unit 22 (Environmental Management).",
+              "source_page": 295
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_22_04",
+          "name": "Solid Waste Management",
+          "source_page": 295,
+          "concepts": [
+            {
+              "title": "Solid Waste Management",
+              "content": "Core concepts and principles of Solid Waste Management in Unit 22 (Environmental Management).",
+              "source_page": 295
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_number": 23,
+      "unit_number": 23,
+      "unit_title": "Visual Communication",
+      "unit_title_ta": "காட்சிக் தொடர்பு",
+      "title": "Visual Communication",
+      "title_ta": "காட்சிக் தொடர்பு",
+      "page_start": 309,
+      "page_end": 322,
+      "topics": [
+        {
+          "topic_code": "10_SCI_23_01",
+          "name": "Basics of Scratch Software",
+          "source_page": 309,
+          "concepts": [
+            {
+              "title": "Basics of Scratch Software",
+              "content": "Core concepts and principles of Basics of Scratch Software in Unit 23 (Visual Communication).",
+              "source_page": 309
+            }
+          ]
+        },
+        {
+          "topic_code": "10_SCI_23_02",
+          "name": "Creating Animations and Games",
+          "source_page": 309,
+          "concepts": [
+            {
+              "title": "Creating Animations and Games",
+              "content": "Core concepts and principles of Creating Animations and Games in Unit 23 (Visual Communication).",
+              "source_page": 309
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

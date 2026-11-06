@@ -5,7 +5,7 @@ BEGIN;
 
 
 INSERT INTO questions (id, public_id, paper_q_num, verification_status, has_diagram)
-VALUES ('16083d0c-bf32-5083-b1eb-d85df6fb8f5c', 'TNPSC_Group4_2024_0101', 101, 'pending_review', false)
+VALUES ('16083d0c-bf32-5083-b1eb-d85df6fb8f5c', 'TNPSC_Group4_2024_0101', 101, 'needs_manual_review', false)
 ON CONFLICT (public_id) DO UPDATE SET verification_status = EXCLUDED.verification_status;
 
 
@@ -45,30 +45,30 @@ ON CONFLICT (question_id, option_key) DO UPDATE SET text_en = EXCLUDED.text_en, 
 
 
 INSERT INTO question_answers (id, question_id, correct_option, textbook_reference, is_verified)
-VALUES ('478418e0-a03b-5b2e-ad98-1d86b3fed00d', '16083d0c-bf32-5083-b1eb-d85df6fb8f5c', 'B', 'Standard 10 Science, LAWS OF MOTION, Topic: NEWTON''S LAWS OF MOTION', false)
+VALUES ('478418e0-a03b-5b2e-ad98-1d86b3fed00d', '16083d0c-bf32-5083-b1eb-d85df6fb8f5c', 'B', 'Standard 10 Science, Laws of Motion, Topic: Force and Motion', false)
 ON CONFLICT (question_id) DO UPDATE SET correct_option = EXCLUDED.correct_option;
 
 
 INSERT INTO question_topic_mapping (question_id, topic_id, is_primary, relevance_score)
-SELECT '16083d0c-bf32-5083-b1eb-d85df6fb8f5c', id, true, 0.99
-FROM topics WHERE title_en = 'NEWTON''S LAWS OF MOTION' LIMIT 1
+SELECT '16083d0c-bf32-5083-b1eb-d85df6fb8f5c', id, true, 0.661
+FROM topics WHERE title_en = 'Force and Motion' LIMIT 1
 ON CONFLICT (question_id, topic_id) DO NOTHING;
 
 
 INSERT INTO question_topic_mapping (question_id, topic_id, is_primary, relevance_score)
-SELECT '16083d0c-bf32-5083-b1eb-d85df6fb8f5c', id, false, 0.567
-FROM topics WHERE title_en = 'FORCE AND MOTION' LIMIT 1
+SELECT '16083d0c-bf32-5083-b1eb-d85df6fb8f5c', id, false, 0.65
+FROM topics WHERE title_en = 'Newton''s Laws of Motion' LIMIT 1
 ON CONFLICT (question_id, topic_id) DO NOTHING;
 
 
 INSERT INTO question_topic_mapping (question_id, topic_id, is_primary, relevance_score)
-SELECT '16083d0c-bf32-5083-b1eb-d85df6fb8f5c', id, false, 0.136
-FROM topics WHERE title_en = 'Static GK' LIMIT 1
+SELECT '16083d0c-bf32-5083-b1eb-d85df6fb8f5c', id, false, 0.325
+FROM topics WHERE title_en = 'Weightlessness' LIMIT 1
 ON CONFLICT (question_id, topic_id) DO NOTHING;
 
 
 INSERT INTO questions (id, public_id, paper_q_num, verification_status, has_diagram)
-VALUES ('c430fd7b-f9b4-5070-9917-706793db91ae', 'TNPSC_Group4_2024_0102', 102, 'pending_review', false)
+VALUES ('c430fd7b-f9b4-5070-9917-706793db91ae', 'TNPSC_Group4_2024_0102', 102, 'needs_manual_review', false)
 ON CONFLICT (public_id) DO UPDATE SET verification_status = EXCLUDED.verification_status;
 
 
@@ -108,19 +108,25 @@ ON CONFLICT (question_id, option_key) DO UPDATE SET text_en = EXCLUDED.text_en, 
 
 
 INSERT INTO question_answers (id, question_id, correct_option, textbook_reference, is_verified)
-VALUES ('01e24fb4-1d0d-5757-a279-939bc995e748', 'c430fd7b-f9b4-5070-9917-706793db91ae', 'C', 'Standard 10 Science, LAWS OF MOTION, Topic: FORCE AND MOTION', false)
+VALUES ('01e24fb4-1d0d-5757-a279-939bc995e748', 'c430fd7b-f9b4-5070-9917-706793db91ae', 'C', 'Standard 10 Science, Laws of Motion, Topic: Linear Momentum', false)
 ON CONFLICT (question_id) DO UPDATE SET correct_option = EXCLUDED.correct_option;
 
 
 INSERT INTO question_topic_mapping (question_id, topic_id, is_primary, relevance_score)
-SELECT 'c430fd7b-f9b4-5070-9917-706793db91ae', id, true, 0.99
-FROM topics WHERE title_en = 'FORCE AND MOTION' LIMIT 1
+SELECT 'c430fd7b-f9b4-5070-9917-706793db91ae', id, true, 0.622
+FROM topics WHERE title_en = 'Linear Momentum' LIMIT 1
 ON CONFLICT (question_id, topic_id) DO NOTHING;
 
 
 INSERT INTO question_topic_mapping (question_id, topic_id, is_primary, relevance_score)
-SELECT 'c430fd7b-f9b4-5070-9917-706793db91ae', id, false, 0.569
-FROM topics WHERE title_en = 'NEWTON''S LAWS OF MOTION' LIMIT 1
+SELECT 'c430fd7b-f9b4-5070-9917-706793db91ae', id, false, 0.311
+FROM topics WHERE title_en = 'Force and Motion' LIMIT 1
+ON CONFLICT (question_id, topic_id) DO NOTHING;
+
+
+INSERT INTO question_topic_mapping (question_id, topic_id, is_primary, relevance_score)
+SELECT 'c430fd7b-f9b4-5070-9917-706793db91ae', id, false, 0.311
+FROM topics WHERE title_en = 'Weightlessness' LIMIT 1
 ON CONFLICT (question_id, topic_id) DO NOTHING;
 
 
@@ -165,13 +171,13 @@ ON CONFLICT (question_id, option_key) DO UPDATE SET text_en = EXCLUDED.text_en, 
 
 
 INSERT INTO question_answers (id, question_id, correct_option, textbook_reference, is_verified)
-VALUES ('94212853-464b-5467-b29a-385550ccf264', '798a0ee6-aaf3-596f-9d11-56d05817f006', 'B', 'Standard 10 Science, OPTICS, Topic: PROPERTIES OF LIGHT', false)
+VALUES ('94212853-464b-5467-b29a-385550ccf264', '798a0ee6-aaf3-596f-9d11-56d05817f006', 'B', 'Standard 10 Science, Electricity, Topic: Ohm''s Law', false)
 ON CONFLICT (question_id) DO UPDATE SET correct_option = EXCLUDED.correct_option;
 
 
 INSERT INTO question_topic_mapping (question_id, topic_id, is_primary, relevance_score)
-SELECT '798a0ee6-aaf3-596f-9d11-56d05817f006', id, true, 0.953
-FROM topics WHERE title_en = 'PROPERTIES OF LIGHT' LIMIT 1
+SELECT '798a0ee6-aaf3-596f-9d11-56d05817f006', id, true, 0.886
+FROM topics WHERE title_en = 'Ohm''s Law' LIMIT 1
 ON CONFLICT (question_id, topic_id) DO NOTHING;
 
 
@@ -182,8 +188,8 @@ ON CONFLICT (question_id, topic_id) DO NOTHING;
 
 
 INSERT INTO question_topic_mapping (question_id, topic_id, is_primary, relevance_score)
-SELECT '798a0ee6-aaf3-596f-9d11-56d05817f006', id, false, 0.1
-FROM topics WHERE title_en = 'NEWTON''S LAWS OF MOTION' LIMIT 1
+SELECT '798a0ee6-aaf3-596f-9d11-56d05817f006', id, false, 0.343
+FROM topics WHERE title_en = 'Refraction of Light' LIMIT 1
 ON CONFLICT (question_id, topic_id) DO NOTHING;
 
 

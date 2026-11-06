@@ -23,7 +23,7 @@
     },
     "correct_answer": "B",
     "source_page": 1,
-    "verification_status": "pending_review",
+    "verification_status": "needs_manual_review",
     "has_diagram": false,
     "is_key_revised": false,
     "is_key_challenged": null,
@@ -31,29 +31,29 @@
     "suggested_classification": {
       "standard": 10,
       "subject": "Science",
-      "unit": "LAWS OF MOTION",
-      "chapter": "LAWS OF MOTION",
-      "topic": "NEWTON'S LAWS OF MOTION",
-      "confidence_score": 0.99
+      "unit": "Laws of Motion",
+      "chapter": "Laws of Motion",
+      "topic": "Force and Motion",
+      "confidence_score": 0.661
     },
     "candidate_topics": [
       {
         "subject": "Science",
-        "chapter": "LAWS OF MOTION",
-        "topic": "NEWTON'S LAWS OF MOTION",
-        "score": 0.99
+        "chapter": "Laws of Motion",
+        "topic": "Force and Motion",
+        "score": 0.661
       },
       {
         "subject": "Science",
-        "chapter": "LAWS OF MOTION",
-        "topic": "FORCE AND MOTION",
-        "score": 0.567
+        "chapter": "Laws of Motion",
+        "topic": "Newton's Laws of Motion",
+        "score": 0.65
       },
       {
-        "subject": "General Knowledge",
-        "chapter": "General Knowledge",
-        "topic": "Static GK",
-        "score": 0.136
+        "subject": "Science",
+        "chapter": "Laws of Motion",
+        "topic": "Weightlessness",
+        "score": 0.325
       }
     ]
   },
@@ -81,7 +81,7 @@
     },
     "correct_answer": "C",
     "source_page": 1,
-    "verification_status": "pending_review",
+    "verification_status": "needs_manual_review",
     "has_diagram": false,
     "is_key_revised": false,
     "is_key_challenged": null,
@@ -89,23 +89,29 @@
     "suggested_classification": {
       "standard": 10,
       "subject": "Science",
-      "unit": "LAWS OF MOTION",
-      "chapter": "LAWS OF MOTION",
-      "topic": "FORCE AND MOTION",
-      "confidence_score": 0.99
+      "unit": "Laws of Motion",
+      "chapter": "Laws of Motion",
+      "topic": "Linear Momentum",
+      "confidence_score": 0.622
     },
     "candidate_topics": [
       {
         "subject": "Science",
-        "chapter": "LAWS OF MOTION",
-        "topic": "FORCE AND MOTION",
-        "score": 0.99
+        "chapter": "Laws of Motion",
+        "topic": "Linear Momentum",
+        "score": 0.622
       },
       {
         "subject": "Science",
-        "chapter": "LAWS OF MOTION",
-        "topic": "NEWTON'S LAWS OF MOTION",
-        "score": 0.569
+        "chapter": "Laws of Motion",
+        "topic": "Force and Motion",
+        "score": 0.311
+      },
+      {
+        "subject": "Science",
+        "chapter": "Laws of Motion",
+        "topic": "Weightlessness",
+        "score": 0.311
       }
     ]
   },
@@ -141,17 +147,17 @@
     "suggested_classification": {
       "standard": 10,
       "subject": "Science",
-      "unit": "OPTICS",
-      "chapter": "OPTICS",
-      "topic": "PROPERTIES OF LIGHT",
-      "confidence_score": 0.953
+      "unit": "Electricity",
+      "chapter": "Electricity",
+      "topic": "Ohm's Law",
+      "confidence_score": 0.886
     },
     "candidate_topics": [
       {
         "subject": "Science",
-        "chapter": "OPTICS",
-        "topic": "PROPERTIES OF LIGHT",
-        "score": 0.953
+        "chapter": "Electricity",
+        "topic": "Ohm's Law",
+        "score": 0.886
       },
       {
         "subject": "Aptitude and Mental Ability",
@@ -161,9 +167,9 @@
       },
       {
         "subject": "Science",
-        "chapter": "LAWS OF MOTION",
-        "topic": "NEWTON'S LAWS OF MOTION",
-        "score": 0.1
+        "chapter": "Optics",
+        "topic": "Refraction of Light",
+        "score": 0.343
       }
     ]
   },

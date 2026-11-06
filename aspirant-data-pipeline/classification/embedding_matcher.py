@@ -54,3 +54,4 @@ class EmbeddingMatcher:
             results.append((self.index[idx], round(score, 3)))
 
         return results
+

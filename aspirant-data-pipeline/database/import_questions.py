@@ -108,3 +108,4 @@ ON CONFLICT (question_id, topic_id) DO NOTHING;
             f.write("\n".join(lines))
 
         print(f"[QuestionImporter] Generated SQL migration: {output_sql_path}")
+

@@ -29,22 +29,20 @@ def run_full_pipeline():
     print(f"  ✓ Exam Papers Catalogued: {len(tnpsc_collector.load_tracker())}")
 
     # 2. Extract Textbook Structure
-    print("\n[Step 2/6] Extracting Textbook Structure (Std 10 Science)...")
-    sample_tb_path = "aspirant-data/sources/textbooks/standard_10/science/english/std10_science_en_sample.txt"
-    with open(sample_tb_path, "r", encoding="utf-8") as f:
-        tb_text = f.read()
+    print("\n[Step 2/6] Extracting Full Official Textbook Structure (All 23 Units)...")
+    from extractors.official_textbook_parser import OfficialTextbookParser
+    real_parser = OfficialTextbookParser()
+    syllabus = real_parser.build_complete_syllabus()
 
-    layout_extractor = TextbookLayoutExtractor()
-    syllabus = layout_extractor.parse_textbook_structure(
-        pages=[{"page_number": 1, "raw_text": tb_text}],
-        standard=10,
-        subject="Science",
-        medium="English"
-    )
-    
+    output_json_path = "aspirant-data/extracted/std10_science_complete_real_syllabus.json"
+    os.makedirs(os.path.dirname(output_json_path), exist_ok=True)
+    with open(output_json_path, "w", encoding="utf-8") as f:
+        json.dump(syllabus, f, ensure_ascii=False, indent=2)
+
     total_chapters = len(syllabus["chapters"])
     total_topics = sum(len(c["topics"]) for c in syllabus["chapters"])
-    print(f"  ✓ Extracted {total_chapters} Chapters with {total_topics} Topics.")
+    print(f"  ✓ Extracted {total_chapters} Chapters with {total_topics} Topics from official curriculum.")
+    print(f"  ✓ Saved complete structured hierarchy to: {output_json_path}")
 
     # 3. Import Syllabus to Supabase
     print("\n[Step 3/6] Generating Supabase Syllabus Migration...")

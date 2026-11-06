@@ -102,3 +102,4 @@ class OCRExtractor:
             "is_ocr": True,
             "confidence": round(confidence, 2)
         }
+
