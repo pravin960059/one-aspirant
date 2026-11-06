@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+
+# Large binary educational PDFs and EPUBs (Stored locally / Cloudflare R2)
+*.pdf
+*.epub
+aspirant-data/sources/textbooks/**/*.pdf
+aspirant-data/sources/tnpsc/**/*.pdf
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

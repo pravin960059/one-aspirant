@@ -110,3 +110,4 @@ def update_tracker_table():
 
 if __name__ == "__main__":
     update_tracker_table()
+

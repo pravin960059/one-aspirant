@@ -16,3 +16,4 @@ for std in [6, 7, 8, 9, 10]:
         if title not in seen:
             seen.add(title)
             print(f"  • {title} [Available links: {len(b['links'])}]")
+

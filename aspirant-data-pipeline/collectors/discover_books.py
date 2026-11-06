@@ -44,3 +44,4 @@ def discover_all_books():
 
 if __name__ == "__main__":
     discover_all_books()
+
