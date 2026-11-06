@@ -1,0 +1,34 @@
+TAMIL NADU STATE BOARD - SAMACHEER KALVI
+STANDARD 10 - SCIENCE
+
+UNIT 1: LAWS OF MOTION
+
+1.1 FORCE AND MOTION
+Inertia:
+The inherent property of a body to resist any change in its state of rest or the state of uniform motion, unless it is influenced upon by an external unbalanced force, is known as ‘inertia’.
+Types of Inertia:
+Inertia of rest: The resistance of a body to change its state of rest.
+Inertia of motion: The resistance of a body to change its state of motion.
+Inertia of direction: The resistance of a body to change its direction of motion.
+
+Linear Momentum:
+The impact of a force is more if the velocity and the mass of the body are larger. The product of mass and velocity gives the magnitude of linear momentum. Formula: p = m * v. SI unit: kg m s^-1.
+
+1.2 NEWTON'S LAWS OF MOTION
+Newton's First Law:
+Every body continues to be in its state of rest or the state of uniform motion along a straight line unless it is acted upon by some external force. It gives the definition of force and inertia.
+
+Newton's Second Law of Motion:
+The force acting on a body is directly proportional to the rate of change of linear momentum: F = m * a. This law helps us to measure the magnitude of force, so it is also called the Law of Force.
+
+Newton's Third Law:
+For every action, there is an equal and opposite reaction: F_B = - F_A. Examples: Bird flight, bullet recoil from a gun, motion of rockets.
+
+UNIT 2: OPTICS
+
+2.1 PROPERTIES OF LIGHT
+Refraction:
+When a ray of light travels from one transparent medium into another obliquely, the path of the light undergoes deviation. This phenomenon is called refraction of light.
+
+Snell's Law:
+The ratio of the sine of the angle of incidence to the sine of the angle of refraction is equal to the ratio of refractive indices: sin(i) / sin(r) = mu2 / mu1.

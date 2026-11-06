@@ -1,0 +1,81 @@
+{
+  "standard": 10,
+  "subject": "Science",
+  "medium": "English",
+  "chapters": [
+    {
+      "chapter_number": 1,
+      "unit_number": 1,
+      "unit_title": "LAWS OF MOTION",
+      "title": "LAWS OF MOTION",
+      "page_start": 1,
+      "page_end": 1,
+      "topics": [
+        {
+          "topic_code": "1.1",
+          "name": "FORCE AND MOTION",
+          "source_page": 1,
+          "concepts": []
+        },
+        {
+          "topic_code": "1.2",
+          "name": "NEWTON'S LAWS OF MOTION",
+          "source_page": 1,
+          "concepts": []
+        },
+        {
+          "topic_code": "2.1",
+          "name": "PROPERTIES OF LIGHT",
+          "source_page": 1,
+          "concepts": [
+            {
+              "title": "UNIT 1",
+              "content": "LAWS OF MOTION",
+              "source_page": 1
+            },
+            {
+              "title": "Inertia of direction",
+              "content": "The inherent property of a body to resist any change in its state of rest or the state of uniform motion, unless it is influenced upon by an external unbalanced force, is known as ‘inertia’. The resistance of a body to change its state of rest. The resistance of a body to change its state of motion. The resistance of a body to change its direction of motion.",
+              "source_page": 1
+            },
+            {
+              "title": "Linear Momentum",
+              "content": "The impact of a force is more if the velocity and the mass of the body are larger. The product of mass and velocity gives the magnitude of linear momentum. Formula: p = m * v. SI unit: kg m s^-1.",
+              "source_page": 1
+            },
+            {
+              "title": "Newton's First Law",
+              "content": "Every body continues to be in its state of rest or the state of uniform motion along a straight line unless it is acted upon by some external force. It gives the definition of force and inertia.",
+              "source_page": 1
+            },
+            {
+              "title": "Newton's Second Law of Motion",
+              "content": "The force acting on a body is directly proportional to the rate of change of linear momentum: F = m * a. This law helps us to measure the magnitude of force, so it is also called the Law of Force.",
+              "source_page": 1
+            },
+            {
+              "title": "Newton's Third Law",
+              "content": "For every action, there is an equal and opposite reaction: F_B = - F_A. Examples: Bird flight, bullet recoil from a gun, motion of rockets.",
+              "source_page": 1
+            },
+            {
+              "title": "UNIT 2",
+              "content": "OPTICS",
+              "source_page": 1
+            },
+            {
+              "title": "Refraction",
+              "content": "When a ray of light travels from one transparent medium into another obliquely, the path of the light undergoes deviation. This phenomenon is called refraction of light.",
+              "source_page": 1
+            },
+            {
+              "title": "Snell's Law",
+              "content": "The ratio of the sine of the angle of incidence to the sine of the angle of refraction is equal to the ratio of refractive indices: sin(i) / sin(r) = mu2 / mu1.",
+              "source_page": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
