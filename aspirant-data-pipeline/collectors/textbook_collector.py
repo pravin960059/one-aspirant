@@ -107,3 +107,4 @@ class TextbookCollector:
                 r[f"{stage}_status"] = status_value
                 break
         self.save_tracker(rows)
+

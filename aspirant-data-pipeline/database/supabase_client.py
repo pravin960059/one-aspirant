@@ -43,3 +43,4 @@ class SupabaseClientWrapper:
         except Exception as e:
             print(f"[SupabaseClient] Error upserting into {table}: {e}")
             return None
+

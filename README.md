@@ -92,3 +92,4 @@ The pilot executes all three foundational components in order:
 1. **Source Collector**: Validates catalogued entries from [`textbooks_tracker.csv`](file:///d:/projects/one_Aspirant/aspirant-data/tracker/textbooks_tracker.csv) and [`tnpsc_papers_tracker.csv`](file:///d:/projects/one_Aspirant/aspirant-data/tracker/tnpsc_papers_tracker.csv).
 2. **Structure Extractor**: Parses textbook content into Chapter, Unit, Topic, and Concept nodes with source page numbers.
 3. **Supabase Importer**: Generates deterministic SQL migration [`aspirant-data/cleaned/supabase_syllabus_seed.sql`](file:///d:/projects/one_Aspirant/aspirant-data/cleaned/supabase_syllabus_seed.sql) ready for execution in Supabase.
+

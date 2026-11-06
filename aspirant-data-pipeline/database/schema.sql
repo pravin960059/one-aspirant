@@ -341,3 +341,4 @@ CREATE INDEX IF NOT EXISTS idx_q_topic_map_q ON question_topic_mapping(question_
 CREATE INDEX IF NOT EXISTS idx_q_topic_map_t ON question_topic_mapping(topic_id);
 CREATE INDEX IF NOT EXISTS idx_q_options_q ON question_options(question_id);
 CREATE INDEX IF NOT EXISTS idx_q_trans_q ON question_translations(question_id);
+

@@ -73,3 +73,4 @@ class WebsiteCollector:
         except Exception as e:
             print(f"[WebsiteCollector] Failed to download {url}: {e}")
             return False
+

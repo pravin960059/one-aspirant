@@ -1,5 +1,4 @@
 import re
-import json
 from typing import List, Dict, Any, Optional
 
 class TextbookLayoutExtractor:
@@ -25,51 +24,63 @@ class TextbookLayoutExtractor:
         chapters: List[Dict[str, Any]] = []
         current_chapter: Optional[Dict[str, Any]] = None
         current_topic: Optional[Dict[str, Any]] = None
+        current_concept: Optional[Dict[str, Any]] = None
 
-        # Regex patterns for Chapter, Unit, and Topic identification
-        unit_pattern = re.compile(r'(?:UNIT|அலகு)\s*[-:]?\s*(\d{1,2})\s*[-:]?\s*([^\n\r]+)', re.IGNORECASE)
-        topic_pattern = re.compile(r'^\s*(\d{1,2}\.\d{1,2}(?:\.\d{1,2})?)\s+([A-Z\u0B80-\u0BFF][^\n\r]+)', re.MULTILINE)
+        unit_pattern = re.compile(r'^\s*(?:UNIT|அலகு)\s*[-:]?\s*(\d{1,2})\s*[-:]?\s*([^\n\r]+)', re.IGNORECASE)
+        topic_pattern = re.compile(r'^\s*(\d{1,2}\.\d{1,2}(?:\.\d{1,2})?)\s+([A-Z\u0B80-\u0BFF][^\n\r]+)', re.IGNORECASE)
 
         for page in pages:
             page_num = page.get("page_number", 1)
             raw_text = page.get("raw_text", "")
             lines = raw_text.split('\n')
 
-            # Check for Unit/Chapter declaration on page
-            unit_match = unit_pattern.search(raw_text)
-            if unit_match:
-                unit_num = int(unit_match.group(1))
-                unit_title = unit_match.group(2).strip()
-
-                if current_chapter:
-                    current_chapter["page_end"] = page_num - 1
-                    chapters.append(current_chapter)
-
-                current_chapter = {
-                    "chapter_number": unit_num,
-                    "unit_number": unit_num,
-                    "unit_title": unit_title,
-                    "title": unit_title,
-                    "page_start": page_num,
-                    "page_end": page_num,
-                    "topics": []
-                }
-                current_topic = None
-
-            # Look for numbered topics (e.g. "1.1 FORCE AND MOTION", "1.2 NEWTON'S LAWS OF MOTION")
             for line in lines:
-                topic_match = topic_pattern.match(line)
+                line_str = line.strip()
+                if not line_str:
+                    continue
+
+                # 1. Check for Unit / Chapter Heading
+                unit_match = unit_pattern.match(line_str)
+                if unit_match:
+                    unit_num = int(unit_match.group(1))
+                    unit_title = unit_match.group(2).strip()
+
+                    if current_concept and current_topic:
+                        current_topic["concepts"].append(current_concept)
+                        current_concept = None
+
+                    if current_chapter:
+                        current_chapter["page_end"] = page_num
+                        chapters.append(current_chapter)
+
+                    current_chapter = {
+                        "chapter_number": unit_num,
+                        "unit_number": unit_num,
+                        "unit_title": unit_title,
+                        "title": unit_title,
+                        "page_start": page_num,
+                        "page_end": page_num,
+                        "topics": []
+                    }
+                    current_topic = None
+                    continue
+
+                # 2. Check for Topic Heading (e.g. 1.1 FORCE AND MOTION)
+                topic_match = topic_pattern.match(line_str)
                 if topic_match:
                     topic_code = topic_match.group(1).strip()
                     topic_title = topic_match.group(2).strip()
 
+                    if current_concept and current_topic:
+                        current_topic["concepts"].append(current_concept)
+                        current_concept = None
+
                     if not current_chapter:
-                        # Fallback chapter container
                         current_chapter = {
-                            "chapter_number": int(topic_code.split('.')[0]) if '.' in topic_code else 1,
+                            "chapter_number": 1,
                             "unit_number": 1,
-                            "unit_title": f"Chapter {topic_code.split('.')[0]}",
-                            "title": f"Chapter {topic_code.split('.')[0]}",
+                            "unit_title": f"Chapter 1",
+                            "title": f"Chapter 1",
                             "page_start": page_num,
                             "page_end": page_num,
                             "topics": []
@@ -82,55 +93,34 @@ class TextbookLayoutExtractor:
                         "concepts": []
                     }
                     current_chapter["topics"].append(current_topic)
+                    continue
 
-            # If inside a topic, extract concepts / definitions / formulas
-            if current_topic and len(lines) > 2:
-                self._extract_concepts_from_page(lines, current_topic, page_num)
+                # 3. Check for Concept Heading / Definition (e.g. "Inertia:", "Snell's Law:")
+                if current_topic:
+                    if ":" in line_str and len(line_str.split(":")[0]) < 45:
+                        parts = line_str.split(":", 1)
+                        if current_concept:
+                            current_topic["concepts"].append(current_concept)
+
+                        current_concept = {
+                            "title": parts[0].strip(),
+                            "content": parts[1].strip() if parts[1].strip() else "",
+                            "source_page": page_num
+                        }
+                    elif current_concept:
+                        current_concept["content"] = f"{current_concept['content']} {line_str}".strip()
+
+            if current_concept and current_topic:
+                current_topic["concepts"].append(current_concept)
+                current_concept = None
 
         if current_chapter:
             current_chapter["page_end"] = pages[-1].get("page_number", current_chapter["page_start"])
             chapters.append(current_chapter)
 
-        result = {
+        return {
             "standard": standard,
             "subject": subject,
             "medium": medium,
             "chapters": chapters
         }
-
-        return result
-
-    def _extract_concepts_from_page(self, lines: List[str], current_topic: Dict[str, Any], page_num: int):
-        """Identifies key concepts, formulas, and definitions from paragraph text."""
-        buffer = []
-        concept_title = ""
-
-        for line in lines:
-            line_str = line.strip()
-            if not line_str:
-                if concept_title and buffer:
-                    content_text = " ".join(buffer).strip()
-                    current_topic["concepts"].append({
-                        "title": concept_title,
-                        "content": content_text,
-                        "source_page": page_num
-                    })
-                    buffer = []
-                    concept_title = ""
-                continue
-
-            # Look for concept headings (e.g. "Inertia:", "Newton's First Law:", "Linear Momentum:")
-            if ":" in line_str and len(line_str.split(":")[0]) < 50:
-                parts = line_str.split(":", 1)
-                concept_title = parts[0].strip()
-                if parts[1].strip():
-                    buffer.append(parts[1].strip())
-            elif concept_title:
-                buffer.append(line_str)
-
-        if concept_title and buffer:
-            current_topic["concepts"].append({
-                "title": concept_title,
-                "content": " ".join(buffer).strip(),
-                "source_page": page_num
-            })

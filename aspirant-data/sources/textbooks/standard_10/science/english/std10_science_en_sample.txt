@@ -32,3 +32,4 @@ When a ray of light travels from one transparent medium into another obliquely, 
 
 Snell's Law:
 The ratio of the sine of the angle of incidence to the sine of the angle of refraction is equal to the ratio of refractive indices: sin(i) / sin(r) = mu2 / mu1.
+

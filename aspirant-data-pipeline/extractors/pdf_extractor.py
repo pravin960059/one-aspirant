@@ -107,3 +107,4 @@ class PDFExtractor:
         doc.close()
         print(f"[PDFExtractor] Extracted {len(extracted_pages)} pages for {source_id} to {save_dir}")
         return extracted_pages
+

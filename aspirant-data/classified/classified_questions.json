@@ -1,0 +1,201 @@
+[
+  {
+    "question_code": "TNPSC_Group4_2024_0101",
+    "exam_group": "Group 4",
+    "exam_year": 2024,
+    "question_number": 101,
+    "language": "Bilingual",
+    "question_text_en": "Which law of motion helps us to measure the magnitude of force?",
+    "question_text_ta": "விசையின் மதிப்பினை அளவிட உதவும் நியூட்டனின் இயக்க விதி எது?",
+    "options_en": {
+      "A": "Newton's First Law / நியூட்டனின் முதல் விதி",
+      "B": "Newton's Second Law / நியூட்டனின் இரண்டாம் விதி",
+      "C": "Newton's Third Law / நியூட்டனின் மூன்றாம் விதி",
+      "D": "Newton's Law of Gravitation / நியூட்டனின் ஈர்ப்பியல் விதி",
+      "E": "Answer not known / விடை தெரியவில்லை"
+    },
+    "options_ta": {
+      "A": "Newton's First Law / நியூட்டனின் முதல் விதி",
+      "B": "Newton's Second Law / நியூட்டனின் இரண்டாம் விதி",
+      "C": "Newton's Third Law / நியூட்டனின் மூன்றாம் விதி",
+      "D": "Newton's Law of Gravitation / நியூட்டனின் ஈர்ப்பியல் விதி",
+      "E": "Answer not known / விடை தெரியவில்லை"
+    },
+    "correct_answer": "B",
+    "source_page": 1,
+    "verification_status": "pending_review",
+    "has_diagram": false,
+    "is_key_revised": false,
+    "is_key_challenged": null,
+    "key_remarks": null,
+    "suggested_classification": {
+      "standard": 10,
+      "subject": "Science",
+      "unit": "LAWS OF MOTION",
+      "chapter": "LAWS OF MOTION",
+      "topic": "NEWTON'S LAWS OF MOTION",
+      "confidence_score": 0.99
+    },
+    "candidate_topics": [
+      {
+        "subject": "Science",
+        "chapter": "LAWS OF MOTION",
+        "topic": "NEWTON'S LAWS OF MOTION",
+        "score": 0.99
+      },
+      {
+        "subject": "Science",
+        "chapter": "LAWS OF MOTION",
+        "topic": "FORCE AND MOTION",
+        "score": 0.567
+      },
+      {
+        "subject": "General Knowledge",
+        "chapter": "General Knowledge",
+        "topic": "Static GK",
+        "score": 0.136
+      }
+    ]
+  },
+  {
+    "question_code": "TNPSC_Group4_2024_0102",
+    "exam_group": "Group 4",
+    "exam_year": 2024,
+    "question_number": 102,
+    "language": "Bilingual",
+    "question_text_en": "The inherent property of a body to resist any change in its state of rest or uniform motion is called:",
+    "question_text_ta": "ஒரு பொருள் தனது ஓய்வு நிலையையோ அல்லது சீரான இயக்க நிலையையோ மாற்றிக்கொள்ள இயலாத பண்பு எவ்வாறு அழைக்கப்படுகிறது?",
+    "options_en": {
+      "A": "Momentum / உந்தம்",
+      "B": "Impulse / கணத்தாக்கு",
+      "C": "Inertia / நிலைமம்",
+      "D": "Acceleration / முடுக்கம்",
+      "E": "Answer not known / விடை தெரியவில்லை"
+    },
+    "options_ta": {
+      "A": "Momentum / உந்தம்",
+      "B": "Impulse / கணத்தாக்கு",
+      "C": "Inertia / நிலைமம்",
+      "D": "Acceleration / முடுக்கம்",
+      "E": "Answer not known / விடை தெரியவில்லை"
+    },
+    "correct_answer": "C",
+    "source_page": 1,
+    "verification_status": "pending_review",
+    "has_diagram": false,
+    "is_key_revised": false,
+    "is_key_challenged": null,
+    "key_remarks": null,
+    "suggested_classification": {
+      "standard": 10,
+      "subject": "Science",
+      "unit": "LAWS OF MOTION",
+      "chapter": "LAWS OF MOTION",
+      "topic": "FORCE AND MOTION",
+      "confidence_score": 0.99
+    },
+    "candidate_topics": [
+      {
+        "subject": "Science",
+        "chapter": "LAWS OF MOTION",
+        "topic": "FORCE AND MOTION",
+        "score": 0.99
+      },
+      {
+        "subject": "Science",
+        "chapter": "LAWS OF MOTION",
+        "topic": "NEWTON'S LAWS OF MOTION",
+        "score": 0.569
+      }
+    ]
+  },
+  {
+    "question_code": "TNPSC_Group4_2024_0103",
+    "exam_group": "Group 4",
+    "exam_year": 2024,
+    "question_number": 103,
+    "language": "Bilingual",
+    "question_text_en": "The ratio of the sine of angle of incidence to the sine of angle of refraction is a constant. This law is known as:",
+    "question_text_ta": "படுகோணத்தின் சைன் மதிப்பிற்கும் விலகுகோணத்தின் சைன் மதிப்பிற்கும் இடையே உள்ள தகவு ஒரு மாறிலியாகும். இவ்விதி எவ்வாறு அழைக்கப்படுகிறது?",
+    "options_en": {
+      "A": "Ohm's Law / ஓம் விதி",
+      "B": "Snell's Law / ஸ்நெல் விதி",
+      "C": "Boyle's Law / பாயில் விதி",
+      "D": "Charles's Law / சார்லஸ் விதி",
+      "E": "Answer not known / விடை தெரியவில்லை"
+    },
+    "options_ta": {
+      "A": "Ohm's Law / ஓம் விதி",
+      "B": "Snell's Law / ஸ்நெல் விதி",
+      "C": "Boyle's Law / பாயில் விதி",
+      "D": "Charles's Law / சார்லஸ் விதி",
+      "E": "Answer not known / விடை தெரியவில்லை"
+    },
+    "correct_answer": "B",
+    "source_page": 1,
+    "verification_status": "pending_review",
+    "has_diagram": false,
+    "is_key_revised": false,
+    "is_key_challenged": null,
+    "key_remarks": null,
+    "suggested_classification": {
+      "standard": 10,
+      "subject": "Science",
+      "unit": "OPTICS",
+      "chapter": "OPTICS",
+      "topic": "PROPERTIES OF LIGHT",
+      "confidence_score": 0.953
+    },
+    "candidate_topics": [
+      {
+        "subject": "Science",
+        "chapter": "OPTICS",
+        "topic": "PROPERTIES OF LIGHT",
+        "score": 0.953
+      },
+      {
+        "subject": "Aptitude and Mental Ability",
+        "chapter": "Aptitude and Mental Ability",
+        "topic": "Simplification, Percentage, Ratio, LCM & HCF",
+        "score": 0.525
+      },
+      {
+        "subject": "Science",
+        "chapter": "LAWS OF MOTION",
+        "topic": "NEWTON'S LAWS OF MOTION",
+        "score": 0.1
+      }
+    ]
+  },
+  {
+    "question_code": "TNPSC_Group4_2024_0104",
+    "exam_group": "Group 4",
+    "exam_year": 2024,
+    "question_number": 104,
+    "language": "Bilingual",
+    "question_text_en": "If the cost price of 15 pens is equal to the selling price of 20 pens, find the loss percentag",
+    "question_text_ta": null,
+    "options_en": {
+      "E": "Answer not known / விடை தெரியவில்லை",
+      "A": "20%",
+      "B": "25%",
+      "C": "30%",
+      "D": "15%"
+    },
+    "options_ta": {
+      "E": "Answer not known / விடை தெரியவில்லை"
+    },
+    "correct_answer": "B",
+    "source_page": 1,
+    "verification_status": "needs_manual_review",
+    "has_diagram": false,
+    "is_key_revised": false,
+    "is_key_challenged": null,
+    "key_remarks": null,
+    "suggested_classification": {
+      "subject": "General Knowledge",
+      "topic": "Unclassified",
+      "confidence_score": 0.0
+    }
+  }
+]

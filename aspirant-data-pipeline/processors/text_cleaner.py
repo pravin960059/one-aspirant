@@ -56,3 +56,4 @@ class TextCleaner:
         legacy_tokens = [",g;", "k^", "jpd;", "vd;", "fs;"]
         match_count = sum(1 for token in legacy_tokens if token in text)
         return match_count >= 3
+

@@ -104,3 +104,4 @@ class TNPSCCollector:
                 r[f"{stage}_status"] = status_value
                 break
         self.save_tracker(rows)
+
