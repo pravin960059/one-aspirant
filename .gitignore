@@ -8,6 +8,10 @@ env/
 venv/
 .venv/
 
+# Environment secrets
+.env
+*.env
+
 # Large binary educational PDFs and EPUBs (Stored locally / Cloudflare R2)
 *.pdf
 *.epub
@@ -19,4 +23,3 @@ aspirant-data/sources/tnpsc/**/*.pdf
 Thumbs.db
 .vscode/
 .idea/
-

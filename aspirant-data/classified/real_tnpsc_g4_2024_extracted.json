@@ -1,0 +1,346 @@
+[
+  {
+    "question_id": "TNPSC_G4_2024_0101",
+    "question_number": 101,
+    "exam_group": "Group 4",
+    "exam_year": 2024,
+    "exam_name": "Combined Civil Services Examination IV (2024)",
+    "question_text_ta": "திராட்சை மற்றும் தக்காளியில் உள்ள அமிலங்கள் ___________ ஆகும்.",
+    "question_text_en": "The acids present in Grape and Tomato are ___________,",
+    "options": {
+      "A": {
+        "text_ta": "மாலிக் அமிலம், சிட்ரிக் அமிலம்",
+        "text_en": "Malic acid, Citric acid"
+      },
+      "B": {
+        "text_ta": "அசிட்டிக் அமிலம், லாக்டிக் அமிலம்",
+        "text_en": "Acetic acid, Lactic acid"
+      },
+      "C": {
+        "text_ta": "டார்டாரிக் அமிலம், ஆக்ஸாலிக் அமிலம்",
+        "text_en": "Tartaric acid, Oxalic acid"
+      },
+      "D": {
+        "text_ta": "அஸ்கார்பிக் அமிலம், டானிக் அமிலம்",
+        "text_en": "Ascorbic acid, Tannic acid"
+      },
+      "E": {
+        "text_ta": "விடை தெரியவில்லை",
+        "text_en": "Answer not known"
+      }
+    },
+    "correct_answer": "C",
+    "classification": {
+      "standard": 10,
+      "subject": "Science",
+      "unit": "Carbon and its Compounds",
+      "chapter": "Carbon and its Compounds",
+      "topic": "Ethanol and Ethanoic Acid",
+      "confidence": 0.32
+    },
+    "source_paper": "tnpsc_g4_2024_question_paper.pdf",
+    "source_page": 29,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "question_id": "TNPSC_G4_2024_0102",
+    "question_number": 102,
+    "exam_group": "Group 4",
+    "exam_year": 2024,
+    "exam_name": "Combined Civil Services Examination IV (2024)",
+    "question_text_ta": "கீழ்க்காண்பவற்றை பொருத்துக:\n(a) பெருமூளையடி புறணி\n(b) ஹைப்போதலாமஸ்\n(c) சிறுமூளை\n(d) பான்ஸ்\n\n1. உடல் வெப்பநிலையைக் கட்டுப்படுத்துதல்\n2. உணர்வுகளைப் பெறுதல்\n3. உறக்க-விழிப்பு சுழற்சி\n4. உடல் சமநிலை",
+    "question_text_en": "Match the following:\n(a) Cerebral cortex\n(b) Hypothalamus\n(c) Cerebellum\n(d) Pons\n\n1. Temperature control\n2. Sensory perception\n3. Role in sleep-awake cycle\n4. Maintenance of posture and balance",
+    "options": {
+      "A": {
+        "text_ta": "(a) 1 (b) 3 (c) 2 (d) 4",
+        "text_en": "(a) 1 (b) 3 (c) 2 (d) 4"
+      },
+      "B": {
+        "text_ta": "(a) 2 (b) 3 (c) 4 (d) 1",
+        "text_en": "(a) 2 (b) 3 (c) 4 (d) 1"
+      },
+      "C": {
+        "text_ta": "(a) 2 (b) 1 (c) 3 (d) 4",
+        "text_en": "(a) 2 (b) 1 (c) 3 (d) 4"
+      },
+      "D": {
+        "text_ta": "(a) 2 (b) 1 (c) 4 (d) 3",
+        "text_en": "(a) 2 (b) 1 (c) 4 (d) 3"
+      },
+      "E": {
+        "text_ta": "விடை தெரியவில்லை",
+        "text_en": "Answer not known"
+      }
+    },
+    "correct_answer": "D",
+    "classification": {
+      "standard": 10,
+      "subject": "Science",
+      "unit": "Thermal Physics",
+      "chapter": "Thermal Physics",
+      "topic": "Temperature",
+      "confidence": 0.494
+    },
+    "source_paper": "tnpsc_g4_2024_question_paper.pdf",
+    "source_page": 30,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "question_id": "TNPSC_G4_2024_0103",
+    "question_number": 103,
+    "exam_group": "Group 4",
+    "exam_year": 2024,
+    "exam_name": "Combined Civil Services Examination IV (2024)",
+    "question_text_ta": "103. கீழ்க்காண்பனவற்றை பொருத்துக :\n\n(a) கொனிமீட்\n(b) டைட்டன்\n(c) நெப்டியூன்\n(d) ட்ரைட்டான்\n\n1. அதன் கோளின் சுழற்சிக்கு எதிர் திசையில் சுற்றும்\n2. பச்சை நிற விண்மீன் போன்ற தோற்றம்\n3. சூரிய மண்டலத்தின் மேகங்களுடன் கூடிய நிலவு\n4. சூரிய மண்டலத்தின் மிகப் பெரிய நிலவு",
+    "question_text_en": "103. Match the following :\n\n(a) Ganymede\n(b) Titan\n(c) Neptune\n(d) Triton\n\n1. Moves in opposite direction to the direction of the spin of its planet\n2. Greenish star like appearance\n3. Moon with clouds in our solar system\n4. Largest moon of our solar system",
+    "options": {
+      "A": {
+        "text_ta": "(a) 4 (b) 3 (c) 2 (d) 1",
+        "text_en": "(a) 4 (b) 3 (c) 2 (d) 1"
+      },
+      "B": {
+        "text_ta": "(a) 3 (b) 4 (c) 1 (d) 2",
+        "text_en": "(a) 3 (b) 4 (c) 1 (d) 2"
+      },
+      "C": {
+        "text_ta": "(a) 2 (b) 3 (c) 4 (d) 1",
+        "text_en": "(a) 2 (b) 3 (c) 4 (d) 1"
+      },
+      "D": {
+        "text_ta": "(a) 4 (b) 1 (c) 2 (d) 3",
+        "text_en": "(a) 4 (b) 1 (c) 2 (d) 3"
+      },
+      "E": {
+        "text_ta": "விடை தெரியவில்லை",
+        "text_en": "Answer not known"
+      }
+    },
+    "correct_answer": "A",
+    "classification": {
+      "standard": 10,
+      "subject": "Science",
+      "unit": "Nervous System",
+      "chapter": "Nervous System",
+      "topic": "Structure of Neuron",
+      "confidence": 0.286
+    },
+    "source_paper": "tnpsc_g4_2024_question_paper.pdf",
+    "source_page": 31,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "question_id": "TNPSC_G4_2024_0104",
+    "question_number": 104,
+    "exam_group": "Group 4",
+    "exam_year": 2024,
+    "exam_name": "Combined Civil Services Examination IV (2024)",
+    "question_text_ta": "நகராட்சி நிர்வாகத்தின் முதன்மை நிர்வாக அலுவலர் யார்?",
+    "question_text_en": "Who is the Chief Executive Authority of the Municipal Corporation?",
+    "options": {
+      "A": {
+        "text_ta": "நகர மேலாளர்",
+        "text_en": "City Manager"
+      },
+      "B": {
+        "text_ta": "நகராட்சி ஆணையர்",
+        "text_en": "Municipal Commissioner"
+      },
+      "C": {
+        "text_ta": "மாவட்ட ஆட்சியர்",
+        "text_en": "Collector"
+      },
+      "D": {
+        "text_ta": "காவல்துறறை உதவி ஆணையர்",
+        "text_en": "Assistant Commissioner of Police"
+      },
+      "E": {
+        "text_ta": "விடை தெரியவில்லை",
+        "text_en": "Answer not known"
+      }
+    },
+    "correct_answer": "B",
+    "classification": {
+      "standard": null,
+      "subject": "General Knowledge",
+      "unit": "General Studies",
+      "chapter": "General Studies",
+      "topic": "Unclassified",
+      "confidence": 0.0
+    },
+    "source_paper": "tnpsc_g4_2024_question_paper.pdf",
+    "source_page": 32,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "question_id": "TNPSC_G4_2024_0105",
+    "question_number": 105,
+    "exam_group": "Group 4",
+    "exam_year": 2024,
+    "exam_name": "Combined Civil Services Examination IV (2024)",
+    "question_text_ta": "வரலாற்றில் சிறந்த சொற்பொழிவுகளில் ஒன்றான, “எனக்கு ஒரு கனவு இருக்கிறது” என்று கூறியது",
+    "question_text_en": "One of history's great oration, “I have a dream” was given by",
+    "options": {
+      "A": {
+        "text_ta": "வின்ஸ்டன் சர்ச்சில்",
+        "text_en": "Winston Churchill"
+      },
+      "B": {
+        "text_ta": "பால் கென்னடி",
+        "text_en": "Paul Kennedy"
+      },
+      "C": {
+        "text_ta": "மார்ட்டின் லூதர் கிங்",
+        "text_en": "Martin Luther King"
+      },
+      "D": {
+        "text_ta": "ஆபிரகாம் லிங்கன்",
+        "text_en": "Abraham Lincoln"
+      },
+      "E": {
+        "text_ta": "விடை தெரியவில்லை",
+        "text_en": "Answer not known"
+      }
+    },
+    "correct_answer": "C",
+    "classification": {
+      "standard": null,
+      "subject": "General Knowledge",
+      "unit": "General Studies",
+      "chapter": "General Studies",
+      "topic": "Unclassified",
+      "confidence": 0.0
+    },
+    "source_paper": "tnpsc_g4_2024_question_paper.pdf",
+    "source_page": 32,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "question_id": "TNPSC_G4_2024_0106",
+    "question_number": 106,
+    "exam_group": "Group 4",
+    "exam_year": 2024,
+    "exam_name": "Combined Civil Services Examination IV (2024)",
+    "question_text_ta": "சமக்ரா சிக்ஷா அபியான் திட்டத்தின் நோக்கம்",
+    "question_text_en": "Samagara Shiksha Abhiyan Scheme aims to",
+    "options": {
+      "A": {
+        "text_ta": "பொதுக் கல்வியுடன் தொழிற்கல்வியை இணைப்பது",
+        "text_en": "Integrate vocational education with General Academic Education"
+      },
+      "B": {
+        "text_ta": "தொழில் நுட்பக் கல்வியுடன் உயர் கல்வியை இணைப்பது",
+        "text_en": "Integrate Technical Education with Higher Education"
+      },
+      "C": {
+        "text_ta": "பொதுக் கல்வியுடன் ஆசிரியர் கல்வியை இணைப்பது",
+        "text_en": "Integrate Teacher Education with General Education"
+      },
+      "D": {
+        "text_ta": "முறைசார்ந்த கல்வியுடன் முறைசாராக் கல்வியை இணைப்பது",
+        "text_en": "Integrate Formal Education with Non-formal Education"
+      },
+      "E": {
+        "text_ta": "விடை தெரியவில்லை",
+        "text_en": "Answer not known"
+      }
+    },
+    "correct_answer": "A",
+    "classification": {
+      "standard": 10,
+      "subject": "Science",
+      "unit": "Environmental Management",
+      "chapter": "Environmental Management",
+      "topic": "Non-Conventional Energy Sources",
+      "confidence": 0.307
+    },
+    "source_paper": "tnpsc_g4_2024_question_paper.pdf",
+    "source_page": 33,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "question_id": "TNPSC_G4_2024_0107",
+    "question_number": 107,
+    "exam_group": "Group 4",
+    "exam_year": 2024,
+    "exam_name": "Combined Civil Services Examination IV (2024)",
+    "question_text_ta": "“அம்பேத்கர் : ஒரு வாழ்க்கை” என்னும் புத்தகத்தை எழுதியவர் யார்?",
+    "question_text_en": "Who is the author of the book “Ambedkar : A Life”?",
+    "options": {
+      "A": {
+        "text_ta": "சசி தரூர்",
+        "text_en": "Shashi Tharoor"
+      },
+      "B": {
+        "text_ta": "அஸ்வின் பெர்னாண்டஸ்",
+        "text_en": "Ashwin Fernandes"
+      },
+      "C": {
+        "text_ta": "மேக்நாத் தேசாய்",
+        "text_en": "Meghnad Desai"
+      },
+      "D": {
+        "text_ta": "சத்யஜித் ரே",
+        "text_en": "Satyajit Ray"
+      },
+      "E": {
+        "text_ta": "விடை தெரியவில்லை",
+        "text_en": "Answer not known"
+      }
+    },
+    "correct_answer": "A",
+    "classification": {
+      "standard": 10,
+      "subject": "Science",
+      "unit": "Origin and Evolution of Life",
+      "chapter": "Origin and Evolution of Life",
+      "topic": "Evidence for Evolution",
+      "confidence": 0.32
+    },
+    "source_paper": "tnpsc_g4_2024_question_paper.pdf",
+    "source_page": 33,
+    "verification_status": "needs_manual_review"
+  },
+  {
+    "question_id": "TNPSC_G4_2024_0108",
+    "question_number": 108,
+    "exam_group": "Group 4",
+    "exam_year": 2024,
+    "exam_name": "Combined Civil Services Examination IV (2024)",
+    "question_text_ta": "மதம் மற்றும் வழிபாட்டுத் தலங்களைப் பொருத்துக :\nமதம்\n(a) சமணம்\n(b) ஜூடாய்ஸம்\n(c) புத்தமதம்\n(d) ஜெராஸ்ட்ரியம்\nவழிபாட்டுத் தலம்\n1. சினகாக்\n2. அகியாரி\n3. பசாதி\n4. விஹாரா",
+    "question_text_en": "Match the Religion and Place of worship :\nReligion\n(a) Jainism\n(b) Judaism\n(c) Buddhism\n(d) Zoroastrianism\nPlaces of worship\n1. Synagogue\n2. Agiyari\n3. Basadi\n4. Vihara",
+    "options": {
+      "A": {
+        "text_ta": "(a) 2 (b) 4 (c) 1 (d) 3",
+        "text_en": "(a) 2 (b) 4 (c) 1 (d) 3"
+      },
+      "B": {
+        "text_ta": "(a) 2 (b) 3 (c) 1 (d) 4",
+        "text_en": "(a) 2 (b) 3 (c) 1 (d) 4"
+      },
+      "C": {
+        "text_ta": "(a) 1 (b) 4 (c) 2 (d) 3",
+        "text_en": "(a) 1 (b) 4 (c) 2 (d) 3"
+      },
+      "D": {
+        "text_ta": "(a) 3 (b) 1 (c) 4 (d) 2",
+        "text_en": "(a) 3 (b) 1 (c) 4 (d) 2"
+      },
+      "E": {
+        "text_ta": "விடை தெரியவில்லை",
+        "text_en": "Answer not known"
+      }
+    },
+    "correct_answer": "D",
+    "classification": {
+      "standard": null,
+      "subject": "General Knowledge",
+      "unit": "General Studies",
+      "chapter": "General Studies",
+      "topic": "Unclassified",
+      "confidence": 0.0
+    },
+    "source_paper": "tnpsc_g4_2024_question_paper.pdf",
+    "source_page": 34,
+    "verification_status": "needs_manual_review"
+  }
+]
