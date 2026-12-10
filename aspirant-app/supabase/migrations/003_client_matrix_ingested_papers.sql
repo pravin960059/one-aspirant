@@ -85,252 +85,252 @@ ON CONFLICT (slug) DO UPDATE SET
 
 -- 2. UPSERT SYLLABUS TOPICS (Mirrored from Client PYQ Sheet)
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('82def11d-038b-5afe-bbb4-642d252cf785', 'dbc571eb-d82f-596a-92de-e24155ab607d', 'tamil-ilakkanam', 'Grammar (Ilakkanam)', 'பகுதி (அ) - இலக்கணம்', 'tamil-ilakkanam-root-words', 'Root Words & Verb Conjugation', 'வேர்ச்சொல்லை தேர்வு செய்தல் & வினைமுற்று', '[6,7,8,9,10]'::int[], 1)
+VALUES ('82def11d-038b-5afe-bbb4-642d252cf785', 'dbc571eb-d82f-596a-92de-e24155ab607d', 'tamil-ilakkanam', 'Grammar (Ilakkanam)', 'பகுதி (அ) - இலக்கணம்', 'tamil-ilakkanam-root-words', 'Root Words & Verb Conjugation', 'வேர்ச்சொல்லை தேர்வு செய்தல் & வினைமுற்று', ARRAY[6,7,8,9,10], 1)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('04fd98e4-3eb2-5cbb-81fa-a264c1bea968', 'dbc571eb-d82f-596a-92de-e24155ab607d', 'tamil-ilakkanam', 'Grammar (Ilakkanam)', 'பகுதி (அ) - இலக்கணம்', 'tamil-ilakkanam-sentence-types', 'Sentence Types & Transformations', 'எவ்வகைத் தொடர் & வாக்கிய அமைப்பை கண்டறிதல்', '[7,8,9,10]'::int[], 2)
+VALUES ('04fd98e4-3eb2-5cbb-81fa-a264c1bea968', 'dbc571eb-d82f-596a-92de-e24155ab607d', 'tamil-ilakkanam', 'Grammar (Ilakkanam)', 'பகுதி (அ) - இலக்கணம்', 'tamil-ilakkanam-sentence-types', 'Sentence Types & Transformations', 'எவ்வகைத் தொடர் & வாக்கிய அமைப்பை கண்டறிதல்', ARRAY[7,8,9,10], 2)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('2312b683-10e7-5e92-b88c-b324d56b1f81', 'dbc571eb-d82f-596a-92de-e24155ab607d', 'tamil-ilakkanam', 'Grammar (Ilakkanam)', 'பகுதி (அ) - இலக்கணம்', 'tamil-ilakkanam-sandhi', 'Sandhi Rules, Separation & Combination', 'பிரித்தெழுதுக & சந்திப்பிழை நீக்குதல்', '[6,7,8,9,10]'::int[], 3)
+VALUES ('2312b683-10e7-5e92-b88c-b324d56b1f81', 'dbc571eb-d82f-596a-92de-e24155ab607d', 'tamil-ilakkanam', 'Grammar (Ilakkanam)', 'பகுதி (அ) - இலக்கணம்', 'tamil-ilakkanam-sandhi', 'Sandhi Rules, Separation & Combination', 'பிரித்தெழுதுக & சந்திப்பிழை நீக்குதல்', ARRAY[6,7,8,9,10], 3)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('13d70ff1-2431-566f-b8ed-17e56a11f17c', 'dbc571eb-d82f-596a-92de-e24155ab607d', 'tamil-ilakkanam', 'Grammar (Ilakkanam)', 'பகுதி (அ) - இலக்கணம்', 'tamil-ilakkanam-prosody', 'Alliteration & Rhyme (Monai, Ethugai, Iyaibu)', 'மோனை, எதுகை, இயைபு தொடைகள்', '[6,7,8,9,10]'::int[], 4)
+VALUES ('13d70ff1-2431-566f-b8ed-17e56a11f17c', 'dbc571eb-d82f-596a-92de-e24155ab607d', 'tamil-ilakkanam', 'Grammar (Ilakkanam)', 'பகுதி (அ) - இலக்கணம்', 'tamil-ilakkanam-prosody', 'Alliteration & Rhyme (Monai, Ethugai, Iyaibu)', 'மோனை, எதுகை, இயைபு தொடைகள்', ARRAY[6,7,8,9,10], 4)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('ba1e53c4-ed78-554a-8090-b74b6ba41f86', 'dbc571eb-d82f-596a-92de-e24155ab607d', 'tamil-ilakkanam', 'Grammar (Ilakkanam)', 'பகுதி (அ) - இலக்கணம்', 'tamil-ilakkanam-alphabetical-order', 'Alphabetical Ordering & Vocabulary', 'அகரவரிசைப்படுத்துதல் & சொல் பொருள்', '[6,7,8,9,10]'::int[], 5)
+VALUES ('ba1e53c4-ed78-554a-8090-b74b6ba41f86', 'dbc571eb-d82f-596a-92de-e24155ab607d', 'tamil-ilakkanam', 'Grammar (Ilakkanam)', 'பகுதி (அ) - இலக்கணம்', 'tamil-ilakkanam-alphabetical-order', 'Alphabetical Ordering & Vocabulary', 'அகரவரிசைப்படுத்துதல் & சொல் பொருள்', ARRAY[6,7,8,9,10], 5)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('336bc3f6-00a1-5945-9d51-ecd0324fc7e2', 'dbc571eb-d82f-596a-92de-e24155ab607d', 'tamil-ilakkanam', 'Grammar (Ilakkanam)', 'பகுதி (அ) - இலக்கணம்', 'tamil-ilakkanam-single-letter-words', 'Single Letter Words & Homophones', 'ஓரெழுத்து ஒருமொழி & ஒலி வேறுபாடு', '[7,8,9,10]'::int[], 6)
+VALUES ('336bc3f6-00a1-5945-9d51-ecd0324fc7e2', 'dbc571eb-d82f-596a-92de-e24155ab607d', 'tamil-ilakkanam', 'Grammar (Ilakkanam)', 'பகுதி (அ) - இலக்கணம்', 'tamil-ilakkanam-single-letter-words', 'Single Letter Words & Homophones', 'ஓரெழுத்து ஒருமொழி & ஒலி வேறுபாடு', ARRAY[7,8,9,10], 6)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('df12ed08-0c1e-549c-9781-fbd9361e9469', 'dbc571eb-d82f-596a-92de-e24155ab607d', 'tamil-ilakkiyam', 'Literature (Ilakkiyam)', 'பகுதி (ஆ) - இலக்கியம்', 'tamil-ilakkiyam-thirukkural', 'Thirukkural', 'திருக்குறள் தொடர்பான செய்திகள் & மேற்கோள்கள்', '[6,7,8,9,10]'::int[], 7)
+VALUES ('df12ed08-0c1e-549c-9781-fbd9361e9469', 'dbc571eb-d82f-596a-92de-e24155ab607d', 'tamil-ilakkiyam', 'Literature (Ilakkiyam)', 'பகுதி (ஆ) - இலக்கியம்', 'tamil-ilakkiyam-thirukkural', 'Thirukkural', 'திருக்குறள் தொடர்பான செய்திகள் & மேற்கோள்கள்', ARRAY[6,7,8,9,10], 7)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('10f33552-1e99-5e8f-afb6-b836386d81bc', 'dbc571eb-d82f-596a-92de-e24155ab607d', 'tamil-ilakkiyam', 'Literature (Ilakkiyam)', 'பகுதி (ஆ) - இலக்கியம்', 'tamil-ilakkiyam-pathinenkeelkanakku', 'Eighteen Lesser Texts (Pathinenkeelkanakku)', 'பதினெண்கீழ்க்கணக்கு நூல்கள் (நாலடியார், திரிகடுகம், இன்னா நாற்பது)', '[6,7,8,9,10]'::int[], 8)
+VALUES ('10f33552-1e99-5e8f-afb6-b836386d81bc', 'dbc571eb-d82f-596a-92de-e24155ab607d', 'tamil-ilakkiyam', 'Literature (Ilakkiyam)', 'பகுதி (ஆ) - இலக்கியம்', 'tamil-ilakkiyam-pathinenkeelkanakku', 'Eighteen Lesser Texts (Pathinenkeelkanakku)', 'பதினெண்கீழ்க்கணக்கு நூல்கள் (நாலடியார், திரிகடுகம், இன்னா நாற்பது)', ARRAY[6,7,8,9,10], 8)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('93be5162-d6bc-5a0b-85e4-fb5594ab1361', 'dbc571eb-d82f-596a-92de-e24155ab607d', 'tamil-ilakkiyam', 'Literature (Ilakkiyam)', 'பகுதி (ஆ) - இலக்கியம்', 'tamil-ilakkiyam-sangam-literature', 'Ten Idylls & Eight Anthologies (Sangam Literature)', 'பத்துப்பாட்டு & எட்டுத்தொகை (புறநானூறு, அகநானூறு, குறுந்தொகை)', '[8,9,10]'::int[], 9)
+VALUES ('93be5162-d6bc-5a0b-85e4-fb5594ab1361', 'dbc571eb-d82f-596a-92de-e24155ab607d', 'tamil-ilakkiyam', 'Literature (Ilakkiyam)', 'பகுதி (ஆ) - இலக்கியம்', 'tamil-ilakkiyam-sangam-literature', 'Ten Idylls & Eight Anthologies (Sangam Literature)', 'பத்துப்பாட்டு & எட்டுத்தொகை (புறநானூறு, அகநானூறு, குறுந்தொகை)', ARRAY[8,9,10], 9)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('6c81c41f-45c7-5e6e-90e3-1ab4af53a91c', 'dbc571eb-d82f-596a-92de-e24155ab607d', 'tamil-ilakkiyam', 'Literature (Ilakkiyam)', 'பகுதி (ஆ) - இலக்கியம்', 'tamil-ilakkiyam-major-epics', 'Twin Epics & Major Epics (Silappathikaram & Manimekalai)', 'ஐம்பெருங்காப்பியங்கள் & ஐஞ்சிறுங்காப்பியங்கள்', '[8,9,10]'::int[], 10)
+VALUES ('6c81c41f-45c7-5e6e-90e3-1ab4af53a91c', 'dbc571eb-d82f-596a-92de-e24155ab607d', 'tamil-ilakkiyam', 'Literature (Ilakkiyam)', 'பகுதி (ஆ) - இலக்கியம்', 'tamil-ilakkiyam-major-epics', 'Twin Epics & Major Epics (Silappathikaram & Manimekalai)', 'ஐம்பெருங்காப்பியங்கள் & ஐஞ்சிறுங்காப்பியங்கள்', ARRAY[8,9,10], 10)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('504849cf-6581-5d4f-b7d1-4f4d33f4fced', 'dbc571eb-d82f-596a-92de-e24155ab607d', 'tamil-ilakkiyam', 'Literature (Ilakkiyam)', 'பகுதி (ஆ) - இலக்கியம்', 'tamil-ilakkiyam-devotional', 'Devotional Literature (Thevaram, Thiruvasagam, Divya Prabandham)', 'பக்தி இலக்கியம் (தேவாரம், திருவாசகம், நாலாயிர திவ்வியப் பிரபந்தம்)', '[7,8,9]'::int[], 11)
+VALUES ('504849cf-6581-5d4f-b7d1-4f4d33f4fced', 'dbc571eb-d82f-596a-92de-e24155ab607d', 'tamil-ilakkiyam', 'Literature (Ilakkiyam)', 'பகுதி (ஆ) - இலக்கியம்', 'tamil-ilakkiyam-devotional', 'Devotional Literature (Thevaram, Thiruvasagam, Divya Prabandham)', 'பக்தி இலக்கியம் (தேவாரம், திருவாசகம், நாலாயிர திவ்வியப் பிரபந்தம்)', ARRAY[7,8,9], 11)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('4a049c6e-7921-5efe-a43c-07a3ed5949fa', 'dbc571eb-d82f-596a-92de-e24155ab607d', 'tamil-scholars', 'Tamil Scholars & Services to Tamil', 'பகுதி (இ) - தமிழ் அறிஞர்களும் தமிழ்த் தொண்டும்', 'tamil-scholars-modern-poets', 'Bharathiyar, Bharathidasan & Namakkal Kavignar', 'பாரதியார், பாரதிதாசன், நாமக்கல் கவிஞர்', '[6,7,8,9,10]'::int[], 12)
+VALUES ('4a049c6e-7921-5efe-a43c-07a3ed5949fa', 'dbc571eb-d82f-596a-92de-e24155ab607d', 'tamil-scholars', 'Tamil Scholars & Services to Tamil', 'பகுதி (இ) - தமிழ் அறிஞர்களும் தமிழ்த் தொண்டும்', 'tamil-scholars-modern-poets', 'Bharathiyar, Bharathidasan & Namakkal Kavignar', 'பாரதியார், பாரதிதாசன், நாமக்கல் கவிஞர்', ARRAY[6,7,8,9,10], 12)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('2ab6b5e0-21ef-5a4b-a432-07a7d51a0423', 'dbc571eb-d82f-596a-92de-e24155ab607d', 'tamil-scholars', 'Tamil Scholars & Services to Tamil', 'பகுதி (இ) - தமிழ் அறிஞர்களும் தமிழ்த் தொண்டும்', 'tamil-scholars-foreign-contributors', 'Foreign Scholars (G.U. Pope, Veeramamunivar, Caldwell)', 'ஜி.யு. போப், வீரமாமுனிவர், கால்டுவெல் தமிழ்த்தொண்டு', '[7,8,9,10]'::int[], 13)
+VALUES ('2ab6b5e0-21ef-5a4b-a432-07a7d51a0423', 'dbc571eb-d82f-596a-92de-e24155ab607d', 'tamil-scholars', 'Tamil Scholars & Services to Tamil', 'பகுதி (இ) - தமிழ் அறிஞர்களும் தமிழ்த் தொண்டும்', 'tamil-scholars-foreign-contributors', 'Foreign Scholars (G.U. Pope, Veeramamunivar, Caldwell)', 'ஜி.யு. போப், வீரமாமுனிவர், கால்டுவெல் தமிழ்த்தொண்டு', ARRAY[7,8,9,10], 13)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('17970263-213f-52d0-bbc9-996ae9f8750d', 'dbc571eb-d82f-596a-92de-e24155ab607d', 'tamil-scholars', 'Tamil Scholars & Services to Tamil', 'பகுதி (இ) - தமிழ் அறிஞர்களும் தமிழ்த் தொண்டும்', 'tamil-scholars-reformers-prose', 'Social Reformers & Tamil Prose (Periyar, Anna, Ambedkar)', 'பெரியார், அண்ணா, அம்பேத்கார் மற்றும் உரைநடை வளர்ச்சி', '[8,9,10]'::int[], 14)
+VALUES ('17970263-213f-52d0-bbc9-996ae9f8750d', 'dbc571eb-d82f-596a-92de-e24155ab607d', 'tamil-scholars', 'Tamil Scholars & Services to Tamil', 'பகுதி (இ) - தமிழ் அறிஞர்களும் தமிழ்த் தொண்டும்', 'tamil-scholars-reformers-prose', 'Social Reformers & Tamil Prose (Periyar, Anna, Ambedkar)', 'பெரியார், அண்ணா, அம்பேத்கார் மற்றும் உரைநடை வளர்ச்சி', ARRAY[8,9,10], 14)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('5a3eb4e2-97ee-5a7c-91ae-5ba65ddf3f05', 'dbc571eb-d82f-596a-92de-e24155ab607d', 'tamil-scholars', 'Tamil Scholars & Services to Tamil', 'பகுதி (இ) - தமிழ் அறிஞர்களும் தமிழ்த் தொண்டும்', 'tamil-scholars-arts-drama', 'Tamil Drama, Cinema & Folk Arts', 'நாடகக்கலை, திரைப்படக்கலை & நாட்டுப்புறக்கலைகள்', '[7,8,9,10]'::int[], 15)
+VALUES ('5a3eb4e2-97ee-5a7c-91ae-5ba65ddf3f05', 'dbc571eb-d82f-596a-92de-e24155ab607d', 'tamil-scholars', 'Tamil Scholars & Services to Tamil', 'பகுதி (இ) - தமிழ் அறிஞர்களும் தமிழ்த் தொண்டும்', 'tamil-scholars-arts-drama', 'Tamil Drama, Cinema & Folk Arts', 'நாடகக்கலை, திரைப்படக்கலை & நாட்டுப்புறக்கலைகள்', ARRAY[7,8,9,10], 15)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('dacd94ff-e338-5f6f-94e6-bc2c702d3bde', '45fa9d44-512f-5eed-ae41-e014c0be1e51', 'science-physics', 'Physics & Scientific Laws', 'இயற்பியல் விதிகள் மற்றும் பயன்பாடுகள்', 'science-physics-measurements-units', 'Nature of Universe, Measurements & Units', 'அளவீடுகள், அலகுகள் மற்றும் பிரபஞ்சத்தின் கட்டமைப்பு', '[6,7,8,9,10]'::int[], 16)
+VALUES ('dacd94ff-e338-5f6f-94e6-bc2c702d3bde', '45fa9d44-512f-5eed-ae41-e014c0be1e51', 'science-physics', 'Physics & Scientific Laws', 'இயற்பியல் விதிகள் மற்றும் பயன்பாடுகள்', 'science-physics-measurements-units', 'Nature of Universe, Measurements & Units', 'அளவீடுகள், அலகுகள் மற்றும் பிரபஞ்சத்தின் கட்டமைப்பு', ARRAY[6,7,8,9,10], 16)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('154a581b-1f4b-576d-8c7a-e0bc38c9d0f9', '45fa9d44-512f-5eed-ae41-e014c0be1e51', 'science-physics', 'Physics & Scientific Laws', 'இயற்பியல் விதிகள் மற்றும் பயன்பாடுகள்', 'science-physics-mechanics-motion', 'Mechanics, Laws of Motion & Gravitation', 'விசையியல், இயக்க விதிகள் மற்றும் ஈர்ப்பு', '[8,9,10]'::int[], 17)
+VALUES ('154a581b-1f4b-576d-8c7a-e0bc38c9d0f9', '45fa9d44-512f-5eed-ae41-e014c0be1e51', 'science-physics', 'Physics & Scientific Laws', 'இயற்பியல் விதிகள் மற்றும் பயன்பாடுகள்', 'science-physics-mechanics-motion', 'Mechanics, Laws of Motion & Gravitation', 'விசையியல், இயக்க விதிகள் மற்றும் ஈர்ப்பு', ARRAY[8,9,10], 17)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('42aa1dae-82ab-5e1b-b7c0-6cc667005374', '45fa9d44-512f-5eed-ae41-e014c0be1e51', 'science-physics', 'Physics & Scientific Laws', 'இயற்பியல் விதிகள் மற்றும் பயன்பாடுகள்', 'science-physics-electricity-magnetism', 'Electricity, Magnetism & Electronics', 'மின்னியல், காந்தவியல் மற்றும் மின்னணுவியல்', '[7,8,9,10]'::int[], 18)
+VALUES ('42aa1dae-82ab-5e1b-b7c0-6cc667005374', '45fa9d44-512f-5eed-ae41-e014c0be1e51', 'science-physics', 'Physics & Scientific Laws', 'இயற்பியல் விதிகள் மற்றும் பயன்பாடுகள்', 'science-physics-electricity-magnetism', 'Electricity, Magnetism & Electronics', 'மின்னியல், காந்தவியல் மற்றும் மின்னணுவியல்', ARRAY[7,8,9,10], 18)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('55155e51-f226-5544-b729-dd25122afdf9', '45fa9d44-512f-5eed-ae41-e014c0be1e51', 'science-physics', 'Physics & Scientific Laws', 'இயற்பியல் விதிகள் மற்றும் பயன்பாடுகள்', 'science-physics-optics-sound', 'Optics, Sound & Doppler Effect', 'ஒளியியல், ஒலியியல் மற்றும் டாப்ளர் விளைவு', '[8,9,10]'::int[], 19)
+VALUES ('55155e51-f226-5544-b729-dd25122afdf9', '45fa9d44-512f-5eed-ae41-e014c0be1e51', 'science-physics', 'Physics & Scientific Laws', 'இயற்பியல் விதிகள் மற்றும் பயன்பாடுகள்', 'science-physics-optics-sound', 'Optics, Sound & Doppler Effect', 'ஒளியியல், ஒலியியல் மற்றும் டாப்ளர் விளைவு', ARRAY[8,9,10], 19)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('73ef176f-a9da-52f1-814f-bb80d1ab4067', '45fa9d44-512f-5eed-ae41-e014c0be1e51', 'science-physics', 'Physics & Scientific Laws', 'இயற்பியல் விதிகள் மற்றும் பயன்பாடுகள்', 'science-physics-heat-nuclear', 'Heat, Thermodynamics & Nuclear Physics', 'வெப்பவியல் மற்றும் அணுக்கரு இயற்பியல்', '[7,8,9,10]'::int[], 20)
+VALUES ('73ef176f-a9da-52f1-814f-bb80d1ab4067', '45fa9d44-512f-5eed-ae41-e014c0be1e51', 'science-physics', 'Physics & Scientific Laws', 'இயற்பியல் விதிகள் மற்றும் பயன்பாடுகள்', 'science-physics-heat-nuclear', 'Heat, Thermodynamics & Nuclear Physics', 'வெப்பவியல் மற்றும் அணுக்கரு இயற்பியல்', ARRAY[7,8,9,10], 20)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('34eb7f90-1e73-5327-846a-382999f9f46d', '45fa9d44-512f-5eed-ae41-e014c0be1e51', 'science-chemistry', 'Chemistry', 'வேதியியல்', 'science-chemistry-acids-bases-salts', 'Elements, Compounds, Acids, Bases & Salts', 'தனிமங்கள், சேர்மங்கள், அமிலங்கள், காரங்கள் மற்றும் உப்புகள்', '[7,8,9,10]'::int[], 21)
+VALUES ('34eb7f90-1e73-5327-846a-382999f9f46d', '45fa9d44-512f-5eed-ae41-e014c0be1e51', 'science-chemistry', 'Chemistry', 'வேதியியல்', 'science-chemistry-acids-bases-salts', 'Elements, Compounds, Acids, Bases & Salts', 'தனிமங்கள், சேர்மங்கள், அமிலங்கள், காரங்கள் மற்றும் உப்புகள்', ARRAY[7,8,9,10], 21)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('df314c87-e451-5452-9125-07e7afc181d3', '45fa9d44-512f-5eed-ae41-e014c0be1e51', 'science-chemistry', 'Chemistry', 'வேதியியல்', 'science-chemistry-periodic-classification', 'Periodic Classification & Chemical Bonding', 'தனிம வரிசை வகைப்பாடு மற்றும் வேதிப்பிணைப்பு', '[8,9,10]'::int[], 22)
+VALUES ('df314c87-e451-5452-9125-07e7afc181d3', '45fa9d44-512f-5eed-ae41-e014c0be1e51', 'science-chemistry', 'Chemistry', 'வேதியியல்', 'science-chemistry-periodic-classification', 'Periodic Classification & Chemical Bonding', 'தனிம வரிசை வகைப்பாடு மற்றும் வேதிப்பிணைப்பு', ARRAY[8,9,10], 22)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('6576107d-a733-5f6f-9823-735d06b4f627', '45fa9d44-512f-5eed-ae41-e014c0be1e51', 'science-chemistry', 'Chemistry', 'வேதியியல்', 'science-chemistry-carbon-polymers', 'Carbon, Organic Chemistry & Polymers', 'கார்பன், கரிம வேதியியல் மற்றும் பலபடிகள்', '[9,10]'::int[], 23)
+VALUES ('6576107d-a733-5f6f-9823-735d06b4f627', '45fa9d44-512f-5eed-ae41-e014c0be1e51', 'science-chemistry', 'Chemistry', 'வேதியியல்', 'science-chemistry-carbon-polymers', 'Carbon, Organic Chemistry & Polymers', 'கார்பன், கரிம வேதியியல் மற்றும் பலபடிகள்', ARRAY[9,10], 23)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('105ca697-69bb-5d9c-82a0-5923d966014b', '45fa9d44-512f-5eed-ae41-e014c0be1e51', 'science-chemistry', 'Chemistry', 'வேதியியல்', 'science-chemistry-daily-fertilizers', 'Fertilizers, Pesticides & Daily Chemistry', 'உரங்கள், பூச்சிக்கொல்லிகள் மற்றும் அன்றாட வேதியியல்', '[7,8,9,10]'::int[], 24)
+VALUES ('105ca697-69bb-5d9c-82a0-5923d966014b', '45fa9d44-512f-5eed-ae41-e014c0be1e51', 'science-chemistry', 'Chemistry', 'வேதியியல்', 'science-chemistry-daily-fertilizers', 'Fertilizers, Pesticides & Daily Chemistry', 'உரங்கள், பூச்சிக்கொல்லிகள் மற்றும் அன்றாட வேதியியல்', ARRAY[7,8,9,10], 24)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('4e89272a-500c-5913-99b7-e36db8674375', '45fa9d44-512f-5eed-ae41-e014c0be1e51', 'science-biology', 'Biology & Ecology', 'உயிரியல் மற்றும் சூழ்நிலையியல்', 'science-biology-cell-genetics', 'Cell Biology, Genetics & Evolution', 'செல் உயிரியல், மரபியல் மற்றும் பரிணாமம்', '[7,8,9,10]'::int[], 25)
+VALUES ('4e89272a-500c-5913-99b7-e36db8674375', '45fa9d44-512f-5eed-ae41-e014c0be1e51', 'science-biology', 'Biology & Ecology', 'உயிரியல் மற்றும் சூழ்நிலையியல்', 'science-biology-cell-genetics', 'Cell Biology, Genetics & Evolution', 'செல் உயிரியல், மரபியல் மற்றும் பரிணாமம்', ARRAY[7,8,9,10], 25)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('97f9cd8b-bb6e-5163-a282-190df95a4153', '45fa9d44-512f-5eed-ae41-e014c0be1e51', 'science-biology', 'Biology & Ecology', 'உயிரியல் மற்றும் சூழ்நிலையியல்', 'science-biology-human-physiology', 'Human Physiology, Nervous System & Organs', 'மனித உடலியங்கியல், நரம்பு மண்டலம் மற்றும் உறுப்பு மண்டலங்கள்', '[8,9,10]'::int[], 26)
+VALUES ('97f9cd8b-bb6e-5163-a282-190df95a4153', '45fa9d44-512f-5eed-ae41-e014c0be1e51', 'science-biology', 'Biology & Ecology', 'உயிரியல் மற்றும் சூழ்நிலையியல்', 'science-biology-human-physiology', 'Human Physiology, Nervous System & Organs', 'மனித உடலியங்கியல், நரம்பு மண்டலம் மற்றும் உறுப்பு மண்டலங்கள்', ARRAY[8,9,10], 26)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('b16fdf57-bc23-5371-95ae-81d4a3d2b266', '45fa9d44-512f-5eed-ae41-e014c0be1e51', 'science-biology', 'Biology & Ecology', 'உயிரியல் மற்றும் சூழ்நிலையியல்', 'science-biology-nutrition-health-diseases', 'Nutrition, Health, Diseases & Immunity', 'ஊட்டச்சத்து, உடல்நலம், நோய்கள் மற்றும் நோய் எதிர்ப்பு', '[6,7,8,9,10]'::int[], 27)
+VALUES ('b16fdf57-bc23-5371-95ae-81d4a3d2b266', '45fa9d44-512f-5eed-ae41-e014c0be1e51', 'science-biology', 'Biology & Ecology', 'உயிரியல் மற்றும் சூழ்நிலையியல்', 'science-biology-nutrition-health-diseases', 'Nutrition, Health, Diseases & Immunity', 'ஊட்டச்சத்து, உடல்நலம், நோய்கள் மற்றும் நோய் எதிர்ப்பு', ARRAY[6,7,8,9,10], 27)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('94034792-ead9-57f9-9483-f37db9ac47bb', '45fa9d44-512f-5eed-ae41-e014c0be1e51', 'science-biology', 'Biology & Ecology', 'உயிரியல் மற்றும் சூழ்நிலையியல்', 'science-biology-plant-physiology', 'Plant Physiology & Photosynthesis', 'தாவர உடலியங்கியல் மற்றும் ஒளிச்சேர்க்கை', '[7,8,9,10]'::int[], 28)
+VALUES ('94034792-ead9-57f9-9483-f37db9ac47bb', '45fa9d44-512f-5eed-ae41-e014c0be1e51', 'science-biology', 'Biology & Ecology', 'உயிரியல் மற்றும் சூழ்நிலையியல்', 'science-biology-plant-physiology', 'Plant Physiology & Photosynthesis', 'தாவர உடலியங்கியல் மற்றும் ஒளிச்சேர்க்கை', ARRAY[7,8,9,10], 28)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('762b66d8-8328-5d48-a0e7-cdb339e87a69', '45fa9d44-512f-5eed-ae41-e014c0be1e51', 'science-biology', 'Biology & Ecology', 'உயிரியல் மற்றும் சூழ்நிலையியல்', 'science-biology-ecology-environment', 'Ecology, Biodiversity & Environmental Management', 'சுற்றுச்சூழல், பல்லுயிர் பெருக்கம் மற்றும் சுற்றுச்சூழல் மேலாண்மை', '[6,7,8,9,10]'::int[], 29)
+VALUES ('762b66d8-8328-5d48-a0e7-cdb339e87a69', '45fa9d44-512f-5eed-ae41-e014c0be1e51', 'science-biology', 'Biology & Ecology', 'உயிரியல் மற்றும் சூழ்நிலையியல்', 'science-biology-ecology-environment', 'Ecology, Biodiversity & Environmental Management', 'சுற்றுச்சூழல், பல்லுயிர் பெருக்கம் மற்றும் சுற்றுச்சூழல் மேலாண்மை', ARRAY[6,7,8,9,10], 29)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('499baa8b-0996-5671-b554-e04b586b5f5a', '15ceea10-aa7c-58ec-83df-9198ca559844', 'geography-physical', 'Physical Geography & Climate', 'இயற்கை அமைவிடங்கள் மற்றும் காலநிலைகள்', 'geography-solar-system-earth', 'Solar System, Universe & Earth Structure', 'சூரிய குடும்பம், பேரண்டம் மற்றும் புவி அமைப்பு', '[6,7,8,9]'::int[], 30)
+VALUES ('499baa8b-0996-5671-b554-e04b586b5f5a', '15ceea10-aa7c-58ec-83df-9198ca559844', 'geography-physical', 'Physical Geography & Climate', 'இயற்கை அமைவிடங்கள் மற்றும் காலநிலைகள்', 'geography-solar-system-earth', 'Solar System, Universe & Earth Structure', 'சூரிய குடும்பம், பேரண்டம் மற்றும் புவி அமைப்பு', ARRAY[6,7,8,9], 30)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('5f2fc5a4-da6e-5639-8d70-946f327c5a08', '15ceea10-aa7c-58ec-83df-9198ca559844', 'geography-physical', 'Physical Geography & Climate', 'இயற்கை அமைவிடங்கள் மற்றும் காலநிலைகள்', 'geography-physiography-india-tn', 'Physiography of India & Tamil Nadu', 'இந்தியா மற்றும் தமிழ்நாட்டின் நிலத்தோற்றங்கள்', '[8,9,10]'::int[], 31)
+VALUES ('5f2fc5a4-da6e-5639-8d70-946f327c5a08', '15ceea10-aa7c-58ec-83df-9198ca559844', 'geography-physical', 'Physical Geography & Climate', 'இயற்கை அமைவிடங்கள் மற்றும் காலநிலைகள்', 'geography-physiography-india-tn', 'Physiography of India & Tamil Nadu', 'இந்தியா மற்றும் தமிழ்நாட்டின் நிலத்தோற்றங்கள்', ARRAY[8,9,10], 31)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('c0599a6e-700c-5a76-94f6-6742a6f9b5b4', '15ceea10-aa7c-58ec-83df-9198ca559844', 'geography-physical', 'Physical Geography & Climate', 'இயற்கை அமைவிடங்கள் மற்றும் காலநிலைகள்', 'geography-monsoon-climate', 'Monsoon, Rainfall & Climate', 'பருவமழை, மழைப்பொழிவு மற்றும் காலநிலை', '[8,9,10]'::int[], 32)
+VALUES ('c0599a6e-700c-5a76-94f6-6742a6f9b5b4', '15ceea10-aa7c-58ec-83df-9198ca559844', 'geography-physical', 'Physical Geography & Climate', 'இயற்கை அமைவிடங்கள் மற்றும் காலநிலைகள்', 'geography-monsoon-climate', 'Monsoon, Rainfall & Climate', 'பருவமழை, மழைப்பொழிவு மற்றும் காலநிலை', ARRAY[8,9,10], 32)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('a4d78a09-0781-5748-994a-57389b016615', '15ceea10-aa7c-58ec-83df-9198ca559844', 'geography-physical', 'Physical Geography & Climate', 'இயற்கை அமைவிடங்கள் மற்றும் காலநிலைகள்', 'geography-rivers-water-resources', 'Water Resources & Rivers of India and TN', 'நீர்வளங்கள் மற்றும் ஆறுகள்', '[7,8,9,10]'::int[], 33)
+VALUES ('a4d78a09-0781-5748-994a-57389b016615', '15ceea10-aa7c-58ec-83df-9198ca559844', 'geography-physical', 'Physical Geography & Climate', 'இயற்கை அமைவிடங்கள் மற்றும் காலநிலைகள்', 'geography-rivers-water-resources', 'Water Resources & Rivers of India and TN', 'நீர்வளங்கள் மற்றும் ஆறுகள்', ARRAY[7,8,9,10], 33)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('a37b0c5b-a38d-5b57-8888-3347a1e95944', '15ceea10-aa7c-58ec-83df-9198ca559844', 'geography-resources', 'Resources, Transport & Demography', 'வளங்கள், போக்குவரத்து மற்றும் மக்கள்தொகை', 'geography-soil-minerals-resources', 'Soil, Minerals, Energy & Natural Resources', 'மண், கனிமங்கள், ஆற்றல் மற்றும் இயற்கை வளங்கள்', '[7,8,9,10]'::int[], 34)
+VALUES ('a37b0c5b-a38d-5b57-8888-3347a1e95944', '15ceea10-aa7c-58ec-83df-9198ca559844', 'geography-resources', 'Resources, Transport & Demography', 'வளங்கள், போக்குவரத்து மற்றும் மக்கள்தொகை', 'geography-soil-minerals-resources', 'Soil, Minerals, Energy & Natural Resources', 'மண், கனிமங்கள், ஆற்றல் மற்றும் இயற்கை வளங்கள்', ARRAY[7,8,9,10], 34)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('fb392f5b-b826-56e6-a80f-244aef06fa73', '15ceea10-aa7c-58ec-83df-9198ca559844', 'geography-resources', 'Resources, Transport & Demography', 'வளங்கள், போக்குவரத்து மற்றும் மக்கள்தொகை', 'geography-agriculture-crops', 'Agriculture Patterns & Crops', 'வேளாண்மை முறைகள் மற்றும் பயிர்கள்', '[8,9,10]'::int[], 35)
+VALUES ('fb392f5b-b826-56e6-a80f-244aef06fa73', '15ceea10-aa7c-58ec-83df-9198ca559844', 'geography-resources', 'Resources, Transport & Demography', 'வளங்கள், போக்குவரத்து மற்றும் மக்கள்தொகை', 'geography-agriculture-crops', 'Agriculture Patterns & Crops', 'வேளாண்மை முறைகள் மற்றும் பயிர்கள்', ARRAY[8,9,10], 35)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('16952545-2a4c-5a55-9b1d-e994fcd67b85', '15ceea10-aa7c-58ec-83df-9198ca559844', 'geography-resources', 'Resources, Transport & Demography', 'வளங்கள், போக்குவரத்து மற்றும் மக்கள்தொகை', 'geography-transport-trade', 'Transport, Communication & Trade', 'போக்குவரத்து, தகவல் தொடர்பு மற்றும் வர்த்தகம்', '[8,9,10]'::int[], 36)
+VALUES ('16952545-2a4c-5a55-9b1d-e994fcd67b85', '15ceea10-aa7c-58ec-83df-9198ca559844', 'geography-resources', 'Resources, Transport & Demography', 'வளங்கள், போக்குவரத்து மற்றும் மக்கள்தொகை', 'geography-transport-trade', 'Transport, Communication & Trade', 'போக்குவரத்து, தகவல் தொடர்பு மற்றும் வர்த்தகம்', ARRAY[8,9,10], 36)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('c53bb5d6-f02f-537b-8871-17f703d96400', '15ceea10-aa7c-58ec-83df-9198ca559844', 'geography-resources', 'Resources, Transport & Demography', 'வளங்கள், போக்குவரத்து மற்றும் மக்கள்தொகை', 'geography-population-demography', 'Population Density & Demography', 'மக்கள்தொகை அடர்த்தி மற்றும் பரவல்', '[8,9,10]'::int[], 37)
+VALUES ('c53bb5d6-f02f-537b-8871-17f703d96400', '15ceea10-aa7c-58ec-83df-9198ca559844', 'geography-resources', 'Resources, Transport & Demography', 'வளங்கள், போக்குவரத்து மற்றும் மக்கள்தொகை', 'geography-population-demography', 'Population Density & Demography', 'மக்கள்தொகை அடர்த்தி மற்றும் பரவல்', ARRAY[8,9,10], 37)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('dbc96ae6-749c-506d-af14-dd46bbc77771', '4f8b88c6-c924-5092-a0c4-9cb24f5d0ebd', 'inm-freedom-struggle', 'Freedom Struggle & National Leaders', 'விடுதலைப் போராட்டமும் தேசியத் தலைவர்களும்', 'inm-early-uprisings-revolts', 'Early Uprisings (1806 Vellore, 1857 Revolt)', 'ஆரம்பகால கிளர்ச்சிகள் (வேலூர் சிப்பாய் புரட்சி, 1857 பெரும் புரட்சி)', '[8,10]'::int[], 38)
+VALUES ('dbc96ae6-749c-506d-af14-dd46bbc77771', '4f8b88c6-c924-5092-a0c4-9cb24f5d0ebd', 'inm-freedom-struggle', 'Freedom Struggle & National Leaders', 'விடுதலைப் போராட்டமும் தேசியத் தலைவர்களும்', 'inm-early-uprisings-revolts', 'Early Uprisings (1806 Vellore, 1857 Revolt)', 'ஆரம்பகால கிளர்ச்சிகள் (வேலூர் சிப்பாய் புரட்சி, 1857 பெரும் புரட்சி)', ARRAY[8,10], 38)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('2b2c5e7e-ddf6-51cb-a080-93660ac758aa', '4f8b88c6-c924-5092-a0c4-9cb24f5d0ebd', 'inm-freedom-struggle', 'Freedom Struggle & National Leaders', 'விடுதலைப் போராட்டமும் தேசியத் தலைவர்களும்', 'inm-inc-moderates-extremists', 'Indian National Congress & Moderate/Extremist Era', 'இந்திய தேசிய காங்கிரஸ், மிதவாதிகள் மற்றும் தீவிரவாதிகள்', '[8,10]'::int[], 39)
+VALUES ('2b2c5e7e-ddf6-51cb-a080-93660ac758aa', '4f8b88c6-c924-5092-a0c4-9cb24f5d0ebd', 'inm-freedom-struggle', 'Freedom Struggle & National Leaders', 'விடுதலைப் போராட்டமும் தேசியத் தலைவர்களும்', 'inm-inc-moderates-extremists', 'Indian National Congress & Moderate/Extremist Era', 'இந்திய தேசிய காங்கிரஸ், மிதவாதிகள் மற்றும் தீவிரவாதிகள்', ARRAY[8,10], 39)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('37f6fa27-dd22-5563-88a0-9493c3ba5a99', '4f8b88c6-c924-5092-a0c4-9cb24f5d0ebd', 'inm-freedom-struggle', 'Freedom Struggle & National Leaders', 'விடுதலைப் போராட்டமும் தேசியத் தலைவர்களும்', 'inm-gandhian-era-movements', 'Gandhian Era & Mass Movements (Non-Cooperation, Civil Disobedience, Quit India)', 'காந்திய சகாப்தம் மற்றும் மக்கள் இயக்கங்கள்', '[8,10]'::int[], 40)
+VALUES ('37f6fa27-dd22-5563-88a0-9493c3ba5a99', '4f8b88c6-c924-5092-a0c4-9cb24f5d0ebd', 'inm-freedom-struggle', 'Freedom Struggle & National Leaders', 'விடுதலைப் போராட்டமும் தேசியத் தலைவர்களும்', 'inm-gandhian-era-movements', 'Gandhian Era & Mass Movements (Non-Cooperation, Civil Disobedience, Quit India)', 'காந்திய சகாப்தம் மற்றும் மக்கள் இயக்கங்கள்', ARRAY[8,10], 40)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('8e8ada1d-4ecc-5749-beac-8ac8dfd2f227', '4f8b88c6-c924-5092-a0c4-9cb24f5d0ebd', 'inm-freedom-struggle', 'Freedom Struggle & National Leaders', 'விடுதலைப் போராட்டமும் தேசியத் தலைவர்களும்', 'inm-national-leaders', 'National Leaders (Bhagat Singh, Subhas Bose, Patel, Nehru, Ambedkar)', 'தேசியத் தலைவர்கள் (பகத் சிங், போஸ், படேல், நேரு, அம்பேத்கர்)', '[8,9,10]'::int[], 41)
+VALUES ('8e8ada1d-4ecc-5749-beac-8ac8dfd2f227', '4f8b88c6-c924-5092-a0c4-9cb24f5d0ebd', 'inm-freedom-struggle', 'Freedom Struggle & National Leaders', 'விடுதலைப் போராட்டமும் தேசியத் தலைவர்களும்', 'inm-national-leaders', 'National Leaders (Bhagat Singh, Subhas Bose, Patel, Nehru, Ambedkar)', 'தேசியத் தலைவர்கள் (பகத் சிங், போஸ், படேல், நேரு, அம்பேத்கர்)', ARRAY[8,9,10], 41)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('80473b48-98b5-5684-babf-2fc403476323', '4f8b88c6-c924-5092-a0c4-9cb24f5d0ebd', 'inm-freedom-struggle', 'Freedom Struggle & National Leaders', 'விடுதலைப் போராட்டமும் தேசியத் தலைவர்களும்', 'inm-tamilnadu-freedom-struggle', 'Role of Tamil Nadu in Freedom Movement (VOC, Bharathi, Rajaji, Kamaraj)', 'விடுதலைப் போராட்டத்தில் தமிழ்நாட்டின் பங்கு (வ.உ.சி, பாரதி, ராஜாஜி, காமராஜர்)', '[8,10]'::int[], 42)
+VALUES ('80473b48-98b5-5684-babf-2fc403476323', '4f8b88c6-c924-5092-a0c4-9cb24f5d0ebd', 'inm-freedom-struggle', 'Freedom Struggle & National Leaders', 'விடுதலைப் போராட்டமும் தேசியத் தலைவர்களும்', 'inm-tamilnadu-freedom-struggle', 'Role of Tamil Nadu in Freedom Movement (VOC, Bharathi, Rajaji, Kamaraj)', 'விடுதலைப் போராட்டத்தில் தமிழ்நாட்டின் பங்கு (வ.உ.சி, பாரதி, ராஜாஜி, காமராஜர்)', ARRAY[8,10], 42)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('d648deec-0307-5c66-8c03-ccad3b7d75d3', 'a236603c-9b0b-5cd9-a958-0463231e4a88', 'polity-constitutional-framework', 'Constitutional Framework & Principles', 'அரசியலமைப்பு கட்டமைப்பு மற்றும் கோட்பாடுகள்', 'polity-constitutional-laws', 'Constitutional Laws & Historical Background', 'அரசியலமைப்பு சட்டங்கள் மற்றும் வரலாற்றுப் பின்னணி', '[8,9,10]'::int[], 43)
+VALUES ('d648deec-0307-5c66-8c03-ccad3b7d75d3', 'a236603c-9b0b-5cd9-a958-0463231e4a88', 'polity-constitutional-framework', 'Constitutional Framework & Principles', 'அரசியலமைப்பு கட்டமைப்பு மற்றும் கோட்பாடுகள்', 'polity-constitutional-laws', 'Constitutional Laws & Historical Background', 'அரசியலமைப்பு சட்டங்கள் மற்றும் வரலாற்றுப் பின்னணி', ARRAY[8,9,10], 43)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('e76f988e-c52e-5992-b260-0ff85068b77c', 'a236603c-9b0b-5cd9-a958-0463231e4a88', 'polity-constitutional-framework', 'Constitutional Framework & Principles', 'அரசியலமைப்பு கட்டமைப்பு மற்றும் கோட்பாடுகள்', 'polity-making-of-constitution', 'Making of the Constitution & Constituent Assembly', 'அரசியலமைப்பு உருவாக்கம் & அரசியல் நிர்ணய சபை', '[8,9,10]'::int[], 44)
+VALUES ('e76f988e-c52e-5992-b260-0ff85068b77c', 'a236603c-9b0b-5cd9-a958-0463231e4a88', 'polity-constitutional-framework', 'Constitutional Framework & Principles', 'அரசியலமைப்பு கட்டமைப்பு மற்றும் கோட்பாடுகள்', 'polity-making-of-constitution', 'Making of the Constitution & Constituent Assembly', 'அரசியலமைப்பு உருவாக்கம் & அரசியல் நிர்ணய சபை', ARRAY[8,9,10], 44)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('abe1436c-1fed-570d-9534-9328f34df247', 'a236603c-9b0b-5cd9-a958-0463231e4a88', 'polity-constitutional-framework', 'Constitutional Framework & Principles', 'அரசியலமைப்பு கட்டமைப்பு மற்றும் கோட்பாடுகள்', 'polity-preamble', 'Preamble to the Constitution', 'அரசியலமைப்பின் முகப்புரை', '[8,9,10]'::int[], 45)
+VALUES ('abe1436c-1fed-570d-9534-9328f34df247', 'a236603c-9b0b-5cd9-a958-0463231e4a88', 'polity-constitutional-framework', 'Constitutional Framework & Principles', 'அரசியலமைப்பு கட்டமைப்பு மற்றும் கோட்பாடுகள்', 'polity-preamble', 'Preamble to the Constitution', 'அரசியலமைப்பின் முகப்புரை', ARRAY[8,9,10], 45)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('446b47a4-4180-54cd-8fcd-96668153f2f4', 'a236603c-9b0b-5cd9-a958-0463231e4a88', 'polity-constitutional-framework', 'Constitutional Framework & Principles', 'அரசியலமைப்பு கட்டமைப்பு மற்றும் கோட்பாடுகள்', 'polity-union-territories', 'Union & its Territories & Reorganization', 'இந்திய ஒன்றியம் மற்றும் அதன் நிலப்பரப்பு', '[9,10]'::int[], 46)
+VALUES ('446b47a4-4180-54cd-8fcd-96668153f2f4', 'a236603c-9b0b-5cd9-a958-0463231e4a88', 'polity-constitutional-framework', 'Constitutional Framework & Principles', 'அரசியலமைப்பு கட்டமைப்பு மற்றும் கோட்பாடுகள்', 'polity-union-territories', 'Union & its Territories & Reorganization', 'இந்திய ஒன்றியம் மற்றும் அதன் நிலப்பரப்பு', ARRAY[9,10], 46)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('91860720-87dc-564f-8a42-8dd25e3acb1c', 'a236603c-9b0b-5cd9-a958-0463231e4a88', 'polity-constitutional-framework', 'Constitutional Framework & Principles', 'அரசியலமைப்பு கட்டமைப்பு மற்றும் கோட்பாடுகள்', 'polity-citizenship', 'Citizenship (Articles 5-11)', 'குடியுரிமை (சரத்துகள் 5-11)', '[8,9,10]'::int[], 47)
+VALUES ('91860720-87dc-564f-8a42-8dd25e3acb1c', 'a236603c-9b0b-5cd9-a958-0463231e4a88', 'polity-constitutional-framework', 'Constitutional Framework & Principles', 'அரசியலமைப்பு கட்டமைப்பு மற்றும் கோட்பாடுகள்', 'polity-citizenship', 'Citizenship (Articles 5-11)', 'குடியுரிமை (சரத்துகள் 5-11)', ARRAY[8,9,10], 47)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('8601c84c-e215-571d-9df9-f2ae4c8e29e6', 'a236603c-9b0b-5cd9-a958-0463231e4a88', 'polity-constitutional-framework', 'Constitutional Framework & Principles', 'அரசியலமைப்பு கட்டமைப்பு மற்றும் கோட்பாடுகள்', 'polity-fundamental-rights', 'Fundamental Rights (Articles 12-35)', 'அடிப்படை உரிமைகள் (சரத்துகள் 12-35)', '[8,9,10]'::int[], 48)
+VALUES ('8601c84c-e215-571d-9df9-f2ae4c8e29e6', 'a236603c-9b0b-5cd9-a958-0463231e4a88', 'polity-constitutional-framework', 'Constitutional Framework & Principles', 'அரசியலமைப்பு கட்டமைப்பு மற்றும் கோட்பாடுகள்', 'polity-fundamental-rights', 'Fundamental Rights (Articles 12-35)', 'அடிப்படை உரிமைகள் (சரத்துகள் 12-35)', ARRAY[8,9,10], 48)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('a81e1186-ad12-5c81-8f48-0666f98b464b', 'a236603c-9b0b-5cd9-a958-0463231e4a88', 'polity-constitutional-framework', 'Constitutional Framework & Principles', 'அரசியலமைப்பு கட்டமைப்பு மற்றும் கோட்பாடுகள்', 'polity-dpsp', 'Directive Principles of State Policy (DPSP, Articles 36-51)', 'அரசு வழிகாட்டு நெறிமுறைகள் (சரத்துகள் 36-51)', '[8,9,10]'::int[], 49)
+VALUES ('a81e1186-ad12-5c81-8f48-0666f98b464b', 'a236603c-9b0b-5cd9-a958-0463231e4a88', 'polity-constitutional-framework', 'Constitutional Framework & Principles', 'அரசியலமைப்பு கட்டமைப்பு மற்றும் கோட்பாடுகள்', 'polity-dpsp', 'Directive Principles of State Policy (DPSP, Articles 36-51)', 'அரசு வழிகாட்டு நெறிமுறைகள் (சரத்துகள் 36-51)', ARRAY[8,9,10], 49)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
 INSERT INTO public.syllabus_topics (id, subject_id, chapter_slug, chapter_title_en, chapter_title_ta, topic_slug, title_en, title_ta, samacheer_classes, display_order)
-VALUES ('6c3c00f0-e21b-534d-99c1-373d9efa053b', 'a236603c-9b0b-5cd9-a958-0463231e4a88', 'polity-constitutional-framework', 'Constitutional Framework & Principles', 'அரசியலமைப்பு கட்டமைப்பு மற்றும் கோட்பாடுகள்', 'polity-fundamental-duties', 'Fundamental Duties (Article 51A)', 'அடிப்படைக் கடமைகள் (சரத்து 51A)', '[8,9,10]'::int[], 50)
+VALUES ('6c3c00f0-e21b-534d-99c1-373d9efa053b', 'a236603c-9b0b-5cd9-a958-0463231e4a88', 'polity-constitutional-framework', 'Constitutional Framework & Principles', 'அரசியலமைப்பு கட்டமைப்பு மற்றும் கோட்பாடுகள்', 'polity-fundamental-duties', 'Fundamental Duties (Article 51A)', 'அடிப்படைக் கடமைகள் (சரத்து 51A)', ARRAY[8,9,10], 50)
 ON CONFLICT (topic_slug) DO UPDATE SET
   title_en = EXCLUDED.title_en,
   title_ta = EXCLUDED.title_ta;
