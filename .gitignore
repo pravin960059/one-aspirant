@@ -23,3 +23,7 @@ aspirant-data/sources/tnpsc/**/*.pdf
 Thumbs.db
 .vscode/
 .idea/
+
+# GitHub Actions workflow pushed separately (PAT lacks workflow scope)
+.github/
+
