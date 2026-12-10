@@ -1,0 +1,809 @@
+{
+  "version": "1.1.0",
+  "name": "Aspirant Master Syllabus Taxonomy",
+  "description": "Standardized syllabus taxonomy covering the 10 Civil Service Master Subjects and General Tamil (SSLC Standard) for TNPSC and UPSC with mapped Samacheer Kalvi classes (6 to 10)",
+  "subjects": [
+    {
+      "subject_id": "SUBJ_GEN_TAMIL",
+      "subject_name_en": "General Tamil",
+      "subject_name_ta": "பொதுத் தமிழ்",
+      "slug": "general-tamil",
+      "description": "SSLC Standard General Tamil covering Grammar, Literature, and Tamil Scholars/Works",
+      "chapters": [
+        {
+          "chapter_id": "GT_ILAKKANAM",
+          "chapter_title_en": "Grammar (Ilakkanam)",
+          "chapter_title_ta": "பகுதி (அ) - இலக்கணம்",
+          "slug": "tamil-ilakkanam",
+          "topics": [
+            {
+              "topic_id": "GT_ILAK_01",
+              "title_en": "Root Words & Verb Conjugation",
+              "title_ta": "வேர்ச்சொல்லை தேர்வு செய்தல் & வினைமுற்று",
+              "slug": "tamil-ilakkanam-root-words",
+              "samacheer_classes": [6, 7, 8, 9, 10]
+            },
+            {
+              "topic_id": "GT_ILAK_02",
+              "title_en": "Sentence Types & Transformations",
+              "title_ta": "எவ்வகைத் தொடர் & வாக்கிய அமைப்பை கண்டறிதல்",
+              "slug": "tamil-ilakkanam-sentence-types",
+              "samacheer_classes": [7, 8, 9, 10]
+            },
+            {
+              "topic_id": "GT_ILAK_03",
+              "title_en": "Sandhi Rules, Separation & Combination",
+              "title_ta": "பிரித்தெழுதுக & சந்திப்பிழை நீக்குதல்",
+              "slug": "tamil-ilakkanam-sandhi",
+              "samacheer_classes": [6, 7, 8, 9, 10]
+            },
+            {
+              "topic_id": "GT_ILAK_04",
+              "title_en": "Alliteration & Rhyme (Monai, Ethugai, Iyaibu)",
+              "title_ta": "மோனை, எதுகை, இயைபு தொடைகள்",
+              "slug": "tamil-ilakkanam-prosody",
+              "samacheer_classes": [6, 7, 8, 9, 10]
+            },
+            {
+              "topic_id": "GT_ILAK_05",
+              "title_en": "Alphabetical Ordering & Vocabulary",
+              "title_ta": "அகரவரிசைப்படுத்துதல் & சொல் பொருள்",
+              "slug": "tamil-ilakkanam-alphabetical-order",
+              "samacheer_classes": [6, 7, 8, 9, 10]
+            },
+            {
+              "topic_id": "GT_ILAK_06",
+              "title_en": "Single Letter Words & Homophones",
+              "title_ta": "ஓரெழுத்து ஒருமொழி & ஒலி வேறுபாடு",
+              "slug": "tamil-ilakkanam-single-letter-words",
+              "samacheer_classes": [7, 8, 9, 10]
+            }
+          ]
+        },
+        {
+          "chapter_id": "GT_ILAKKIYAM",
+          "chapter_title_en": "Literature (Ilakkiyam)",
+          "chapter_title_ta": "பகுதி (ஆ) - இலக்கியம்",
+          "slug": "tamil-ilakkiyam",
+          "topics": [
+            {
+              "topic_id": "GT_LIT_01",
+              "title_en": "Thirukkural",
+              "title_ta": "திருக்குறள் தொடர்பான செய்திகள் & மேற்கோள்கள்",
+              "slug": "tamil-ilakkiyam-thirukkural",
+              "samacheer_classes": [6, 7, 8, 9, 10]
+            },
+            {
+              "topic_id": "GT_LIT_02",
+              "title_en": "Eighteen Lesser Texts (Pathinenkeelkanakku)",
+              "title_ta": "பதினெண்கீழ்க்கணக்கு நூல்கள் (நாலடியார், திரிகடுகம், இன்னா நாற்பது)",
+              "slug": "tamil-ilakkiyam-pathinenkeelkanakku",
+              "samacheer_classes": [6, 7, 8, 9, 10]
+            },
+            {
+              "topic_id": "GT_LIT_03",
+              "title_en": "Ten Idylls & Eight Anthologies (Sangam Literature)",
+              "title_ta": "பத்துப்பாட்டு & எட்டுத்தொகை (புறநானூறு, அகநானூறு, குறுந்தொகை)",
+              "slug": "tamil-ilakkiyam-sangam-literature",
+              "samacheer_classes": [8, 9, 10]
+            },
+            {
+              "topic_id": "GT_LIT_04",
+              "title_en": "Twin Epics & Major Epics (Silappathikaram & Manimekalai)",
+              "title_ta": "ஐம்பெருங்காப்பியங்கள் & ஐஞ்சிறுங்காப்பியங்கள்",
+              "slug": "tamil-ilakkiyam-major-epics",
+              "samacheer_classes": [8, 9, 10]
+            },
+            {
+              "topic_id": "GT_LIT_05",
+              "title_en": "Devotional Literature (Thevaram, Thiruvasagam, Divya Prabandham)",
+              "title_ta": "பக்தி இலக்கியம் (தேவாரம், திருவாசகம், நாலாயிர திவ்வியப் பிரபந்தம்)",
+              "slug": "tamil-ilakkiyam-devotional",
+              "samacheer_classes": [7, 8, 9]
+            }
+          ]
+        },
+        {
+          "chapter_id": "GT_SCHOLARS",
+          "chapter_title_en": "Tamil Scholars & Services to Tamil",
+          "chapter_title_ta": "பகுதி (இ) - தமிழ் அறிஞர்களும் தமிழ்த் தொண்டும்",
+          "slug": "tamil-scholars",
+          "topics": [
+            {
+              "topic_id": "GT_SCH_01",
+              "title_en": "Bharathiyar, Bharathidasan & Namakkal Kavignar",
+              "title_ta": "பாரதியார், பாரதிதாசன், நாமக்கல் கவிஞர்",
+              "slug": "tamil-scholars-modern-poets",
+              "samacheer_classes": [6, 7, 8, 9, 10]
+            },
+            {
+              "topic_id": "GT_SCH_02",
+              "title_en": "Foreign Scholars (G.U. Pope, Veeramamunivar, Caldwell)",
+              "title_ta": "ஜி.யு. போப், வீரமாமுனிவர், கால்டுவெல் தமிழ்த்தொண்டு",
+              "slug": "tamil-scholars-foreign-contributors",
+              "samacheer_classes": [7, 8, 9, 10]
+            },
+            {
+              "topic_id": "GT_SCH_03",
+              "title_en": "Social Reformers & Tamil Prose (Periyar, Anna, Ambedkar)",
+              "title_ta": "பெரியார், அண்ணா, அம்பேத்கார் மற்றும் உரைநடை வளர்ச்சி",
+              "slug": "tamil-scholars-reformers-prose",
+              "samacheer_classes": [8, 9, 10]
+            },
+            {
+              "topic_id": "GT_SCH_04",
+              "title_en": "Tamil Drama, Cinema & Folk Arts",
+              "title_ta": "நாடகக்கலை, திரைப்படக்கலை & நாட்டுப்புறக்கலைகள்",
+              "slug": "tamil-scholars-arts-drama",
+              "samacheer_classes": [7, 8, 9, 10]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject_id": "SUBJ_GEN_SCIENCE",
+      "subject_name_en": "General Science",
+      "subject_name_ta": "பொது அறிவியல்",
+      "slug": "general-science",
+      "description": "Scientific knowledge, Physics, Chemistry, Biology, and Ecology (Samacheer Standards 6-10)",
+      "chapters": [
+        {
+          "chapter_id": "SCI_PHYSICS",
+          "chapter_title_en": "Physics & Scientific Laws",
+          "chapter_title_ta": "இயற்பியல் விதிகள் மற்றும் பயன்பாடுகள்",
+          "slug": "science-physics",
+          "topics": [
+            {
+              "topic_id": "SCI_PHY_01",
+              "title_en": "Nature of Universe, Measurements & Units",
+              "title_ta": "அளவீடுகள், அலகுகள் மற்றும் பிரபஞ்சத்தின் கட்டமைப்பு",
+              "slug": "science-physics-measurements-units",
+              "samacheer_classes": [6, 7, 8, 9, 10]
+            },
+            {
+              "topic_id": "SCI_PHY_02",
+              "title_en": "Mechanics, Laws of Motion & Gravitation",
+              "title_ta": "விசையியல், இயக்க விதிகள் மற்றும் ஈர்ப்பு",
+              "slug": "science-physics-mechanics-motion",
+              "samacheer_classes": [8, 9, 10]
+            },
+            {
+              "topic_id": "SCI_PHY_03",
+              "title_en": "Electricity, Magnetism & Electronics",
+              "title_ta": "மின்னியல், காந்தவியல் மற்றும் மின்னணுவியல்",
+              "slug": "science-physics-electricity-magnetism",
+              "samacheer_classes": [7, 8, 9, 10]
+            },
+            {
+              "topic_id": "SCI_PHY_04",
+              "title_en": "Optics, Sound & Doppler Effect",
+              "title_ta": "ஒளியியல், ஒலியியல் மற்றும் டாப்ளர் விளைவு",
+              "slug": "science-physics-optics-sound",
+              "samacheer_classes": [8, 9, 10]
+            },
+            {
+              "topic_id": "SCI_PHY_05",
+              "title_en": "Heat, Thermodynamics & Nuclear Physics",
+              "title_ta": "வெப்பவியல் மற்றும் அணுக்கரு இயற்பியல்",
+              "slug": "science-physics-heat-nuclear",
+              "samacheer_classes": [7, 8, 9, 10]
+            }
+          ]
+        },
+        {
+          "chapter_id": "SCI_CHEMISTRY",
+          "chapter_title_en": "Chemistry",
+          "chapter_title_ta": "வேதியியல்",
+          "slug": "science-chemistry",
+          "topics": [
+            {
+              "topic_id": "SCI_CHM_01",
+              "title_en": "Elements, Compounds, Acids, Bases & Salts",
+              "title_ta": "தனிமங்கள், சேர்மங்கள், அமிலங்கள், காரங்கள் மற்றும் உப்புகள்",
+              "slug": "science-chemistry-acids-bases-salts",
+              "samacheer_classes": [7, 8, 9, 10]
+            },
+            {
+              "topic_id": "SCI_CHM_02",
+              "title_en": "Periodic Classification & Chemical Bonding",
+              "title_ta": "தனிம வரிசை வகைப்பாடு மற்றும் வேதிப்பிணைப்பு",
+              "slug": "science-chemistry-periodic-classification",
+              "samacheer_classes": [8, 9, 10]
+            },
+            {
+              "topic_id": "SCI_CHM_03",
+              "title_en": "Carbon, Organic Chemistry & Polymers",
+              "title_ta": "கார்பன், கரிம வேதியியல் மற்றும் பலபடிகள்",
+              "slug": "science-chemistry-carbon-polymers",
+              "samacheer_classes": [9, 10]
+            },
+            {
+              "topic_id": "SCI_CHM_04",
+              "title_en": "Fertilizers, Pesticides & Daily Chemistry",
+              "title_ta": "உரங்கள், பூச்சிக்கொல்லிகள் மற்றும் அன்றாட வேதியியல்",
+              "slug": "science-chemistry-daily-fertilizers",
+              "samacheer_classes": [7, 8, 9, 10]
+            }
+          ]
+        },
+        {
+          "chapter_id": "SCI_BIOLOGY",
+          "chapter_title_en": "Biology & Ecology",
+          "chapter_title_ta": "உயிரியல் மற்றும் சூழ்நிலையியல்",
+          "slug": "science-biology",
+          "topics": [
+            {
+              "topic_id": "SCI_BIO_01",
+              "title_en": "Cell Biology, Genetics & Evolution",
+              "title_ta": "செல் உயிரியல், மரபியல் மற்றும் பரிணாமம்",
+              "slug": "science-biology-cell-genetics",
+              "samacheer_classes": [7, 8, 9, 10]
+            },
+            {
+              "topic_id": "SCI_BIO_02",
+              "title_en": "Human Physiology, Nervous System & Organs",
+              "title_ta": "மனித உடலியங்கியல், நரம்பு மண்டலம் மற்றும் உறுப்பு மண்டலங்கள்",
+              "slug": "science-biology-human-physiology",
+              "samacheer_classes": [8, 9, 10]
+            },
+            {
+              "topic_id": "SCI_BIO_03",
+              "title_en": "Nutrition, Health, Diseases & Immunity",
+              "title_ta": "ஊட்டச்சத்து, உடல்நலம், நோய்கள் மற்றும் நோய் எதிர்ப்பு",
+              "slug": "science-biology-nutrition-health-diseases",
+              "samacheer_classes": [6, 7, 8, 9, 10]
+            },
+            {
+              "topic_id": "SCI_BIO_04",
+              "title_en": "Plant Physiology & Photosynthesis",
+              "title_ta": "தாவர உடலியங்கியல் மற்றும் ஒளிச்சேர்க்கை",
+              "slug": "science-biology-plant-physiology",
+              "samacheer_classes": [7, 8, 9, 10]
+            },
+            {
+              "topic_id": "SCI_BIO_05",
+              "title_en": "Ecology, Biodiversity & Environmental Management",
+              "title_ta": "சுற்றுச்சூழல், பல்லுயிர் பெருக்கம் மற்றும் சுற்றுச்சூழல் மேலாண்மை",
+              "slug": "science-biology-ecology-environment",
+              "samacheer_classes": [6, 7, 8, 9, 10]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject_id": "SUBJ_GEOGRAPHY",
+      "subject_name_en": "Geography",
+      "subject_name_ta": "புவியியல்",
+      "slug": "geography",
+      "description": "Earth features, climate, Indian geography, resources, and Tamil Nadu geography",
+      "chapters": [
+        {
+          "chapter_id": "GEO_PHYSICAL",
+          "chapter_title_en": "Physical Geography & Climate",
+          "chapter_title_ta": "இயற்கை அமைவிடங்கள் மற்றும் காலநிலைகள்",
+          "slug": "geography-physical",
+          "topics": [
+            {
+              "topic_id": "GEO_TOP_01",
+              "title_en": "Solar System, Universe & Earth Structure",
+              "title_ta": "சூரிய குடும்பம், பேரண்டம் மற்றும் புவி அமைப்பு",
+              "slug": "geography-solar-system-earth",
+              "samacheer_classes": [6, 7, 8, 9]
+            },
+            {
+              "topic_id": "GEO_TOP_02",
+              "title_en": "Physiography of India & Tamil Nadu",
+              "title_ta": "இந்தியா மற்றும் தமிழ்நாட்டின் நிலத்தோற்றங்கள்",
+              "slug": "geography-physiography-india-tn",
+              "samacheer_classes": [8, 9, 10]
+            },
+            {
+              "topic_id": "GEO_TOP_03",
+              "title_en": "Monsoon, Rainfall & Climate",
+              "title_ta": "பருவமழை, மழைப்பொழிவு மற்றும் காலநிலை",
+              "slug": "geography-monsoon-climate",
+              "samacheer_classes": [8, 9, 10]
+            },
+            {
+              "topic_id": "GEO_TOP_04",
+              "title_en": "Water Resources & Rivers of India and TN",
+              "title_ta": "நீர்வளங்கள் மற்றும் ஆறுகள்",
+              "slug": "geography-rivers-water-resources",
+              "samacheer_classes": [7, 8, 9, 10]
+            }
+          ]
+        },
+        {
+          "chapter_id": "GEO_ECONOMIC",
+          "chapter_title_en": "Resources, Transport & Demography",
+          "chapter_title_ta": "வளங்கள், போக்குவரத்து மற்றும் மக்கள்தொகை",
+          "slug": "geography-resources",
+          "topics": [
+            {
+              "topic_id": "GEO_TOP_05",
+              "title_en": "Soil, Minerals, Energy & Natural Resources",
+              "title_ta": "மண், கனிமங்கள், ஆற்றல் மற்றும் இயற்கை வளங்கள்",
+              "slug": "geography-soil-minerals-resources",
+              "samacheer_classes": [7, 8, 9, 10]
+            },
+            {
+              "topic_id": "GEO_TOP_06",
+              "title_en": "Agriculture Patterns & Crops",
+              "title_ta": "வேளாண்மை முறைகள் மற்றும் பயிர்கள்",
+              "slug": "geography-agriculture-crops",
+              "samacheer_classes": [8, 9, 10]
+            },
+            {
+              "topic_id": "GEO_TOP_07",
+              "title_en": "Transport, Communication & Trade",
+              "title_ta": "போக்குவரத்து, தகவல் தொடர்பு மற்றும் வர்த்தகம்",
+              "slug": "geography-transport-trade",
+              "samacheer_classes": [8, 9, 10]
+            },
+            {
+              "topic_id": "GEO_TOP_08",
+              "title_en": "Population Density & Demography",
+              "title_ta": "மக்கள்தொகை அடர்த்தி மற்றும் பரவல்",
+              "slug": "geography-population-demography",
+              "samacheer_classes": [8, 9, 10]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject_id": "SUBJ_INM",
+      "subject_name_en": "Indian National Movement (INM)",
+      "subject_name_ta": "இந்திய தேசிய இயக்கம்",
+      "slug": "inm",
+      "description": "National renaissance, early uprisings, freedom struggle phases, and national leaders",
+      "chapters": [
+        {
+          "chapter_id": "INM_STRUGGLE",
+          "chapter_title_en": "Freedom Struggle & National Leaders",
+          "chapter_title_ta": "விடுதலைப் போராட்டமும் தேசியத் தலைவர்களும்",
+          "slug": "inm-freedom-struggle",
+          "topics": [
+            {
+              "topic_id": "INM_TOP_01",
+              "title_en": "Early Uprisings (1806 Vellore, 1857 Revolt)",
+              "title_ta": "ஆரம்பகால கிளர்ச்சிகள் (வேலூர் சிப்பாய் புரட்சி, 1857 பெரும் புரட்சி)",
+              "slug": "inm-early-uprisings-revolts",
+              "samacheer_classes": [8, 10]
+            },
+            {
+              "topic_id": "INM_TOP_02",
+              "title_en": "Indian National Congress & Moderate/Extremist Era",
+              "title_ta": "இந்திய தேசிய காங்கிரஸ், மிதவாதிகள் மற்றும் தீவிரவாதிகள்",
+              "slug": "inm-inc-moderates-extremists",
+              "samacheer_classes": [8, 10]
+            },
+            {
+              "topic_id": "INM_TOP_03",
+              "title_en": "Gandhian Era & Mass Movements (Non-Cooperation, Civil Disobedience, Quit India)",
+              "title_ta": "காந்திய சகாப்தம் மற்றும் மக்கள் இயக்கங்கள்",
+              "slug": "inm-gandhian-era-movements",
+              "samacheer_classes": [8, 10]
+            },
+            {
+              "topic_id": "INM_TOP_04",
+              "title_en": "National Leaders (Bhagat Singh, Subhas Bose, Patel, Nehru, Ambedkar)",
+              "title_ta": "தேசியத் தலைவர்கள் (பகத் சிங், போஸ், படேல், நேரு, அம்பேத்கர்)",
+              "slug": "inm-national-leaders",
+              "samacheer_classes": [8, 9, 10]
+            },
+            {
+              "topic_id": "INM_TOP_05",
+              "title_en": "Role of Tamil Nadu in Freedom Movement (VOC, Bharathi, Rajaji, Kamaraj)",
+              "title_ta": "விடுதலைப் போராட்டத்தில் தமிழ்நாட்டின் பங்கு (வ.உ.சி, பாரதி, ராஜாஜி, காமராஜர்)",
+              "slug": "inm-tamilnadu-freedom-struggle",
+              "samacheer_classes": [8, 10]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject_id": "SUBJ_POLITY",
+      "subject_name_en": "Polity",
+      "subject_name_ta": "இந்திய ஆட்சியியல்",
+      "slug": "polity",
+      "description": "Constitution of India, governance, political system, judiciary, and local bodies",
+      "chapters": [
+        {
+          "chapter_id": "POL_CONSTITUTION",
+          "chapter_title_en": "Constitutional Framework & Principles",
+          "chapter_title_ta": "அரசியலமைப்பு கட்டமைப்பு மற்றும் கோட்பாடுகள்",
+          "slug": "polity-constitutional-framework",
+          "topics": [
+            {
+              "topic_id": "POL_TOP_01",
+              "title_en": "Constitutional Laws & Historical Background",
+              "title_ta": "அரசியலமைப்பு சட்டங்கள் மற்றும் வரலாற்றுப் பின்னணி",
+              "slug": "polity-constitutional-laws",
+              "samacheer_classes": [8, 9, 10]
+            },
+            {
+              "topic_id": "POL_TOP_02",
+              "title_en": "Making of the Constitution & Constituent Assembly",
+              "title_ta": "அரசியலமைப்பு உருவாக்கம் & அரசியல் நிர்ணய சபை",
+              "slug": "polity-making-of-constitution",
+              "samacheer_classes": [8, 9, 10]
+            },
+            {
+              "topic_id": "POL_TOP_03",
+              "title_en": "Preamble to the Constitution",
+              "title_ta": "அரசியலமைப்பின் முகப்புரை",
+              "slug": "polity-preamble",
+              "samacheer_classes": [8, 9, 10]
+            },
+            {
+              "topic_id": "POL_TOP_04",
+              "title_en": "Union & its Territories & Reorganization",
+              "title_ta": "இந்திய ஒன்றியம் மற்றும் அதன் நிலப்பரப்பு",
+              "slug": "polity-union-territories",
+              "samacheer_classes": [9, 10]
+            },
+            {
+              "topic_id": "POL_TOP_05",
+              "title_en": "Citizenship (Articles 5-11)",
+              "title_ta": "குடியுரிமை (சரத்துகள் 5-11)",
+              "slug": "polity-citizenship",
+              "samacheer_classes": [8, 9, 10]
+            },
+            {
+              "topic_id": "POL_TOP_06",
+              "title_en": "Fundamental Rights (Articles 12-35)",
+              "title_ta": "அடிப்படை உரிமைகள் (சரத்துகள் 12-35)",
+              "slug": "polity-fundamental-rights",
+              "samacheer_classes": [8, 9, 10]
+            },
+            {
+              "topic_id": "POL_TOP_07",
+              "title_en": "Directive Principles of State Policy (DPSP, Articles 36-51)",
+              "title_ta": "அரசு வழிகாட்டு நெறிமுறைகள் (சரத்துகள் 36-51)",
+              "slug": "polity-dpsp",
+              "samacheer_classes": [8, 9, 10]
+            },
+            {
+              "topic_id": "POL_TOP_08",
+              "title_en": "Fundamental Duties (Article 51A)",
+              "title_ta": "அடிப்படைக் கடமைகள் (சரத்து 51A)",
+              "slug": "polity-fundamental-duties",
+              "samacheer_classes": [8, 9, 10]
+            }
+          ]
+        },
+        {
+          "chapter_id": "POL_GOVERNANCE",
+          "chapter_title_en": "Union, State Government & Local Bodies",
+          "chapter_title_ta": "மத்திய, மாநில அரசுகள் மற்றும் உள்ளாட்சி அமைப்புகள்",
+          "slug": "polity-governance",
+          "topics": [
+            {
+              "topic_id": "POL_TOP_09",
+              "title_en": "Union Executive & Parliament (President, PM, Lok Sabha, Rajya Sabha)",
+              "title_ta": "மத்திய அரசு மற்றும் நாடாளுமன்றம்",
+              "slug": "polity-union-parliament",
+              "samacheer_classes": [8, 9, 10]
+            },
+            {
+              "topic_id": "POL_TOP_10",
+              "title_en": "State Executive & Legislature (Governor, CM, Assembly)",
+              "title_ta": "மாநில அரசு மற்றும் சட்டமன்றம்",
+              "slug": "polity-state-legislature",
+              "samacheer_classes": [8, 9, 10]
+            },
+            {
+              "topic_id": "POL_TOP_11",
+              "title_en": "Judiciary (Supreme Court, High Courts, Subordinate Courts)",
+              "title_ta": "நீதித்துறை (உச்சநீதிமன்றம், உயர்நீதிமன்றங்கள்)",
+              "slug": "polity-judiciary",
+              "samacheer_classes": [8, 9, 10]
+            },
+            {
+              "topic_id": "POL_TOP_12",
+              "title_en": "Local Self Government (Panchayati Raj & Municipalities)",
+              "title_ta": "உள்ளாட்சி அமைப்புகள் (பஞ்சாயத்து ராஜ் & நகராட்சிகள்)",
+              "slug": "polity-local-self-government",
+              "samacheer_classes": [6, 9, 10]
+            },
+            {
+              "topic_id": "POL_TOP_13",
+              "title_en": "Constitutional Bodies, Election Commission & CAG",
+              "title_ta": "அரசியலமைப்பு அமைப்புகள், தேர்தல் ஆணையம் மற்றும் சி.ஏ.ஜி",
+              "slug": "polity-constitutional-bodies",
+              "samacheer_classes": [9, 10]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject_id": "SUBJ_TN_ADMIN",
+      "subject_name_en": "TN Administration",
+      "subject_name_ta": "தமிழக நிர்வாகம்",
+      "slug": "tn-admin",
+      "description": "Human Development Indicators, Social welfare schemes, e-Governance, and reservation policies in TN",
+      "chapters": [
+        {
+          "chapter_id": "TNA_DEVELOPMENT",
+          "chapter_title_en": "TN Development, Welfare & Governance",
+          "chapter_title_ta": "தமிழக வளர்ச்சி, நலத்திட்டங்கள் மற்றும் ஆளுகை",
+          "slug": "tn-admin-welfare",
+          "topics": [
+            {
+              "topic_id": "TNA_TOP_01",
+              "title_en": "Human Development Indicators & Socio-Economic Trends in TN",
+              "title_ta": "மனித வள மேம்பாட்டு குறியீடுகள் மற்றும் சமூகப் பொருளாதார போக்குகள்",
+              "slug": "tn-admin-hdi-trends",
+              "samacheer_classes": [9, 10]
+            },
+            {
+              "topic_id": "TNA_TOP_02",
+              "title_en": "Social Welfare Schemes of Tamil Nadu Government",
+              "title_ta": "தமிழக அரசின் சமூக நலத்திட்டங்கள்",
+              "slug": "tn-admin-welfare-schemes",
+              "samacheer_classes": [9, 10]
+            },
+            {
+              "topic_id": "TNA_TOP_03",
+              "title_en": "e-Governance Initiatives in Tamil Nadu",
+              "title_ta": "தமிழகத்தின் மின்னாளுமை திட்டங்கள்",
+              "slug": "tn-admin-e-governance",
+              "samacheer_classes": [9, 10]
+            },
+            {
+              "topic_id": "TNA_TOP_04",
+              "title_en": "Reservation Policy & Social Justice in TN",
+              "title_ta": "இடஒதுக்கீட்டுக் கொள்கை மற்றும் சமூக நீதி",
+              "slug": "tn-admin-reservation-social-justice",
+              "samacheer_classes": [9, 10]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject_id": "SUBJ_ECONOMICS",
+      "subject_name_en": "Economics",
+      "subject_name_ta": "இந்தியப் பொருளாதாரம்",
+      "slug": "economics",
+      "description": "Structure of Indian economy, Five Year Plans, NITI Aayog, RBI, Finance Commission, and Fiscal policy",
+      "chapters": [
+        {
+          "chapter_id": "ECO_NATIONAL",
+          "chapter_title_en": "Indian Economy, Banking & Public Finance",
+          "chapter_title_ta": "இந்தியப் பொருளாதாரம், வங்கியியல் மற்றும் பொது நிதி",
+          "slug": "economics-banking-finance",
+          "topics": [
+            {
+              "topic_id": "ECO_TOP_01",
+              "title_en": "Nature of Indian Economy, Five Year Plans & NITI Aayog",
+              "title_ta": "இந்தியப் பொருளாதாரத்தின் இயல்புகள், ஐந்தாண்டுத் திட்டங்கள் & நிதி ஆயோக்",
+              "slug": "economics-plans-niti-aayog",
+              "samacheer_classes": [9, 10]
+            },
+            {
+              "topic_id": "ECO_TOP_02",
+              "title_en": "Reserve Bank of India & Monetary Policy",
+              "title_ta": "இந்திய ரிசர்வ் வங்கி மற்றும் பணவியல் கொள்கை",
+              "slug": "economics-rbi-monetary-policy",
+              "samacheer_classes": [8, 9, 10]
+            },
+            {
+              "topic_id": "ECO_TOP_03",
+              "title_en": "Public Finance, GST & Finance Commission",
+              "title_ta": "பொது நிதி, ஜி.எஸ்.டி மற்றும் நிதிக்குழு",
+              "slug": "economics-gst-finance-commission",
+              "samacheer_classes": [9, 10]
+            },
+            {
+              "topic_id": "ECO_TOP_04",
+              "title_en": "Poverty, Employment & Rural Development",
+              "title_ta": "வறுமை, வேலைவாய்ப்பு மற்றும் ஊரக வளர்ச்சி",
+              "slug": "economics-poverty-rural-development",
+              "samacheer_classes": [8, 9, 10]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject_id": "SUBJ_TN_CULTURE",
+      "subject_name_en": "TN Culture",
+      "subject_name_ta": "தமிழ்நாட்டின் வரலாறு, மரபு மற்றும் பண்பாடு",
+      "slug": "tn-culture",
+      "description": "Unit 8: History, Heritage, Culture and Socio-Political Movements in Tamil Nadu",
+      "chapters": [
+        {
+          "chapter_id": "TNC_HERITAGE",
+          "chapter_title_en": "Heritage, Archaeology & Thirukkural",
+          "chapter_title_ta": "மரபு, தொல்லியல் மற்றும் திருக்குறள்",
+          "slug": "tn-culture-heritage",
+          "topics": [
+            {
+              "topic_id": "TNC_TOP_01",
+              "title_en": "History of Tamil Society, Archaeological Discoveries (Keeladi, Adichanallur)",
+              "title_ta": "தமிழ் சமுதாய வரலாறு, தொல்லியல் கண்டுபிடிப்புகள் (கீழடி, ஆதிச்சநல்லூர்)",
+              "slug": "tn-culture-archaeology-keeladi",
+              "samacheer_classes": [6, 9, 10]
+            },
+            {
+              "topic_id": "TNC_TOP_02",
+              "title_en": "Thirukkural as a Secular Literature & Philosophical Values",
+              "title_ta": "மதச்சார்பற்ற இலக்கியமாக திருக்குறள்",
+              "slug": "tn-culture-thirukkural-secular",
+              "samacheer_classes": [6, 7, 8, 9, 10]
+            },
+            {
+              "topic_id": "TNC_TOP_03",
+              "title_en": "Tamil Architecture, Sculptures & Performing Arts",
+              "title_ta": "தமிழக கட்டடக் கலை, சிற்பக் கலை மற்றும் நாட்டியக் கலைகள்",
+              "slug": "tn-culture-architecture-arts",
+              "samacheer_classes": [7, 8, 9, 10]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject_id": "SUBJ_TN_HISTORY",
+      "subject_name_en": "TN History",
+      "subject_name_ta": "தமிழ்நாட்டு வரலாறு மற்றும் சமூக இயக்கங்கள்",
+      "slug": "tn-history",
+      "description": "Ancient to Modern Tamil Nadu, Justice Party, Self-Respect Movement, and Dravidian Era",
+      "chapters": [
+        {
+          "chapter_id": "TNH_MOVEMENTS",
+          "chapter_title_en": "Socio-Political Movements & Tamil Rulers",
+          "chapter_title_ta": "சமூக-அரசியல் இயக்கங்கள் மற்றும் மன்னராட்சி",
+          "slug": "tn-history-movements",
+          "topics": [
+            {
+              "topic_id": "TNH_TOP_01",
+              "title_en": "Early Tamil Kingdoms (Chera, Chola, Pandya, Pallava dynasties)",
+              "title_ta": "பண்டைய தமிழக அரசுகள் (சேர, சோழ, பாண்டிய, பல்லவ வம்சங்கள்)",
+              "slug": "tn-history-ancient-kingdoms",
+              "samacheer_classes": [6, 7, 9]
+            },
+            {
+              "topic_id": "TNH_TOP_02",
+              "title_en": "Justice Party & Non-Brahmin Movement",
+              "title_ta": "நீதிக் கட்சி மற்றும் பிராமணரல்லாதோர் இயக்கம்",
+              "slug": "tn-history-justice-party",
+              "samacheer_classes": [10]
+            },
+            {
+              "topic_id": "TNH_TOP_03",
+              "title_en": "Self-Respect Movement & Thanthai Periyar",
+              "title_ta": "சுயமரியாதை இயக்கம் மற்றும் தந்தை பெரியார்",
+              "slug": "tn-history-self-respect-periyar",
+              "samacheer_classes": [10]
+            },
+            {
+              "topic_id": "TNH_TOP_04",
+              "title_en": "Dravidian Movement & Post-Independence TN Politics (Anna, Kamaraj)",
+              "title_ta": "திராவிட இயக்கம் மற்றும் சுதந்திரத்திற்குப் பிந்தைய தமிழக அரசியல்",
+              "slug": "tn-history-dravidian-movement",
+              "samacheer_classes": [10]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject_id": "SUBJ_APTITUDE",
+      "subject_name_en": "Aptitude",
+      "subject_name_ta": "திறனறிவும் மனக்கணக்கும் (கணிதம்)",
+      "slug": "aptitude",
+      "description": "Unit 10 Aptitude: Arithmetic, Mensuration, and Numerical Problem Solving (SSLC Standard)",
+      "chapters": [
+        {
+          "chapter_id": "APT_QUANT",
+          "chapter_title_en": "Quantitative Aptitude",
+          "chapter_title_ta": "எண்ணியல் மற்றும் அளவியல் கணக்குகள்",
+          "slug": "aptitude-quantitative",
+          "topics": [
+            {
+              "topic_id": "APT_TOP_01",
+              "title_en": "Simplification, Percentage & Fractions",
+              "title_ta": "சுருக்குதல், விழுக்காடு மற்றும் பின்னங்கள்",
+              "slug": "aptitude-simplification-percentage",
+              "samacheer_classes": [6, 7, 8]
+            },
+            {
+              "topic_id": "APT_TOP_02",
+              "title_en": "Highest Common Factor (HCF) & Lowest Common Multiple (LCM)",
+              "title_ta": "மீப்பெரு பொது காரணி (HCF) & மீச்சிறு பொது மடங்கு (LCM)",
+              "slug": "aptitude-hcf-lcm",
+              "samacheer_classes": [6, 7, 8, 9, 10]
+            },
+            {
+              "topic_id": "APT_TOP_03",
+              "title_en": "Ratio, Proportion & Variations",
+              "title_ta": "விகிதம் மற்றும் விகிதாசாரம்",
+              "slug": "aptitude-ratio-proportion",
+              "samacheer_classes": [6, 7, 8]
+            },
+            {
+              "topic_id": "APT_TOP_04",
+              "title_en": "Simple Interest & Compound Interest",
+              "title_ta": "தனிவட்டி மற்றும் கூட்டுவட்டி",
+              "slug": "aptitude-compound-interest",
+              "samacheer_classes": [7, 8]
+            },
+            {
+              "topic_id": "APT_TOP_05",
+              "title_en": "Area, Volume & Mensuration (2D/3D)",
+              "title_ta": "பரப்பளவு, கனஅளவு மற்றும் அளவியல்",
+              "slug": "aptitude-area-volume-mensuration",
+              "samacheer_classes": [7, 8, 9, 10]
+            },
+            {
+              "topic_id": "APT_TOP_06",
+              "title_en": "Time and Work, Pipes and Cisterns",
+              "title_ta": "நேரம் மற்றும் வேலை",
+              "slug": "aptitude-time-and-work",
+              "samacheer_classes": [7, 8]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject_id": "SUBJ_REASONING",
+      "subject_name_en": "Reasoning",
+      "subject_name_ta": "தர்க்க அறிவு மற்றும் பகுப்பாய்வு",
+      "slug": "reasoning",
+      "description": "Unit 10 Reasoning: Logical, Visual, Alpha-Numeric, and Analytical Ability",
+      "chapters": [
+        {
+          "chapter_id": "REA_LOGICAL",
+          "chapter_title_en": "Logical & Visual Reasoning",
+          "chapter_title_ta": "தர்க்கவியல் மற்றும் பார்வைசார் பகுத்தறிதல்",
+          "slug": "reasoning-logical",
+          "topics": [
+            {
+              "topic_id": "REA_TOP_01",
+              "title_en": "Number, Letter & Alphanumeric Series",
+              "title_ta": "எண் மற்றும் எழுத்து வரிசைத் தொடர்கள்",
+              "slug": "reasoning-number-letter-series",
+              "samacheer_classes": [7, 8, 9, 10]
+            },
+            {
+              "topic_id": "REA_TOP_02",
+              "title_en": "Blood Relations & Family Tree",
+              "title_ta": "இரத்த உறவுகள்",
+              "slug": "reasoning-blood-relations",
+              "samacheer_classes": [8, 9, 10]
+            },
+            {
+              "topic_id": "REA_TOP_03",
+              "title_en": "Direction Sense & Spatial Orientation",
+              "title_ta": "திசை மற்றும் தொலைவு கணக்குகள்",
+              "slug": "reasoning-direction-sense",
+              "samacheer_classes": [8, 9, 10]
+            },
+            {
+              "topic_id": "REA_TOP_04",
+              "title_en": "Puzzles, Dice & Visual Reasoning",
+              "title_ta": "புதிர்கள், பகடை மற்றும் காட்சிசார் காரணவியல்",
+              "slug": "reasoning-puzzles-dice",
+              "samacheer_classes": [7, 8, 9, 10]
+            },
+            {
+              "topic_id": "REA_TOP_05",
+              "title_en": "Data Interpretation & Analytical Charts",
+              "title_ta": "விவரப் பகுப்பாய்வு மற்றும் வரைபடங்கள்",
+              "slug": "reasoning-data-interpretation",
+              "samacheer_classes": [8, 9, 10]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

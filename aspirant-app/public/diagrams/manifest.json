@@ -1,0 +1,688 @@
+{
+  "generated_at": "2026-12-09T17:23:39.479Z",
+  "total_diagrams": 40,
+  "manifest_version": "1.0.0",
+  "cdn_provider": "Cloudflare R2",
+  "diagrams": [
+    {
+      "filename": "tnpsc_g4_2024_q28.png",
+      "legacy_name": "Q0028_diagram.png",
+      "web_path": "/diagrams/tnpsc_g4_2024_q28.png",
+      "question_number": 28,
+      "exam_code": "TNPSC_G4_2024",
+      "content_type": "image/png",
+      "size_bytes": 5158,
+      "sha256": "478996927f85575d0b8a3729ed29e6602a35c6e9d35214f7f76203ed526971e5",
+      "r2_storage_key": "diagrams/tnpsc_g4_2024_q28.png",
+      "r2_public_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q28.png",
+      "r2_webp_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q28.webp",
+      "watermark_meta": {
+        "text": "TNPSC 1% Aspirants Circle • Verified Diagram",
+        "watermark_tag": "DRM_WATERMARK_EXAM_TNPSC_Q28"
+      }
+    },
+    {
+      "filename": "tnpsc_g4_2024_q32.png",
+      "legacy_name": "Q0032_diagram.png",
+      "web_path": "/diagrams/tnpsc_g4_2024_q32.png",
+      "question_number": 32,
+      "exam_code": "TNPSC_G4_2024",
+      "content_type": "image/png",
+      "size_bytes": 84766,
+      "sha256": "c4dfb8edf0931828c65c9a66844567cc32462f7f9ad99509507e54a6b9635720",
+      "r2_storage_key": "diagrams/tnpsc_g4_2024_q32.png",
+      "r2_public_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q32.png",
+      "r2_webp_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q32.webp",
+      "watermark_meta": {
+        "text": "TNPSC 1% Aspirants Circle • Verified Diagram",
+        "watermark_tag": "DRM_WATERMARK_EXAM_TNPSC_Q32"
+      }
+    },
+    {
+      "filename": "tnpsc_g4_2024_q70.png",
+      "legacy_name": "Q0070_diagram.png",
+      "web_path": "/diagrams/tnpsc_g4_2024_q70.png",
+      "question_number": 70,
+      "exam_code": "TNPSC_G4_2024",
+      "content_type": "image/png",
+      "size_bytes": 31760,
+      "sha256": "6e9c4eb7e77c4167fb190bc5448c626d80bce0418088030f59dbc40fd50e6a6b",
+      "r2_storage_key": "diagrams/tnpsc_g4_2024_q70.png",
+      "r2_public_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q70.png",
+      "r2_webp_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q70.webp",
+      "watermark_meta": {
+        "text": "TNPSC 1% Aspirants Circle • Verified Diagram",
+        "watermark_tag": "DRM_WATERMARK_EXAM_TNPSC_Q70"
+      }
+    },
+    {
+      "filename": "tnpsc_g4_2024_q72.png",
+      "legacy_name": "Q0072_diagram.png",
+      "web_path": "/diagrams/tnpsc_g4_2024_q72.png",
+      "question_number": 72,
+      "exam_code": "TNPSC_G4_2024",
+      "content_type": "image/png",
+      "size_bytes": 2903,
+      "sha256": "a13a0dce96278c0df9af6daa314f5fb5a3793520662262a9af98d49537fb64f5",
+      "r2_storage_key": "diagrams/tnpsc_g4_2024_q72.png",
+      "r2_public_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q72.png",
+      "r2_webp_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q72.webp",
+      "watermark_meta": {
+        "text": "TNPSC 1% Aspirants Circle • Verified Diagram",
+        "watermark_tag": "DRM_WATERMARK_EXAM_TNPSC_Q72"
+      }
+    },
+    {
+      "filename": "tnpsc_g4_2024_q73.png",
+      "legacy_name": "Q0073_diagram.png",
+      "web_path": "/diagrams/tnpsc_g4_2024_q73.png",
+      "question_number": 73,
+      "exam_code": "TNPSC_G4_2024",
+      "content_type": "image/png",
+      "size_bytes": 2895,
+      "sha256": "88b7993f44091d2359f9e71c98f0b36bbd5f5c97002d48af48427e587982cfaa",
+      "r2_storage_key": "diagrams/tnpsc_g4_2024_q73.png",
+      "r2_public_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q73.png",
+      "r2_webp_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q73.webp",
+      "watermark_meta": {
+        "text": "TNPSC 1% Aspirants Circle • Verified Diagram",
+        "watermark_tag": "DRM_WATERMARK_EXAM_TNPSC_Q73"
+      }
+    },
+    {
+      "filename": "tnpsc_g4_2024_q74.png",
+      "legacy_name": "Q0074_diagram.png",
+      "web_path": "/diagrams/tnpsc_g4_2024_q74.png",
+      "question_number": 74,
+      "exam_code": "TNPSC_G4_2024",
+      "content_type": "image/png",
+      "size_bytes": 2483,
+      "sha256": "888e09e720e16db361f6eff66d1811c5487eea4f12666d6c3bb4ad56cec2e6cb",
+      "r2_storage_key": "diagrams/tnpsc_g4_2024_q74.png",
+      "r2_public_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q74.png",
+      "r2_webp_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q74.webp",
+      "watermark_meta": {
+        "text": "TNPSC 1% Aspirants Circle • Verified Diagram",
+        "watermark_tag": "DRM_WATERMARK_EXAM_TNPSC_Q74"
+      }
+    },
+    {
+      "filename": "tnpsc_g4_2024_q75.png",
+      "legacy_name": "Q0075_diagram.png",
+      "web_path": "/diagrams/tnpsc_g4_2024_q75.png",
+      "question_number": 75,
+      "exam_code": "TNPSC_G4_2024",
+      "content_type": "image/png",
+      "size_bytes": 2552,
+      "sha256": "6bb5bc7b019b3d19cc16b646aea57045b0e9104d4fdc7a16250eb2bc367092b9",
+      "r2_storage_key": "diagrams/tnpsc_g4_2024_q75.png",
+      "r2_public_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q75.png",
+      "r2_webp_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q75.webp",
+      "watermark_meta": {
+        "text": "TNPSC 1% Aspirants Circle • Verified Diagram",
+        "watermark_tag": "DRM_WATERMARK_EXAM_TNPSC_Q75"
+      }
+    },
+    {
+      "filename": "tnpsc_g4_2024_q106.png",
+      "legacy_name": "Q0106_diagram.png",
+      "web_path": "/diagrams/tnpsc_g4_2024_q106.png",
+      "question_number": 106,
+      "exam_code": "TNPSC_G4_2024",
+      "content_type": "image/png",
+      "size_bytes": 3413,
+      "sha256": "7d816f634f51f906a39ba7b44737dc1ddd61643ab16b546bbd0e6033ebd5aab4",
+      "r2_storage_key": "diagrams/tnpsc_g4_2024_q106.png",
+      "r2_public_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q106.png",
+      "r2_webp_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q106.webp",
+      "watermark_meta": {
+        "text": "TNPSC 1% Aspirants Circle • Verified Diagram",
+        "watermark_tag": "DRM_WATERMARK_EXAM_TNPSC_Q106"
+      }
+    },
+    {
+      "filename": "tnpsc_g4_2024_q107.png",
+      "legacy_name": "Q0107_diagram.png",
+      "web_path": "/diagrams/tnpsc_g4_2024_q107.png",
+      "question_number": 107,
+      "exam_code": "TNPSC_G4_2024",
+      "content_type": "image/png",
+      "size_bytes": 3936,
+      "sha256": "ecaea58cbf494fe7fd1f798a31ed303199c6ab456128310a0654a6a822451652",
+      "r2_storage_key": "diagrams/tnpsc_g4_2024_q107.png",
+      "r2_public_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q107.png",
+      "r2_webp_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q107.webp",
+      "watermark_meta": {
+        "text": "TNPSC 1% Aspirants Circle • Verified Diagram",
+        "watermark_tag": "DRM_WATERMARK_EXAM_TNPSC_Q107"
+      }
+    },
+    {
+      "filename": "tnpsc_g4_2024_q108.png",
+      "legacy_name": "Q0108_diagram.png",
+      "web_path": "/diagrams/tnpsc_g4_2024_q108.png",
+      "question_number": 108,
+      "exam_code": "TNPSC_G4_2024",
+      "content_type": "image/png",
+      "size_bytes": 1205,
+      "sha256": "91884fa6b19d5bca3b3f15f19f425cd47fa4e17917f34f37b60998ff4232880b",
+      "r2_storage_key": "diagrams/tnpsc_g4_2024_q108.png",
+      "r2_public_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q108.png",
+      "r2_webp_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q108.webp",
+      "watermark_meta": {
+        "text": "TNPSC 1% Aspirants Circle • Verified Diagram",
+        "watermark_tag": "DRM_WATERMARK_EXAM_TNPSC_Q108"
+      }
+    },
+    {
+      "filename": "tnpsc_g4_2024_q109.png",
+      "legacy_name": "Q0109_diagram.png",
+      "web_path": "/diagrams/tnpsc_g4_2024_q109.png",
+      "question_number": 109,
+      "exam_code": "TNPSC_G4_2024",
+      "content_type": "image/png",
+      "size_bytes": 3015,
+      "sha256": "3fce3a51dc584cd39c742d4d53500e0839d1265f423bb6e6fbf9b28f6f18af55",
+      "r2_storage_key": "diagrams/tnpsc_g4_2024_q109.png",
+      "r2_public_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q109.png",
+      "r2_webp_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q109.webp",
+      "watermark_meta": {
+        "text": "TNPSC 1% Aspirants Circle • Verified Diagram",
+        "watermark_tag": "DRM_WATERMARK_EXAM_TNPSC_Q109"
+      }
+    },
+    {
+      "filename": "tnpsc_g4_2024_q113.png",
+      "legacy_name": "Q0113_diagram.png",
+      "web_path": "/diagrams/tnpsc_g4_2024_q113.png",
+      "question_number": 113,
+      "exam_code": "TNPSC_G4_2024",
+      "content_type": "image/png",
+      "size_bytes": 3198,
+      "sha256": "19bf46e4397c071300123638cdf315e44ed161b4776a86557020f1c972f3855f",
+      "r2_storage_key": "diagrams/tnpsc_g4_2024_q113.png",
+      "r2_public_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q113.png",
+      "r2_webp_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q113.webp",
+      "watermark_meta": {
+        "text": "TNPSC 1% Aspirants Circle • Verified Diagram",
+        "watermark_tag": "DRM_WATERMARK_EXAM_TNPSC_Q113"
+      }
+    },
+    {
+      "filename": "tnpsc_g4_2024_q118.png",
+      "legacy_name": "Q0118_diagram.png",
+      "web_path": "/diagrams/tnpsc_g4_2024_q118.png",
+      "question_number": 118,
+      "exam_code": "TNPSC_G4_2024",
+      "content_type": "image/png",
+      "size_bytes": 1979,
+      "sha256": "17eac06902058ad8acd8dd0135b10dcd5744e4bd2e1d9dc664c0b66a37a94bef",
+      "r2_storage_key": "diagrams/tnpsc_g4_2024_q118.png",
+      "r2_public_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q118.png",
+      "r2_webp_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q118.webp",
+      "watermark_meta": {
+        "text": "TNPSC 1% Aspirants Circle • Verified Diagram",
+        "watermark_tag": "DRM_WATERMARK_EXAM_TNPSC_Q118"
+      }
+    },
+    {
+      "filename": "tnpsc_g4_2024_q135.png",
+      "legacy_name": "Q0135_diagram.png",
+      "web_path": "/diagrams/tnpsc_g4_2024_q135.png",
+      "question_number": 135,
+      "exam_code": "TNPSC_G4_2024",
+      "content_type": "image/png",
+      "size_bytes": 2593,
+      "sha256": "47d0edc9d8266d3ebedda23d1002d02e396b01e2cf33e9db6e98cab456aee311",
+      "r2_storage_key": "diagrams/tnpsc_g4_2024_q135.png",
+      "r2_public_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q135.png",
+      "r2_webp_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q135.webp",
+      "watermark_meta": {
+        "text": "TNPSC 1% Aspirants Circle • Verified Diagram",
+        "watermark_tag": "DRM_WATERMARK_EXAM_TNPSC_Q135"
+      }
+    },
+    {
+      "filename": "tnpsc_g4_2024_q140.png",
+      "legacy_name": "Q0140_diagram.png",
+      "web_path": "/diagrams/tnpsc_g4_2024_q140.png",
+      "question_number": 140,
+      "exam_code": "TNPSC_G4_2024",
+      "content_type": "image/png",
+      "size_bytes": 3533,
+      "sha256": "0855bac014f240f95f72f2919d5cc3bd1816751cb762863a42feb6261eb61aa6",
+      "r2_storage_key": "diagrams/tnpsc_g4_2024_q140.png",
+      "r2_public_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q140.png",
+      "r2_webp_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q140.webp",
+      "watermark_meta": {
+        "text": "TNPSC 1% Aspirants Circle • Verified Diagram",
+        "watermark_tag": "DRM_WATERMARK_EXAM_TNPSC_Q140"
+      }
+    },
+    {
+      "filename": "tnpsc_g4_2024_q141.png",
+      "legacy_name": "Q0141_diagram.png",
+      "web_path": "/diagrams/tnpsc_g4_2024_q141.png",
+      "question_number": 141,
+      "exam_code": "TNPSC_G4_2024",
+      "content_type": "image/png",
+      "size_bytes": 19148,
+      "sha256": "dae7c9f1af38f3d3c776b5f2be42a0f93aa41936a79cd9f09b37e65d6ece2e40",
+      "r2_storage_key": "diagrams/tnpsc_g4_2024_q141.png",
+      "r2_public_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q141.png",
+      "r2_webp_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q141.webp",
+      "watermark_meta": {
+        "text": "TNPSC 1% Aspirants Circle • Verified Diagram",
+        "watermark_tag": "DRM_WATERMARK_EXAM_TNPSC_Q141"
+      }
+    },
+    {
+      "filename": "tnpsc_g4_2024_q144.png",
+      "legacy_name": "Q0144_diagram.png",
+      "web_path": "/diagrams/tnpsc_g4_2024_q144.png",
+      "question_number": 144,
+      "exam_code": "TNPSC_G4_2024",
+      "content_type": "image/png",
+      "size_bytes": 2879,
+      "sha256": "6077bf61ff4bd78e720fa3d50eda0c71b4b288bbf351e4a989037e22a0960ef1",
+      "r2_storage_key": "diagrams/tnpsc_g4_2024_q144.png",
+      "r2_public_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q144.png",
+      "r2_webp_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q144.webp",
+      "watermark_meta": {
+        "text": "TNPSC 1% Aspirants Circle • Verified Diagram",
+        "watermark_tag": "DRM_WATERMARK_EXAM_TNPSC_Q144"
+      }
+    },
+    {
+      "filename": "tnpsc_g4_2024_q150.png",
+      "legacy_name": "Q0150_diagram.png",
+      "web_path": "/diagrams/tnpsc_g4_2024_q150.png",
+      "question_number": 150,
+      "exam_code": "TNPSC_G4_2024",
+      "content_type": "image/png",
+      "size_bytes": 2258,
+      "sha256": "f3d71bd7859857583234acff92eebd9553c51d7ddeb373454f6ca162c475e621",
+      "r2_storage_key": "diagrams/tnpsc_g4_2024_q150.png",
+      "r2_public_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q150.png",
+      "r2_webp_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q150.webp",
+      "watermark_meta": {
+        "text": "TNPSC 1% Aspirants Circle • Verified Diagram",
+        "watermark_tag": "DRM_WATERMARK_EXAM_TNPSC_Q150"
+      }
+    },
+    {
+      "filename": "tnpsc_g4_2024_q151.png",
+      "legacy_name": "Q0151_diagram.png",
+      "web_path": "/diagrams/tnpsc_g4_2024_q151.png",
+      "question_number": 151,
+      "exam_code": "TNPSC_G4_2024",
+      "content_type": "image/png",
+      "size_bytes": 1394,
+      "sha256": "4f9f167ff29cfdd0329bf27d86cc3cb78175430d0f811c10176b006cf0594d5b",
+      "r2_storage_key": "diagrams/tnpsc_g4_2024_q151.png",
+      "r2_public_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q151.png",
+      "r2_webp_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q151.webp",
+      "watermark_meta": {
+        "text": "TNPSC 1% Aspirants Circle • Verified Diagram",
+        "watermark_tag": "DRM_WATERMARK_EXAM_TNPSC_Q151"
+      }
+    },
+    {
+      "filename": "tnpsc_g4_2024_q152.png",
+      "legacy_name": "Q0152_diagram.png",
+      "web_path": "/diagrams/tnpsc_g4_2024_q152.png",
+      "question_number": 152,
+      "exam_code": "TNPSC_G4_2024",
+      "content_type": "image/png",
+      "size_bytes": 3397,
+      "sha256": "4607a405a8e4267d5a150c2eb91330a3aaaf019451af14264caa6f4ef88e46d9",
+      "r2_storage_key": "diagrams/tnpsc_g4_2024_q152.png",
+      "r2_public_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q152.png",
+      "r2_webp_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q152.webp",
+      "watermark_meta": {
+        "text": "TNPSC 1% Aspirants Circle • Verified Diagram",
+        "watermark_tag": "DRM_WATERMARK_EXAM_TNPSC_Q152"
+      }
+    },
+    {
+      "filename": "tnpsc_g4_2024_q154.png",
+      "legacy_name": "Q0154_diagram.png",
+      "web_path": "/diagrams/tnpsc_g4_2024_q154.png",
+      "question_number": 154,
+      "exam_code": "TNPSC_G4_2024",
+      "content_type": "image/png",
+      "size_bytes": 4100,
+      "sha256": "5a799a0d5aa6aa04109d39bcdb0503cfa7a3d9b70f30779fe3d72d4e95c5a118",
+      "r2_storage_key": "diagrams/tnpsc_g4_2024_q154.png",
+      "r2_public_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q154.png",
+      "r2_webp_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q154.webp",
+      "watermark_meta": {
+        "text": "TNPSC 1% Aspirants Circle • Verified Diagram",
+        "watermark_tag": "DRM_WATERMARK_EXAM_TNPSC_Q154"
+      }
+    },
+    {
+      "filename": "tnpsc_g4_2024_q155.png",
+      "legacy_name": "Q0155_diagram.png",
+      "web_path": "/diagrams/tnpsc_g4_2024_q155.png",
+      "question_number": 155,
+      "exam_code": "TNPSC_G4_2024",
+      "content_type": "image/png",
+      "size_bytes": 4247,
+      "sha256": "0f09fc8fb5d3f3cfdf26bc1fe477c2c97a2693f118b7a9b975fc4e9bcfaa73f3",
+      "r2_storage_key": "diagrams/tnpsc_g4_2024_q155.png",
+      "r2_public_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q155.png",
+      "r2_webp_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q155.webp",
+      "watermark_meta": {
+        "text": "TNPSC 1% Aspirants Circle • Verified Diagram",
+        "watermark_tag": "DRM_WATERMARK_EXAM_TNPSC_Q155"
+      }
+    },
+    {
+      "filename": "tnpsc_g4_2024_q157.png",
+      "legacy_name": "Q0157_diagram.png",
+      "web_path": "/diagrams/tnpsc_g4_2024_q157.png",
+      "question_number": 157,
+      "exam_code": "TNPSC_G4_2024",
+      "content_type": "image/png",
+      "size_bytes": 5425,
+      "sha256": "0e56837f9cc8a13eccb2f3b20611235bae08c91924b4eda1abb1748357e0f539",
+      "r2_storage_key": "diagrams/tnpsc_g4_2024_q157.png",
+      "r2_public_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q157.png",
+      "r2_webp_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q157.webp",
+      "watermark_meta": {
+        "text": "TNPSC 1% Aspirants Circle • Verified Diagram",
+        "watermark_tag": "DRM_WATERMARK_EXAM_TNPSC_Q157"
+      }
+    },
+    {
+      "filename": "tnpsc_g4_2024_q159.png",
+      "legacy_name": "Q0159_diagram.png",
+      "web_path": "/diagrams/tnpsc_g4_2024_q159.png",
+      "question_number": 159,
+      "exam_code": "TNPSC_G4_2024",
+      "content_type": "image/png",
+      "size_bytes": 87941,
+      "sha256": "758a0d5f9667782d346329623eb43a9ebdb5718080190d9d57d6e74d01f942f8",
+      "r2_storage_key": "diagrams/tnpsc_g4_2024_q159.png",
+      "r2_public_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q159.png",
+      "r2_webp_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q159.webp",
+      "watermark_meta": {
+        "text": "TNPSC 1% Aspirants Circle • Verified Diagram",
+        "watermark_tag": "DRM_WATERMARK_EXAM_TNPSC_Q159"
+      }
+    },
+    {
+      "filename": "tnpsc_g4_2024_q160.png",
+      "legacy_name": "Q0160_diagram.png",
+      "web_path": "/diagrams/tnpsc_g4_2024_q160.png",
+      "question_number": 160,
+      "exam_code": "TNPSC_G4_2024",
+      "content_type": "image/png",
+      "size_bytes": 46586,
+      "sha256": "b177bb63d43a96eead5826dbe619115ca11dc9aca92a77926b63bdbbff3bbdba",
+      "r2_storage_key": "diagrams/tnpsc_g4_2024_q160.png",
+      "r2_public_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q160.png",
+      "r2_webp_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q160.webp",
+      "watermark_meta": {
+        "text": "TNPSC 1% Aspirants Circle • Verified Diagram",
+        "watermark_tag": "DRM_WATERMARK_EXAM_TNPSC_Q160"
+      }
+    },
+    {
+      "filename": "tnpsc_g4_2024_q162.png",
+      "legacy_name": "Q0162_diagram.png",
+      "web_path": "/diagrams/tnpsc_g4_2024_q162.png",
+      "question_number": 162,
+      "exam_code": "TNPSC_G4_2024",
+      "content_type": "image/png",
+      "size_bytes": 2752,
+      "sha256": "c13250f7c40f33cad1fed55022eda009c139b60e1b3ceb1e1fa0ac8385437170",
+      "r2_storage_key": "diagrams/tnpsc_g4_2024_q162.png",
+      "r2_public_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q162.png",
+      "r2_webp_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q162.webp",
+      "watermark_meta": {
+        "text": "TNPSC 1% Aspirants Circle • Verified Diagram",
+        "watermark_tag": "DRM_WATERMARK_EXAM_TNPSC_Q162"
+      }
+    },
+    {
+      "filename": "tnpsc_g4_2024_q163.png",
+      "legacy_name": "Q0163_diagram.png",
+      "web_path": "/diagrams/tnpsc_g4_2024_q163.png",
+      "question_number": 163,
+      "exam_code": "TNPSC_G4_2024",
+      "content_type": "image/png",
+      "size_bytes": 2791,
+      "sha256": "c7c8967d22b41f1a8e934eeff5e62bf0e9f3e5985cdaaf8f049be9caa6854251",
+      "r2_storage_key": "diagrams/tnpsc_g4_2024_q163.png",
+      "r2_public_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q163.png",
+      "r2_webp_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q163.webp",
+      "watermark_meta": {
+        "text": "TNPSC 1% Aspirants Circle • Verified Diagram",
+        "watermark_tag": "DRM_WATERMARK_EXAM_TNPSC_Q163"
+      }
+    },
+    {
+      "filename": "tnpsc_g4_2024_q164.png",
+      "legacy_name": "Q0164_diagram.png",
+      "web_path": "/diagrams/tnpsc_g4_2024_q164.png",
+      "question_number": 164,
+      "exam_code": "TNPSC_G4_2024",
+      "content_type": "image/png",
+      "size_bytes": 924,
+      "sha256": "5d7c980c0d6ca04e985e221d3c8de421f9f12024fd3b478bcfdb604ecbdfc6db",
+      "r2_storage_key": "diagrams/tnpsc_g4_2024_q164.png",
+      "r2_public_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q164.png",
+      "r2_webp_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q164.webp",
+      "watermark_meta": {
+        "text": "TNPSC 1% Aspirants Circle • Verified Diagram",
+        "watermark_tag": "DRM_WATERMARK_EXAM_TNPSC_Q164"
+      }
+    },
+    {
+      "filename": "tnpsc_g4_2024_q165.png",
+      "legacy_name": "Q0165_diagram.png",
+      "web_path": "/diagrams/tnpsc_g4_2024_q165.png",
+      "question_number": 165,
+      "exam_code": "TNPSC_G4_2024",
+      "content_type": "image/png",
+      "size_bytes": 1683,
+      "sha256": "148442606a7d517072b1dac4230eed38edb5ec9a9cabecdd12d79c160720e778",
+      "r2_storage_key": "diagrams/tnpsc_g4_2024_q165.png",
+      "r2_public_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q165.png",
+      "r2_webp_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q165.webp",
+      "watermark_meta": {
+        "text": "TNPSC 1% Aspirants Circle • Verified Diagram",
+        "watermark_tag": "DRM_WATERMARK_EXAM_TNPSC_Q165"
+      }
+    },
+    {
+      "filename": "tnpsc_g4_2024_q166.png",
+      "legacy_name": "Q0166_diagram.png",
+      "web_path": "/diagrams/tnpsc_g4_2024_q166.png",
+      "question_number": 166,
+      "exam_code": "TNPSC_G4_2024",
+      "content_type": "image/png",
+      "size_bytes": 884,
+      "sha256": "4ae57b3feceed982d3e391ff8a5b412bd6a951fae277a848ee094f40165375a8",
+      "r2_storage_key": "diagrams/tnpsc_g4_2024_q166.png",
+      "r2_public_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q166.png",
+      "r2_webp_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q166.webp",
+      "watermark_meta": {
+        "text": "TNPSC 1% Aspirants Circle • Verified Diagram",
+        "watermark_tag": "DRM_WATERMARK_EXAM_TNPSC_Q166"
+      }
+    },
+    {
+      "filename": "tnpsc_g4_2024_q171.png",
+      "legacy_name": "Q0171_diagram.png",
+      "web_path": "/diagrams/tnpsc_g4_2024_q171.png",
+      "question_number": 171,
+      "exam_code": "TNPSC_G4_2024",
+      "content_type": "image/png",
+      "size_bytes": 4155,
+      "sha256": "1293afc69450f3bd872fd94464b5ea50846d6e663026658d240b93c8d08d5660",
+      "r2_storage_key": "diagrams/tnpsc_g4_2024_q171.png",
+      "r2_public_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q171.png",
+      "r2_webp_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q171.webp",
+      "watermark_meta": {
+        "text": "TNPSC 1% Aspirants Circle • Verified Diagram",
+        "watermark_tag": "DRM_WATERMARK_EXAM_TNPSC_Q171"
+      }
+    },
+    {
+      "filename": "tnpsc_g4_2024_q172.png",
+      "legacy_name": "Q0172_diagram.png",
+      "web_path": "/diagrams/tnpsc_g4_2024_q172.png",
+      "question_number": 172,
+      "exam_code": "TNPSC_G4_2024",
+      "content_type": "image/png",
+      "size_bytes": 22005,
+      "sha256": "c67c61250f3ce409d2c03c3053d82dd075015b59603fd56b29f09eacbc4726c7",
+      "r2_storage_key": "diagrams/tnpsc_g4_2024_q172.png",
+      "r2_public_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q172.png",
+      "r2_webp_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q172.webp",
+      "watermark_meta": {
+        "text": "TNPSC 1% Aspirants Circle • Verified Diagram",
+        "watermark_tag": "DRM_WATERMARK_EXAM_TNPSC_Q172"
+      }
+    },
+    {
+      "filename": "tnpsc_g4_2024_q173.png",
+      "legacy_name": "Q0173_diagram.png",
+      "web_path": "/diagrams/tnpsc_g4_2024_q173.png",
+      "question_number": 173,
+      "exam_code": "TNPSC_G4_2024",
+      "content_type": "image/png",
+      "size_bytes": 20355,
+      "sha256": "b870a165b8be3dfcf346329e696f161b45b453694e20e9e2af6e41924b0a428e",
+      "r2_storage_key": "diagrams/tnpsc_g4_2024_q173.png",
+      "r2_public_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q173.png",
+      "r2_webp_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q173.webp",
+      "watermark_meta": {
+        "text": "TNPSC 1% Aspirants Circle • Verified Diagram",
+        "watermark_tag": "DRM_WATERMARK_EXAM_TNPSC_Q173"
+      }
+    },
+    {
+      "filename": "tnpsc_g4_2024_q174.png",
+      "legacy_name": "Q0174_diagram.png",
+      "web_path": "/diagrams/tnpsc_g4_2024_q174.png",
+      "question_number": 174,
+      "exam_code": "TNPSC_G4_2024",
+      "content_type": "image/png",
+      "size_bytes": 2928,
+      "sha256": "4e23126142fcca9d370d07ebfd1b3c134dd19ba275c333306c76f4ecec72a9f6",
+      "r2_storage_key": "diagrams/tnpsc_g4_2024_q174.png",
+      "r2_public_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q174.png",
+      "r2_webp_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q174.webp",
+      "watermark_meta": {
+        "text": "TNPSC 1% Aspirants Circle • Verified Diagram",
+        "watermark_tag": "DRM_WATERMARK_EXAM_TNPSC_Q174"
+      }
+    },
+    {
+      "filename": "tnpsc_g4_2024_q179.png",
+      "legacy_name": "Q0179_diagram.png",
+      "web_path": "/diagrams/tnpsc_g4_2024_q179.png",
+      "question_number": 179,
+      "exam_code": "TNPSC_G4_2024",
+      "content_type": "image/png",
+      "size_bytes": 17160,
+      "sha256": "6bda65b113944e8eb2f7c54ea29b8a551f6980068b97d55e1085a2bbca29fea0",
+      "r2_storage_key": "diagrams/tnpsc_g4_2024_q179.png",
+      "r2_public_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q179.png",
+      "r2_webp_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q179.webp",
+      "watermark_meta": {
+        "text": "TNPSC 1% Aspirants Circle • Verified Diagram",
+        "watermark_tag": "DRM_WATERMARK_EXAM_TNPSC_Q179"
+      }
+    },
+    {
+      "filename": "tnpsc_g4_2024_q183.png",
+      "legacy_name": "Q0183_diagram.png",
+      "web_path": "/diagrams/tnpsc_g4_2024_q183.png",
+      "question_number": 183,
+      "exam_code": "TNPSC_G4_2024",
+      "content_type": "image/png",
+      "size_bytes": 4289,
+      "sha256": "74dd004499cb85cb68bcf0a8405fe5879ae6774575f74dab10c9bbf613bd1590",
+      "r2_storage_key": "diagrams/tnpsc_g4_2024_q183.png",
+      "r2_public_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q183.png",
+      "r2_webp_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q183.webp",
+      "watermark_meta": {
+        "text": "TNPSC 1% Aspirants Circle • Verified Diagram",
+        "watermark_tag": "DRM_WATERMARK_EXAM_TNPSC_Q183"
+      }
+    },
+    {
+      "filename": "tnpsc_g4_2024_q186.png",
+      "legacy_name": "Q0186_diagram.png",
+      "web_path": "/diagrams/tnpsc_g4_2024_q186.png",
+      "question_number": 186,
+      "exam_code": "TNPSC_G4_2024",
+      "content_type": "image/png",
+      "size_bytes": 2462,
+      "sha256": "16adb9edacef97e07f9570d33e035fef1954bbed8b56ea352bed0f1a86babad1",
+      "r2_storage_key": "diagrams/tnpsc_g4_2024_q186.png",
+      "r2_public_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q186.png",
+      "r2_webp_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q186.webp",
+      "watermark_meta": {
+        "text": "TNPSC 1% Aspirants Circle • Verified Diagram",
+        "watermark_tag": "DRM_WATERMARK_EXAM_TNPSC_Q186"
+      }
+    },
+    {
+      "filename": "tnpsc_g4_2024_q188.png",
+      "legacy_name": "Q0188_diagram.png",
+      "web_path": "/diagrams/tnpsc_g4_2024_q188.png",
+      "question_number": 188,
+      "exam_code": "TNPSC_G4_2024",
+      "content_type": "image/png",
+      "size_bytes": 2295,
+      "sha256": "c5fbdc8e21698a2833c03e9877b1aaeeac52139db452a20fccba703c604752b2",
+      "r2_storage_key": "diagrams/tnpsc_g4_2024_q188.png",
+      "r2_public_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q188.png",
+      "r2_webp_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q188.webp",
+      "watermark_meta": {
+        "text": "TNPSC 1% Aspirants Circle • Verified Diagram",
+        "watermark_tag": "DRM_WATERMARK_EXAM_TNPSC_Q188"
+      }
+    },
+    {
+      "filename": "tnpsc_g4_2024_q198.png",
+      "legacy_name": "Q0198_diagram.png",
+      "web_path": "/diagrams/tnpsc_g4_2024_q198.png",
+      "question_number": 198,
+      "exam_code": "TNPSC_G4_2024",
+      "content_type": "image/png",
+      "size_bytes": 4063,
+      "sha256": "9c7404738cd4c2edd22da76ebb1b55a06611893fff659492ddecb98d966e9b4a",
+      "r2_storage_key": "diagrams/tnpsc_g4_2024_q198.png",
+      "r2_public_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q198.png",
+      "r2_webp_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q198.webp",
+      "watermark_meta": {
+        "text": "TNPSC 1% Aspirants Circle • Verified Diagram",
+        "watermark_tag": "DRM_WATERMARK_EXAM_TNPSC_Q198"
+      }
+    },
+    {
+      "filename": "tnpsc_g4_2024_q199.png",
+      "legacy_name": "Q0199_diagram.png",
+      "web_path": "/diagrams/tnpsc_g4_2024_q199.png",
+      "question_number": 199,
+      "exam_code": "TNPSC_G4_2024",
+      "content_type": "image/png",
+      "size_bytes": 2684,
+      "sha256": "6a51299deeddef9e5a459275d5aa32bce5fcdb5da645548f30886f8309c12d97",
+      "r2_storage_key": "diagrams/tnpsc_g4_2024_q199.png",
+      "r2_public_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q199.png",
+      "r2_webp_url": "https://cdn.aspirant.in/diagrams/tnpsc_g4_2024_q199.webp",
+      "watermark_meta": {
+        "text": "TNPSC 1% Aspirants Circle • Verified Diagram",
+        "watermark_tag": "DRM_WATERMARK_EXAM_TNPSC_Q199"
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "One Percent Aspirant — TNPSC",
+  "short_name": "1% Aspirant",
+  "description": "Tamil Nadu's #1 W3Schools-style Learning & Practice Platform for TNPSC Aspirants with 5 Study Pillars and Samacheer Kalvi 6-10",
+  "start_url": "/",
+  "id": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ecfdf5",
+  "theme_color": "#ecfdf5",
+  "scope": "/",
+  "categories": ["education", "books", "productivity"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

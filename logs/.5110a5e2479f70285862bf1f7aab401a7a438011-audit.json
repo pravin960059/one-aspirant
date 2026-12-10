@@ -1,0 +1,15 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 14
+    },
+    "auditLog": "D:\\projects\\one_Aspirant\\logs\\.5110a5e2479f70285862bf1f7aab401a7a438011-audit.json",
+    "files": [
+        {
+            "date": 1796890167707,
+            "name": "D:\\projects\\one_Aspirant\\logs\\mcp-puppeteer-2026-12-10.log",
+            "hash": "aded61347787b8b65729c65f11a977a0ef6b1fca299eeedd106b089351e04b8b"
+        }
+    ],
+    "hashType": "sha256"
+}

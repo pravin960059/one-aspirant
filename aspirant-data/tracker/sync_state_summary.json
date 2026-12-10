@@ -1,0 +1,75 @@
+{
+  "success": true,
+  "engine": "Automated Client Google Drive & Sheet Matrix Ingestion Engine",
+  "version": "1.0.0",
+  "updated_at": "2026-12-09T17:23:42.142733+00:00",
+  "sqlite_db": "D:\\projects\\one_Aspirant\\aspirant-data\\tracker\\sync_state.sqlite",
+  "total_tracked_papers": 3,
+  "total_synced_papers": 3,
+  "total_queued_papers": 0,
+  "total_matrix_ground_truth_entries": 161,
+  "subject_matrix_coverage": {
+    "aptitude": {
+      "questions": 30,
+      "subtopics": 6
+    },
+    "economics": {
+      "questions": 15,
+      "subtopics": 3
+    },
+    "general-science": {
+      "questions": 16,
+      "subtopics": 4
+    },
+    "geography": {
+      "questions": 15,
+      "subtopics": 4
+    },
+    "inm": {
+      "questions": 14,
+      "subtopics": 4
+    },
+    "polity": {
+      "questions": 29,
+      "subtopics": 6
+    },
+    "reasoning": {
+      "questions": 11,
+      "subtopics": 3
+    },
+    "tn-admin": {
+      "questions": 15,
+      "subtopics": 3
+    },
+    "tn-history": {
+      "questions": 16,
+      "subtopics": 3
+    }
+  },
+  "recent_tracked_papers": [
+    {
+      "question_file": "https://www.tnpsc.gov.in/Tentative/Document/04_2024_CCSE_P_I_13_07_24.pdf",
+      "exam_group": "Group 1",
+      "question_year": "2024",
+      "status": "SYNCED_TO_DB ✅",
+      "questions_synced": 0,
+      "synced_at": "2026-11-14 08:56:02"
+    },
+    {
+      "question_file": "https://www.tnpsc.gov.in/Tentative/Document/CCS4T_2022_OPT.pdf",
+      "exam_group": "Group 4",
+      "question_year": "2022",
+      "status": "SYNCED_TO_DB ✅",
+      "questions_synced": 0,
+      "synced_at": "2026-11-14 08:55:59"
+    },
+    {
+      "question_file": "https://www.tnpsc.gov.in/Tentative/Document/01_2024_GR_IV_GENERAL_TAMIL.pdf",
+      "exam_group": "Group 4",
+      "question_year": "2024",
+      "status": "SYNCED_TO_DB ✅",
+      "questions_synced": 2,
+      "synced_at": "2026-11-14 08:55:57"
+    }
+  ]
+}

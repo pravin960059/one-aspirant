@@ -1,0 +1,45 @@
+{
+  "name": "aspirant-app",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "node --max-old-space-size=4096 node_modules/next/dist/bin/next dev",
+    "build": "node --max-old-space-size=4096 node_modules/next/dist/bin/next build",
+    "start": "node --max-old-space-size=4096 node_modules/next/dist/bin/next start",
+    "lint": "eslint",
+    "test:unit": "vitest run --fileParallelism=false",
+    "test:e2e": "playwright test",
+    "verify:all": "tsx scripts/run_all_checks.ts",
+    "sync:diagrams": "tsx scripts/sync_diagrams.ts",
+    "ingest": "tsx scripts/ingest_all_papers.ts",
+    "link:pyqs": "tsx scripts/link_duplicate_pyqs.ts",
+    "generate:seo": "tsx scripts/generate_seo_geo.ts",
+    "broadcast:quiz": "tsx scripts/marketing_broadcaster.ts"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "clsx": "^2.1.1",
+    "idb": "^8.0.4",
+    "katex": "^0.16.21",
+    "lucide-react": "^1.16.0",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "tailwind-merge": "^3.0.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.0",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/katex": "^0.16.8",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.0"
+  }
+}

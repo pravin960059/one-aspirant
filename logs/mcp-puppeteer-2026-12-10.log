@@ -1,0 +1,5 @@
+{"level":"info","message":"Starting MCP server","service":"mcp-puppeteer","timestamp":"2026-12-10 13:39:28.722"}
+{"level":"info","message":"MCP server started successfully","service":"mcp-puppeteer","timestamp":"2026-12-10 13:39:28.727"}
+{"level":"info","message":"Puppeteer MCP Server closing","service":"mcp-puppeteer","timestamp":"2026-12-10 14:39:28.503"}
+{"level":"info","message":"Starting MCP server","service":"mcp-puppeteer","timestamp":"2026-12-10 21:57:01.874"}
+{"level":"info","message":"MCP server started successfully","service":"mcp-puppeteer","timestamp":"2026-12-10 21:57:01.875"}

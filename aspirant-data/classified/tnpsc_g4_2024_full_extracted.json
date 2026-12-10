@@ -1,0 +1,991 @@
+[
+  {
+    "question_id": "TNPSC_G4_2024_0101",
+    "question_number": 101,
+    "language": "Bilingual (Tamil & English)",
+    "exam_group": "Group 4",
+    "exam_year": 2024,
+    "exam_name": "Combined Civil Services Examination IV (2024)",
+    "question_text_en": "101. The acids present in Grape and Tomato are ___________,",
+    "question_text_ta": "101. திராட்சை மற்றும் தக்காளியில் உள்ள அமிலங்கள் ___________ ஆகும்.",
+    "options": {
+      "A": {
+        "text_ta": "மாலிக் அமிலம், சிட்ரிக் அமிலம்",
+        "text_en": "Malic acid, Citric acid"
+      },
+      "B": {
+        "text_ta": "அசிட்டிக் அமிலம், லாக்டிக் அமிலம்",
+        "text_en": "Acetic acid, Lactic acid"
+      },
+      "C": {
+        "text_ta": "டார்டாரிக் அமிலம், ஆக்ஸாலிக் அமிலம்",
+        "text_en": "Tartaric acid, Oxalic acid"
+      },
+      "D": {
+        "text_ta": "அஸ்கார்பிக் அமிலம், டானிக் அமிலம்",
+        "text_en": "Ascorbic acid, Tannic acid"
+      },
+      "E": {
+        "text_ta": "விடை தெரியவில்லை",
+        "text_en": "Answer not known"
+      }
+    },
+    "correct_answer": "C",
+    "difficulty": "Easy",
+    "standard": 10,
+    "subject": "Science",
+    "unit": "Carbon and its Compounds",
+    "chapter": "Carbon and its Compounds",
+    "topic": "Ethanol and Ethanoic Acid",
+    "confidence_score": 0.315,
+    "verification_status": "needs_manual_review",
+    "source_paper": "tnpsc_g4_2024_question_paper.pdf",
+    "source_page": 29
+  },
+  {
+    "question_id": "TNPSC_G4_2024_0102",
+    "question_number": 102,
+    "language": "Bilingual (Tamil & English)",
+    "exam_group": "Group 4",
+    "exam_year": 2024,
+    "exam_name": "Combined Civil Services Examination IV (2024)",
+    "question_text_en": "Match the following :\n(a) Cerebral cortex – 1. Temperature control\n(b) Hypothalamus – 2. Sensory perception\n(c) Cerebellum – 3. Role in sleep-awake cycle\n(d) Pons – 4. Maintenance of posture and balance",
+    "question_text_ta": "கீழ்க்காண்பவற்றை பொருத்துக :\n(a) பெருமூளைப் புறணி – 1. உடல் வெப்பநிலையைக் கட்டுப்படுத்துதல்\n(b) ஹைப்போதலாமஸ் – 2. உணர்வுகளைப் பெறுதல்\n(c) சிறுமூளை – 3. உறக்க-விழிப்பு சுழற்சி\n(d) பான்ஸ் – 4. உடல் சமநிலை",
+    "options": {
+      "A": {
+        "text_ta": "(a)-1, (b)-3, (c)-2, (d)-4",
+        "text_en": "(a)-1, (b)-3, (c)-2, (d)-4"
+      },
+      "B": {
+        "text_ta": "(a)-2, (b)-3, (c)-4, (d)-1",
+        "text_en": "(a)-2, (b)-3, (c)-4, (d)-1"
+      },
+      "C": {
+        "text_ta": "(a)-2, (b)-1, (c)-3, (d)-4",
+        "text_en": "(a)-2, (b)-1, (c)-3, (d)-4"
+      },
+      "D": {
+        "text_ta": "(a)-2, (b)-1, (c)-4, (d)-3",
+        "text_en": "(a)-2, (b)-1, (c)-4, (d)-3"
+      },
+      "E": {
+        "text_ta": "விடை தெரியவில்லை",
+        "text_en": "Answer not known"
+      }
+    },
+    "correct_answer": "D",
+    "difficulty": "Hard",
+    "standard": 10,
+    "subject": "Science",
+    "unit": "Thermal Physics",
+    "chapter": "Thermal Physics",
+    "topic": "Temperature",
+    "confidence_score": 0.494,
+    "verification_status": "needs_manual_review",
+    "source_paper": "tnpsc_g4_2024_question_paper.pdf",
+    "source_page": 30
+  },
+  {
+    "question_id": "TNPSC_G4_2024_0103",
+    "question_number": 103,
+    "language": "Bilingual (Tamil & English)",
+    "exam_group": "Group 4",
+    "exam_year": 2024,
+    "exam_name": "Combined Civil Services Examination IV (2024)",
+    "question_text_en": "103. Match the following :\n(a) Ganymede\n(b) Titan\n(c) Neptune\n(d) Triton\n1. Moves in opposite direction to the direction of the spin of its planet\n2. Greenish star like appearance\n3. Moon with clouds in our solar system\n4. Largest moon of our solar system",
+    "question_text_ta": "103. கீழ்க்காண்பனவற்றை பொருத்துக :\n(a) கேனிமீட்\n(b) டைட்டன்\n(c) நெப்டியூன்\n(d) டிரைட்டான்\n1. அதன் கோளின் சுழற்சிக்கு எதிர் திசையில் சுற்றும்\n2. பச்சை நிற விண்மீன் போன்ற தோற்றம்\n3. சூரிய மண்டலத்தின் மேகங்களுடன் கூடிய நிலவு\n4. சூரிய மண்டலத்தின் மிகப் பெரிய நிலவு",
+    "options": {
+      "A": {
+        "text_ta": "(a) 4 (b) 3 (c) 2 (d) 1",
+        "text_en": "(a) 4 (b) 3 (c) 2 (d) 1"
+      },
+      "B": {
+        "text_ta": "(a) 3 (b) 4 (c) 1 (d) 2",
+        "text_en": "(a) 3 (b) 4 (c) 1 (d) 2"
+      },
+      "C": {
+        "text_ta": "(a) 2 (b) 3 (c) 4 (d) 1",
+        "text_en": "(a) 2 (b) 3 (c) 4 (d) 1"
+      },
+      "D": {
+        "text_ta": "(a) 4 (b) 1 (c) 2 (d) 3",
+        "text_en": "(a) 4 (b) 1 (c) 2 (d) 3"
+      },
+      "E": {
+        "text_ta": "விடை தெரியவில்லை",
+        "text_en": "Answer not known"
+      }
+    },
+    "correct_answer": "A",
+    "difficulty": "Hard",
+    "standard": 10,
+    "subject": "Science",
+    "unit": "Nervous System",
+    "chapter": "Nervous System",
+    "topic": "Structure of Neuron",
+    "confidence_score": 0.286,
+    "verification_status": "needs_manual_review",
+    "source_paper": "tnpsc_g4_2024_question_paper.pdf",
+    "source_page": 31
+  },
+  {
+    "question_id": "TNPSC_G4_2024_0104",
+    "question_number": 104,
+    "language": "Bilingual (Tamil & English)",
+    "exam_group": "Group 4",
+    "exam_year": 2024,
+    "exam_name": "Combined Civil Services Examination IV (2024)",
+    "question_text_en": "Who is the Chief Executive Authority of the Municipal Corporation?",
+    "question_text_ta": "நகராட்சி நிர்வாகத்தின் முதன்மை நிர்வாக அலுவலர் யார்?",
+    "options": {
+      "A": {
+        "text_ta": "நகர மேலாளர்",
+        "text_en": "City Manager"
+      },
+      "B": {
+        "text_ta": "நகராட்சி ஆணையர்",
+        "text_en": "Municipal Commissioner"
+      },
+      "C": {
+        "text_ta": "மாவட்ட ஆட்சியர்",
+        "text_en": "Collector"
+      },
+      "D": {
+        "text_ta": "காவல்துறை உதவி ஆணையர்",
+        "text_en": "Assistant Commissioner of Police"
+      },
+      "E": {
+        "text_ta": "விடை தெரியவில்லை",
+        "text_en": "Answer not known"
+      }
+    },
+    "correct_answer": "B",
+    "difficulty": "Easy",
+    "standard": null,
+    "subject": "General Knowledge",
+    "unit": "General Studies",
+    "chapter": "General Studies",
+    "topic": "Unclassified",
+    "confidence_score": 0.0,
+    "verification_status": "needs_manual_review",
+    "source_paper": "tnpsc_g4_2024_question_paper.pdf",
+    "source_page": 32
+  },
+  {
+    "question_id": "TNPSC_G4_2024_0105",
+    "question_number": 105,
+    "language": "Bilingual (Tamil & English)",
+    "exam_group": "Group 4",
+    "exam_year": 2024,
+    "exam_name": "Combined Civil Services Examination IV (2024)",
+    "question_text_en": "One of history's great oration, “I have a dream” was given by",
+    "question_text_ta": "வரலாற்றில் சிறந்த சொற்பொழிவுகளில் ஒன்றான, “எனக்கு ஒரு கனவு இருக்கிறது” என்று கூறியது",
+    "options": {
+      "A": {
+        "text_ta": "வின்ஸ்டன் சர்ச்சில்",
+        "text_en": "Winston Churchill"
+      },
+      "B": {
+        "text_ta": "பால் கென்னடி",
+        "text_en": "Paul Kennedy"
+      },
+      "C": {
+        "text_ta": "மார்ட்டின் லூதர் கிங்",
+        "text_en": "Martin Luther King"
+      },
+      "D": {
+        "text_ta": "ஆபிரகாம் லிங்கன்",
+        "text_en": "Abraham Lincoln"
+      },
+      "E": {
+        "text_ta": "விடை தெரியவில்லை",
+        "text_en": "Answer not known"
+      }
+    },
+    "correct_answer": "C",
+    "difficulty": "Easy",
+    "standard": null,
+    "subject": "General Knowledge",
+    "unit": "General Studies",
+    "chapter": "General Studies",
+    "topic": "Unclassified",
+    "confidence_score": 0.0,
+    "verification_status": "needs_manual_review",
+    "source_paper": "tnpsc_g4_2024_question_paper.pdf",
+    "source_page": 32
+  },
+  {
+    "question_id": "TNPSC_G4_2024_0108",
+    "question_number": 108,
+    "language": "Bilingual (Tamil & English)",
+    "exam_group": "Group 4",
+    "exam_year": 2024,
+    "exam_name": "Combined Civil Services Examination IV (2024)",
+    "question_text_en": "Match the Religion and Place of worship :\nReligion                     Places of worship\n(a) Jainism                   1. Synagogue\n(b) Judaism                   2. Agiyari\n(c) Buddhism                  3. Basadi\n(d) Zoroastrianism            4. Vihara",
+    "question_text_ta": "மதம் மற்றும் வழிபாட்டுத் தலங்களைப் பொருத்துக :\nமதம்                                 வழிபாட்டுத் தலம்\n(a) சமணம்                          1. சினகாக்\n(b) ஜூடாய்ஸம்                     2. அகியாரி\n(c) புத்தமதம்                       3. பசாதி\n(d) ஜொராஸ்ட்ரியம்                  4. விஹாரா",
+    "options": {
+      "A": {
+        "text_ta": "(a)-2, (b)-4, (c)-1, (d)-3",
+        "text_en": "(a)-2, (b)-4, (c)-1, (d)-3"
+      },
+      "B": {
+        "text_ta": "(a)-2, (b)-3, (c)-1, (d)-4",
+        "text_en": "(a)-2, (b)-3, (c)-1, (d)-4"
+      },
+      "C": {
+        "text_ta": "(a)-1, (b)-4, (c)-2, (d)-3",
+        "text_en": "(a)-1, (b)-4, (c)-2, (d)-3"
+      },
+      "D": {
+        "text_ta": "(a)-3, (b)-1, (c)-4, (d)-2",
+        "text_en": "(a)-3, (b)-1, (c)-4, (d)-2"
+      },
+      "E": {
+        "text_ta": "விடை தெரியவில்லை",
+        "text_en": "Answer not known"
+      }
+    },
+    "correct_answer": "D",
+    "difficulty": "Medium",
+    "standard": null,
+    "subject": "General Knowledge",
+    "unit": "General Studies",
+    "chapter": "General Studies",
+    "topic": "Unclassified",
+    "confidence_score": 0.0,
+    "verification_status": "needs_manual_review",
+    "source_paper": "tnpsc_g4_2024_question_paper.pdf",
+    "source_page": 34
+  },
+  {
+    "question_id": "TNPSC_G4_2024_0109",
+    "question_number": 109,
+    "language": "Bilingual (Tamil & English)",
+    "exam_group": "Group 4",
+    "exam_year": 2024,
+    "exam_name": "Combined Civil Services Examination IV (2024)",
+    "question_text_en": "Consider the following statement (Reason and Assertion type):\nAssertion [A] : Make in India program was launched in 2014.\nReason [R] : Intended to boost the domestic manufacturing sector and also augment investment into the country.",
+    "question_text_ta": "கீழ்கண்ட வாக்கியங்களை கவனி (கூற்று மற்றும் காரணம் வகை):\nகூற்று [A] : இந்தியாவில் உற்பத்தி செய்யும் திட்டம் 2014-ல் அறிமுகமானது.\nகாரணம் [R] : இதன் முக்கிய நோக்கம் உள்நாட்டு உற்பத்தித் துறையை ஊக்குவிப்பதும் மற்றும் நாட்டிற்கான முதலீடுகளை அதிகரிப்பதே ஆகும்.",
+    "options": {
+      "A": {
+        "text_ta": "[A] சரி, ஆனால் [R] தவறு",
+        "text_en": "[A] is true, but [R] is false"
+      },
+      "B": {
+        "text_ta": "[A] மற்றும் [R] இரண்டும் சரி, மற்றும் [R] என்பது [A] விற்கான சரியான விளக்கம்",
+        "text_en": "Both [A] and [R] are true, and [R] is the correct explanation of [A]"
+      },
+      "C": {
+        "text_ta": "[A] தவறு, [R] சரி",
+        "text_en": "[A] is false, [R] is true"
+      },
+      "D": {
+        "text_ta": "[A] மற்றும் [R] இரண்டும் சரி, ஆனால் [R] என்பது [A] விற்கான சரியான விளக்கம் அல்ல",
+        "text_en": "Both [A] and [R] are true, but [R] is not the correct explanation of [A]"
+      },
+      "E": {
+        "text_ta": "விடை தெரியவில்லை",
+        "text_en": "Answer not known"
+      }
+    },
+    "correct_answer": "B",
+    "difficulty": "Medium",
+    "standard": null,
+    "subject": "General Knowledge",
+    "unit": "General Knowledge",
+    "chapter": "General Knowledge",
+    "topic": "Static GK",
+    "confidence_score": 0.1,
+    "verification_status": "needs_manual_review",
+    "source_paper": "tnpsc_g4_2024_question_paper.pdf",
+    "source_page": 35
+  },
+  {
+    "question_id": "TNPSC_G4_2024_0110",
+    "question_number": 110,
+    "language": "Bilingual (Tamil & English)",
+    "exam_group": "Group 4",
+    "exam_year": 2024,
+    "exam_name": "Combined Civil Services Examination IV (2024)",
+    "question_text_en": "Which of the following statements are true about the Himalayas?\n(i) Zaskar, Ladakh, Kailash and Karakoram ranges are found in the trans – Himalayas.\n(ii) The Greater Himalayas receives lesser rainfall as compared to the lesser Himalayas and the Siwaliks.\n(iii) The Outer Himalayas is the most continuous range.",
+    "question_text_ta": "கீழ்க்காணும் வாக்கியங்களில் எவை சரியாக இமயமலையுடன் தொடர்புடையது?\n(i) சாஸ்கர், லடாக், கைலாஸ் மற்றும் காரகோரம் ஆகிய முக்கியமான மலைத்தொடர்கள் ட்ரான்ஸ் இமயமலையில் அமைந்துள்து.\n(ii) சிறிய இமயமலை மற்றும் சிவாலிக் குன்றுகளை ஒப்பிடும்போது இப்பகுதி குறைவான மழையைப் பெறுகிறது.\n(iii) வெளி இமயமலை மிகவும் தொடர்ச்சியான மலைத்தொடராக அமைந்துள்து.",
+    "options": {
+      "A": {
+        "text_ta": "(i) மட்டும்",
+        "text_en": "(i) only"
+      },
+      "B": {
+        "text_ta": "(i) மற்றும் (ii) மட்டும்",
+        "text_en": "(i) and (ii) only"
+      },
+      "C": {
+        "text_ta": "(i) மற்றும் (iii) மட்டும்",
+        "text_en": "(i) and (iii) only"
+      },
+      "D": {
+        "text_ta": "(ii) மற்றும் (iii) மட்டும்",
+        "text_en": "(ii) and (iii) only"
+      },
+      "E": {
+        "text_ta": "விடை தெரியவில்லை",
+        "text_en": "Answer not known"
+      }
+    },
+    "correct_answer": "B",
+    "difficulty": "Medium",
+    "standard": null,
+    "subject": "General Knowledge",
+    "unit": "General Studies",
+    "chapter": "General Studies",
+    "topic": "Unclassified",
+    "confidence_score": 0.0,
+    "verification_status": "needs_manual_review",
+    "source_paper": "tnpsc_g4_2024_question_paper.pdf",
+    "source_page": 36
+  },
+  {
+    "question_id": "TNPSC_G4_2024_0111",
+    "question_number": 111,
+    "language": "Bilingual (Tamil & English)",
+    "exam_group": "Group 4",
+    "exam_year": 2024,
+    "exam_name": "Combined Civil Services Examination IV (2024)",
+    "question_text_en": "Which animal was not known to the Harappans?",
+    "question_text_ta": "ஹரப்பர்களால் அறியப்படாத விலங்கு எது?",
+    "options": {
+      "A": {
+        "text_ta": "பன்றி",
+        "text_en": "Pig"
+      },
+      "B": {
+        "text_ta": "யானை",
+        "text_en": "Elephant"
+      },
+      "C": {
+        "text_ta": "குதிரை",
+        "text_en": "Horse"
+      },
+      "D": {
+        "text_ta": "எருமை",
+        "text_en": "Buffalo"
+      },
+      "E": {
+        "text_ta": "விடை தெரியவில்லை",
+        "text_en": "Answer not known"
+      }
+    },
+    "correct_answer": "C",
+    "difficulty": "Easy",
+    "standard": 10,
+    "subject": "Science",
+    "unit": "Plant and Animal Hormones",
+    "chapter": "Plant and Animal Hormones",
+    "topic": "Plant Hormones (Auxins, Gibberellins, Cytokinins)",
+    "confidence_score": 0.358,
+    "verification_status": "needs_manual_review",
+    "source_paper": "tnpsc_g4_2024_question_paper.pdf",
+    "source_page": 37
+  },
+  {
+    "question_id": "TNPSC_G4_2024_0112",
+    "question_number": 112,
+    "language": "Bilingual (Tamil & English)",
+    "exam_group": "Group 4",
+    "exam_year": 2024,
+    "exam_name": "Combined Civil Services Examination IV (2024)",
+    "question_text_en": "Match the following with their correct answers:\n(a) Peshwa\n(b) Shurnavis\n(c) Nyayadish\n(d) Pandit Rao\n\n1. Secretary\n2. Chief Justice\n3. High Priest\n4. Prime Minister",
+    "question_text_ta": "பின்வருவனவற்றை அவற்றின் சரியான பதிலுடன் பொருத்தவும் :\n(a) பேஷ்வா\n(b) சூர்நாவிஸ்\n(c) நியாயதீஸ்\n(d) பண்டிட் ராவ்\n\n1. செயலர்\n2. தலைமை நீதிபதி\n3. தலைமை அர்ச்சகர்\n4. பிரதம அமைச்சர்",
+    "options": {
+      "A": {
+        "text_ta": "(a)-1, (b)-2, (c)-3, (d)-4",
+        "text_en": "(a)-1, (b)-2, (c)-3, (d)-4"
+      },
+      "B": {
+        "text_ta": "(a)-4, (b)-1, (c)-2, (d)-3",
+        "text_en": "(a)-4, (b)-1, (c)-2, (d)-3"
+      },
+      "C": {
+        "text_ta": "(a)-3, (b)-4, (c)-2, (d)-1",
+        "text_en": "(a)-3, (b)-4, (c)-2, (d)-1"
+      },
+      "D": {
+        "text_ta": "(a)-2, (b)-3, (c)-4, (d)-1",
+        "text_en": "(a)-2, (b)-3, (c)-4, (d)-1"
+      },
+      "E": {
+        "text_ta": "விடை தெரியவில்லை",
+        "text_en": "Answer not known"
+      }
+    },
+    "correct_answer": "B",
+    "difficulty": "Hard",
+    "standard": null,
+    "subject": "General Knowledge",
+    "unit": "General Studies",
+    "chapter": "General Studies",
+    "topic": "Unclassified",
+    "confidence_score": 0.0,
+    "verification_status": "needs_manual_review",
+    "source_paper": "tnpsc_g4_2024_question_paper.pdf",
+    "source_page": 38
+  },
+  {
+    "question_id": "TNPSC_G4_2024_0113",
+    "question_number": 113,
+    "language": "Bilingual (Tamil & English)",
+    "exam_group": "Group 4",
+    "exam_year": 2024,
+    "exam_name": "Combined Civil Services Examination IV (2024)",
+    "question_text_en": "Which of the following states have a Common High Court?",
+    "question_text_ta": "கீழ்க்காணும் எந்த மாநிலங்கள் பொதுவான உயர்நீதி மன்றத்தைப் பெற்றுள்ளன?",
+    "options": {
+      "A": {
+        "text_ta": "டெல் லி மற்றும் கொல்கத்தா",
+        "text_en": "Delhi and Calcutta"
+      },
+      "B": {
+        "text_ta": "கேரள மற்றும் தெலுங்கானா",
+        "text_en": "Kerala and Telangana"
+      },
+      "C": {
+        "text_ta": "பஞ்சாப் மற்றும் ஹரியானா",
+        "text_en": "Punjab and Haryana"
+      },
+      "D": {
+        "text_ta": "மகாராஷ்டிரா மற்றும் குஜராத்",
+        "text_en": "Maharashtra and Gujarat"
+      },
+      "E": {
+        "text_ta": "விடை தெரியவில்லை",
+        "text_en": "Answer not known"
+      }
+    },
+    "correct_answer": "C",
+    "difficulty": "Easy",
+    "standard": null,
+    "subject": "General Knowledge",
+    "unit": "General Studies",
+    "chapter": "General Studies",
+    "topic": "Unclassified",
+    "confidence_score": 0.0,
+    "verification_status": "needs_manual_review",
+    "source_paper": "tnpsc_g4_2024_question_paper.pdf",
+    "source_page": 39
+  },
+  {
+    "question_id": "TNPSC_G4_2024_0114",
+    "question_number": 114,
+    "language": "Bilingual (Tamil & English)",
+    "exam_group": "Group 4",
+    "exam_year": 2024,
+    "exam_name": "Combined Civil Services Examination IV (2024)",
+    "question_text_en": "In which year did the Govt. of India declare Tamil as the first Classical Language?",
+    "question_text_ta": "எந்த ஆண்டு இந்திய அரசால் முதல் செம்மொழியாக தமிழ் மொழி அறிவிக்கப்பட்டது?",
+    "options": {
+      "A": {
+        "text_ta": "2008",
+        "text_en": "2008"
+      },
+      "B": {
+        "text_ta": "2010",
+        "text_en": "2010"
+      },
+      "C": {
+        "text_ta": "2004",
+        "text_en": "2004"
+      },
+      "D": {
+        "text_ta": "2002",
+        "text_en": "2002"
+      },
+      "E": {
+        "text_ta": "விடை தெரியவில்லை",
+        "text_en": "Answer not known"
+      }
+    },
+    "correct_answer": "C",
+    "difficulty": "Medium",
+    "standard": null,
+    "subject": "General Knowledge",
+    "unit": "General Knowledge",
+    "chapter": "General Knowledge",
+    "topic": "Static GK",
+    "confidence_score": 0.316,
+    "verification_status": "needs_manual_review",
+    "source_paper": "tnpsc_g4_2024_question_paper.pdf",
+    "source_page": 40
+  },
+  {
+    "question_id": "TNPSC_G4_2024_0115",
+    "question_number": 115,
+    "language": "Bilingual (Tamil & English)",
+    "exam_group": "Group 4",
+    "exam_year": 2024,
+    "exam_name": "Combined Civil Services Examination IV (2024)",
+    "question_text_en": "Human Rights Day is celebrated on",
+    "question_text_ta": "மனித உரிமை நாள் கொண்டாடப்படுவது ஆகும்",
+    "options": {
+      "A": {
+        "text_ta": "டிசம்பர் 9",
+        "text_en": "9th December"
+      },
+      "B": {
+        "text_ta": "டிசம்பர் 11",
+        "text_en": "11th December"
+      },
+      "C": {
+        "text_ta": "டிசம்பர் 10",
+        "text_en": "10th December"
+      },
+      "D": {
+        "text_ta": "டிசம்பர் 12",
+        "text_en": "12th December"
+      },
+      "E": {
+        "text_ta": "விடை தெரியவில்லை",
+        "text_en": "Answer not known"
+      }
+    },
+    "correct_answer": "C",
+    "difficulty": "Easy",
+    "standard": 10,
+    "subject": "Science",
+    "unit": "Optics",
+    "chapter": "Optics",
+    "topic": "Human Eye & Optical Instruments",
+    "confidence_score": 0.35,
+    "verification_status": "needs_manual_review",
+    "source_paper": "tnpsc_g4_2024_question_paper.pdf",
+    "source_page": 40
+  },
+  {
+    "question_id": "TNPSC_G4_2024_0116",
+    "question_number": 116,
+    "language": "Bilingual (Tamil & English)",
+    "exam_group": "Group 4",
+    "exam_year": 2024,
+    "exam_name": "Combined Civil Services Examination IV (2024)",
+    "question_text_en": "Arrange the following Committees in the correct chronological order:\nI. G.V.K. Rao Committee\nII. Balwant Rai Mehta Committee\nIII. L.M. Singhvi Committee\nIV. Ashok Mehta Committee",
+    "question_text_ta": "கீழே கொடுக்கப்பட்டுள்ள குழுக்களை காலவரிசைப்படி எழுதுக :\nI. ஜி.வி.கே. ராவ் குழு\nII. பல்வந்த்ராய் மேத்தா குழு\nIII. எல்.எம். சிங்வி குழு\nIV. அசோக் மேத்தா குழு",
+    "options": {
+      "A": {
+        "text_ta": "III, I, II, IV",
+        "text_en": "III, I, II, IV"
+      },
+      "B": {
+        "text_ta": "IV, III, I, II",
+        "text_en": "IV, III, I, II"
+      },
+      "C": {
+        "text_ta": "II, IV, III, I",
+        "text_en": "II, IV, III, I"
+      },
+      "D": {
+        "text_ta": "II, IV, I, III",
+        "text_en": "II, IV, I, III"
+      },
+      "E": {
+        "text_ta": "விடை தெரியவில்லை",
+        "text_en": "Answer not known"
+      }
+    },
+    "correct_answer": "D",
+    "difficulty": "Medium",
+    "standard": null,
+    "subject": "General Knowledge",
+    "unit": "General Studies",
+    "chapter": "General Studies",
+    "topic": "Unclassified",
+    "confidence_score": 0.0,
+    "verification_status": "needs_manual_review",
+    "source_paper": "tnpsc_g4_2024_question_paper.pdf",
+    "source_page": 41
+  },
+  {
+    "question_id": "TNPSC_G4_2024_0118",
+    "question_number": 118,
+    "language": "Bilingual (Tamil & English)",
+    "exam_group": "Group 4",
+    "exam_year": 2024,
+    "exam_name": "Combined Civil Services Examination IV (2024)",
+    "question_text_en": "The Industrial Policy of India, which abolished the MRTP Act in 1969 was",
+    "question_text_ta": "எந்த தொழில் கொள்கையானது இந்தியாவில் MRTP 1969 சட்டத்தை ஒழித்தது?",
+    "options": {
+      "A": {
+        "text_ta": "1991 ஆம் ஆண்டின் தொழில் கொள்கை",
+        "text_en": "1991 Industrial Policy"
+      },
+      "B": {
+        "text_ta": "1977 ஆம் ஆண்டின் தொழில் கொள்கை",
+        "text_en": "1977 Industrial Policy"
+      },
+      "C": {
+        "text_ta": "1980 ஆம் ஆண்டின் தொழில் கொள்கை",
+        "text_en": "1980 Industrial Policy"
+      },
+      "D": {
+        "text_ta": "1990 ஆம் ஆண்டின் தொழில் கொள்கை",
+        "text_en": "1990 Industrial Policy"
+      },
+      "E": {
+        "text_ta": "விடை தெரியவில்லை",
+        "text_en": "Answer not known"
+      }
+    },
+    "correct_answer": "A",
+    "difficulty": "Easy",
+    "standard": null,
+    "subject": "General Knowledge",
+    "unit": "General Knowledge",
+    "chapter": "General Knowledge",
+    "topic": "Static GK",
+    "confidence_score": 0.167,
+    "verification_status": "needs_manual_review",
+    "source_paper": "tnpsc_g4_2024_question_paper.pdf",
+    "source_page": 43
+  },
+  {
+    "question_id": "TNPSC_G4_2024_0119",
+    "question_number": 119,
+    "language": "Bilingual (Tamil & English)",
+    "exam_group": "Group 4",
+    "exam_year": 2024,
+    "exam_name": "Combined Civil Services Examination IV (2024)",
+    "question_text_en": "Kisan Credit Card (KCC) was launched in 1998 by",
+    "question_text_ta": "உழவர் கடன் அட்டை (KCC) 1998-ல் யாரால் தொடங்கப்பட்டது?",
+    "options": {
+      "A": {
+        "text_ta": "மைய வங்கி",
+        "text_en": "Reserve Bank of India"
+      },
+      "B": {
+        "text_ta": "நபார்டு வங்கி",
+        "text_en": "NABARD Bank"
+      },
+      "C": {
+        "text_ta": "இந்திய அரசு",
+        "text_en": "Govt. of India"
+      },
+      "D": {
+        "text_ta": "மைய வங்கி மற்றும் நபார்டு வங்கி",
+        "text_en": "Reserve Bank of India and NABARD Bank"
+      },
+      "E": {
+        "text_ta": "விடை தெரியவில்லை",
+        "text_en": "Answer not known"
+      }
+    },
+    "correct_answer": "D",
+    "difficulty": "Easy",
+    "standard": null,
+    "subject": "General Knowledge",
+    "unit": "General Knowledge",
+    "chapter": "General Knowledge",
+    "topic": "Static GK",
+    "confidence_score": 0.15,
+    "verification_status": "needs_manual_review",
+    "source_paper": "tnpsc_g4_2024_question_paper.pdf",
+    "source_page": 43
+  },
+  {
+    "question_id": "TNPSC_G4_2024_0120",
+    "question_number": 120,
+    "language": "Bilingual (Tamil & English)",
+    "exam_group": "Group 4",
+    "exam_year": 2024,
+    "exam_name": "Combined Civil Services Examination IV (2024)",
+    "question_text_en": "120. Assertion [A]: The Ministry of Education (Formerly Human Resource Development-MHRD) in India formulates education Policy in India and also undertakes Education Programs.\nReason [R]: The centre is represented by the Ministry of Education decides the India's Education budget.",
+    "question_text_ta": "120. கூற்று [A]: மத்தியக் கல்வி அமைச்சகம் (இதற்கு முன் மனிதவள மேம்பாட்டு அமைச்சகம்-MHRD) நம் நாட்டின் கல்விக் கொள்கைகளையும் திட்டங்களையும் வகுத்து நடைமுறைப்படுத்தி வருகிறது.\nகாரணம் [R]: மத்தியக் கல்வி அமைச்சகம் கல்விக்கான வரவு செலவு திட்டத்தை முடிவு செய்கிறது.",
+    "options": {
+      "A": {
+        "text_ta": "[A] மற்றும் [R] இரண்டும் சரியானது, மற்றும் [R], [A] வை விளக்குகிறது",
+        "text_en": "Both [A] and [R] are true and [R] explains [A]"
+      },
+      "B": {
+        "text_ta": "[A] மற்றும் [R] இரண்டும் சரியானது, மற்றும் [R], [A] வை விளக்கவில்லை",
+        "text_en": "Both [A] and [R] are true and [R] does not explains [A]"
+      },
+      "C": {
+        "text_ta": "[A] சரியானது மற்றும் [R] தவறானது",
+        "text_en": "[A] is correct and [R] is false"
+      },
+      "D": {
+        "text_ta": "[A] தவறானது மற்றும் [R] சரியானது",
+        "text_en": "[A] is false and [R] is true"
+      },
+      "E": {
+        "text_ta": "விடை தெரியவில்லை",
+        "text_en": "Answer not known"
+      }
+    },
+    "correct_answer": "A",
+    "difficulty": "Medium",
+    "standard": 10,
+    "subject": "Science",
+    "unit": "Optics",
+    "chapter": "Optics",
+    "topic": "Human Eye & Optical Instruments",
+    "confidence_score": 0.273,
+    "verification_status": "needs_manual_review",
+    "source_paper": "tnpsc_g4_2024_question_paper.pdf",
+    "source_page": 44
+  },
+  {
+    "question_id": "TNPSC_G4_2024_0121",
+    "question_number": 121,
+    "language": "Bilingual (Tamil & English)",
+    "exam_group": "Group 4",
+    "exam_year": 2024,
+    "exam_name": "Combined Civil Services Examination IV (2024)",
+    "question_text_en": "\"The Swadeshi Steam Navigation Company\" started with capital amount of",
+    "question_text_ta": "\"சுதேசி நீராவிக்கு கப்பல் கம்பெனியின்\" ஆரம்ப மொத்த முதலீட்டு தொகை",
+    "options": {
+      "A": {
+        "text_ta": "ரூ. 2 இலட்சம்",
+        "text_en": "Rs. 2 lakh"
+      },
+      "B": {
+        "text_ta": "ரூ. 5 இலட்சம்",
+        "text_en": "Rs. 5 lakh"
+      },
+      "C": {
+        "text_ta": "ரூ. 8 இலட்சம்",
+        "text_en": "Rs. 8 lakh"
+      },
+      "D": {
+        "text_ta": "ரூ. 10 இலட்சம்",
+        "text_en": "Rs. 10 lakh"
+      },
+      "E": {
+        "text_ta": "விடை தெரியவில்லை",
+        "text_en": "Answer not known"
+      }
+    },
+    "correct_answer": "D",
+    "difficulty": "Easy",
+    "standard": null,
+    "subject": "General Knowledge",
+    "unit": "General Knowledge",
+    "chapter": "General Knowledge",
+    "topic": "Static GK",
+    "confidence_score": 0.188,
+    "verification_status": "needs_manual_review",
+    "source_paper": "tnpsc_g4_2024_question_paper.pdf",
+    "source_page": 45
+  },
+  {
+    "question_id": "TNPSC_G4_2024_0122",
+    "question_number": 122,
+    "language": "Bilingual (Tamil & English)",
+    "exam_group": "Group 4",
+    "exam_year": 2024,
+    "exam_name": "Combined Civil Services Examination IV (2024)",
+    "question_text_en": "Ram Prasad Bismil and Ashfaqualla Khan were arrested and tried in the __________ case.",
+    "question_text_ta": "__________ நடவடிக்கைகளுக்காக ராம்பிரசாத் பிஸ்மில் மற்றும் அஷ்ஃபாக்குல்லா கானும் கைது செய்யப்பட்டு சிறைத்தண்டனை விதிக்கப்பட்டது.",
+    "options": {
+      "A": {
+        "text_ta": "சிட்டகாங் ஆயுதக்கிடங்கு மீதானத் தாக்குதல்",
+        "text_en": "Chittagong Armoury raid"
+      },
+      "B": {
+        "text_ta": "காகோரி சதி வழக்கு",
+        "text_en": "Kakori conspiracy case"
+      },
+      "C": {
+        "text_ta": "லாகூர் சதி வழக்கு",
+        "text_en": "Lahore conspiracy case"
+      },
+      "D": {
+        "text_ta": "மத்தியச் சட்டப் பேரவையில் குண்டு வீசியதற்காக",
+        "text_en": "Bomb Throwing in the Central Legislative Assembly"
+      },
+      "E": {
+        "text_ta": "விடை தெரியவில்லை",
+        "text_en": "Answer not known"
+      }
+    },
+    "correct_answer": "B",
+    "difficulty": "Easy",
+    "standard": 10,
+    "subject": "Science",
+    "unit": "Nervous System",
+    "chapter": "Nervous System",
+    "topic": "Central Nervous System (Brain & Spinal Cord)",
+    "confidence_score": 0.291,
+    "verification_status": "needs_manual_review",
+    "source_paper": "tnpsc_g4_2024_question_paper.pdf",
+    "source_page": 45
+  },
+  {
+    "question_id": "TNPSC_G4_2024_0123",
+    "question_number": 123,
+    "language": "Bilingual (Tamil & English)",
+    "exam_group": "Group 4",
+    "exam_year": 2024,
+    "exam_name": "Combined Civil Services Examination IV (2024)",
+    "question_text_en": "Who appeared in the court in defence of revolutionary nationalists in the Alipur blast case?",
+    "question_text_ta": "அலிப்பூர் குண்டு வெடிப்பு வழக்கில் புரட்சிகர தேசியவாதிகளுக்காக வாதாடியவர் யார்?",
+    "options": {
+      "A": {
+        "text_ta": "சித்தராஜன் தாஸ்",
+        "text_en": "Chittaranjan Dass"
+      },
+      "B": {
+        "text_ta": "பாலகங்காதர திலகர்",
+        "text_en": "Bala Gangadhar Tilak"
+      },
+      "C": {
+        "text_ta": "வ.உ. சிதம்பரம்",
+        "text_en": "V.O. Chidambaram"
+      },
+      "D": {
+        "text_ta": "G. சுப்ரமணியம்",
+        "text_en": "G. Subramaniyam"
+      },
+      "E": {
+        "text_ta": "விடை தெரியவில்லை",
+        "text_en": "Answer not known"
+      }
+    },
+    "correct_answer": "A",
+    "difficulty": "Medium",
+    "standard": null,
+    "subject": "General Knowledge",
+    "unit": "General Studies",
+    "chapter": "General Studies",
+    "topic": "Unclassified",
+    "confidence_score": 0.0,
+    "verification_status": "needs_manual_review",
+    "source_paper": "tnpsc_g4_2024_question_paper.pdf",
+    "source_page": 46
+  },
+  {
+    "question_id": "TNPSC_G4_2024_0124",
+    "question_number": 124,
+    "language": "Bilingual (Tamil & English)",
+    "exam_group": "Group 4",
+    "exam_year": 2024,
+    "exam_name": "Combined Civil Services Examination IV (2024)",
+    "question_text_en": "Who was honoured with such titles as Rao Sahib (1926), Rao Bahadur (1930) and Divan Bahadur (1936) for his selfless social services?",
+    "question_text_ta": "தன்னலமற்ற சேவைக்காக ராவ் சாகிப் (1926), ராவ் பகதூர் (1930), திவான் பகதூர் (1936) ஆகிய பட்டங்களைப் பெற்றவர் யார்?",
+    "options": {
+      "A": {
+        "text_ta": "இரட்டைமலை சீனிவாசன்",
+        "text_en": "Rettaimalai Srinivasan"
+      },
+      "B": {
+        "text_ta": "மயிலை சின்னத்தம்பி ராஜா",
+        "text_en": "Mylai Chinnathambi Raja"
+      },
+      "C": {
+        "text_ta": "ம. சிங்கார வேலர்",
+        "text_en": "M. Singaravelar"
+      },
+      "D": {
+        "text_ta": "டாக்டர். சி. நடேசனார்",
+        "text_en": "Dr. C. Natesanar"
+      },
+      "E": {
+        "text_ta": "விடை தெரியவில்லை",
+        "text_en": "Answer not known"
+      }
+    },
+    "correct_answer": "A",
+    "difficulty": "Medium",
+    "standard": null,
+    "subject": "General Knowledge",
+    "unit": "General Studies",
+    "chapter": "General Studies",
+    "topic": "Unclassified",
+    "confidence_score": 0.0,
+    "verification_status": "needs_manual_review",
+    "source_paper": "tnpsc_g4_2024_question_paper.pdf",
+    "source_page": 46
+  },
+  {
+    "question_id": "TNPSC_G4_2024_0125",
+    "question_number": 125,
+    "language": "Bilingual (Tamil & English)",
+    "exam_group": "Group 4",
+    "exam_year": 2024,
+    "exam_name": "Combined Civil Services Examination IV (2024)",
+    "question_text_en": "What removes inner negativity of a Mankind like a lamp according to Valluvar?",
+    "question_text_ta": "அகத்தின் இருளைப் போக்கும் விளக்காக வள்ளுவர் எதனைக் கூறுகின்றார்?",
+    "options": {
+      "A": {
+        "text_ta": "தவ விளக்கு",
+        "text_en": "Lamp of Penance"
+      },
+      "B": {
+        "text_ta": "அருள் விளக்கு",
+        "text_en": "Blessed Lamp"
+      },
+      "C": {
+        "text_ta": "குடும்ப விளக்கு",
+        "text_en": "Light of the Family"
+      },
+      "D": {
+        "text_ta": "பொய்யா விளக்கு",
+        "text_en": "Lamp with truth's pure radiance"
+      },
+      "E": {
+        "text_ta": "விடை தெரியவில்லை",
+        "text_en": "Answer not known"
+      }
+    },
+    "correct_answer": "D",
+    "difficulty": "Easy",
+    "standard": 10,
+    "subject": "Science",
+    "unit": "Optics",
+    "chapter": "Optics",
+    "topic": "Properties of Light",
+    "confidence_score": 0.311,
+    "verification_status": "needs_manual_review",
+    "source_paper": "tnpsc_g4_2024_question_paper.pdf",
+    "source_page": 47
+  },
+  {
+    "question_id": "TNPSC_G4_2024_0126",
+    "question_number": 126,
+    "language": "Bilingual (Tamil & English)",
+    "exam_group": "Group 4",
+    "exam_year": 2024,
+    "exam_name": "Combined Civil Services Examination IV (2024)",
+    "question_text_en": "A person invested Rs.12,000 in a fixed deposit scheme for 2 years at the rate of 5% compound interest. How much amount will be got on maturity of the fixed deposit?",
+    "question_text_ta": "ஒருவர் ரூ. 12,000 ஐ 5% கூட்டுவட்டி விகிதத்தில் 2 ஆண்டுகளுக்கு நிரந்தர வைப்பு திட்டத்தில் செலுத்துகிறார். நிரந்தர வைப்பு முதிர்வு தொகையாக அவர் எவ்வளவு பெறுவார்?",
+    "options": {
+      "A": {
+        "text_ta": "ரூ. 13,200",
+        "text_en": "Rs.13,200"
+      },
+      "B": {
+        "text_ta": "ரூ. 13,430",
+        "text_en": "Rs.13,430"
+      },
+      "C": {
+        "text_ta": "ரூ. 13,230",
+        "text_en": "Rs.13,230"
+      },
+      "D": {
+        "text_ta": "ரூ. 12,600",
+        "text_en": "Rs.12,600"
+      },
+      "E": {
+        "text_ta": "விடை தெரியவில்லை",
+        "text_en": "Answer not known"
+      }
+    },
+    "correct_answer": "C",
+    "difficulty": "Medium",
+    "standard": 10,
+    "subject": "Science",
+    "unit": "Types of Chemical Reactions",
+    "chapter": "Types of Chemical Reactions",
+    "topic": "Rate of Reaction",
+    "confidence_score": 0.294,
+    "verification_status": "needs_manual_review",
+    "source_paper": "tnpsc_g4_2024_question_paper.pdf",
+    "source_page": 48
+  }
+]

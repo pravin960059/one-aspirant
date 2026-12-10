@@ -1,0 +1,258 @@
+[
+  {
+    "question_id": "SAMACHEER_POLITY_PREAMBLE_EN_01",
+    "topic_slug": "polity-preamble",
+    "test_hub_level": 2,
+    "language": "en",
+    "question_text": "When was the Indian Constitution finally adopted by the Constituent Assembly?",
+    "options": {
+      "A": "August 15, 1947",
+      "B": "November 26, 1949",
+      "C": "January 26, 1950",
+      "D": "December 9, 1946",
+      "E": "None of the above"
+    },
+    "correct_answer": "B",
+    "source": "Samacheer Kalvi Textbook Back Exercises"
+  },
+  {
+    "question_id": "SAMACHEER_POLITY_PREAMBLE_EN_02",
+    "topic_slug": "polity-preamble",
+    "test_hub_level": 2,
+    "language": "en",
+    "question_text": "Which amendment act introduced the words 'Socialist', 'Secular', and 'Integrity' into the Preamble?",
+    "options": {
+      "A": "44th Amendment Act, 1978",
+      "B": "42nd Amendment Act, 1976",
+      "C": "73rd Amendment Act, 1992",
+      "D": "103rd Amendment Act, 2019",
+      "E": "None of the above"
+    },
+    "correct_answer": "B",
+    "source": "Samacheer Kalvi Textbook Back Exercises"
+  },
+  {
+    "question_id": "SAMACHEER_POLITY_PREAMBLE_EN_03",
+    "topic_slug": "polity-preamble",
+    "test_hub_level": 2,
+    "language": "en",
+    "question_text": "What does the term 'Republic' signify in the Indian Preamble?",
+    "options": {
+      "A": "Head of the state is hereditary",
+      "B": "Head of the state is elected by the people directly or indirectly",
+      "C": "Country is free from external control",
+      "D": "All citizens are treated equal before law",
+      "E": "None of the above"
+    },
+    "correct_answer": "B",
+    "source": "Samacheer Kalvi Textbook Back Exercises"
+  },
+  {
+    "question_id": "SAMACHEER_POLITY_PREAMBLE_TA_01",
+    "topic_slug": "polity-preamble",
+    "test_hub_level": 2,
+    "language": "ta",
+    "question_text": "இந்திய அரசியலமைப்பு நிர்ணய சபையால் எப்போது அதிகாரப்பூர்வமாக ஏற்றுக்கொள்ளப்பட்டது?",
+    "options": {
+      "A": "ஆகஸ்ட் 15, 1947",
+      "B": "நவம்பர் 26, 1949",
+      "C": "ஜனவரி 26, 1950",
+      "D": "டிசம்பர் 9, 1946",
+      "E": "மேற்கண்ட எதுவும் இல்லை"
+    },
+    "correct_answer": "B",
+    "source": "Samacheer Kalvi Textbook Back Exercises"
+  },
+  {
+    "question_id": "SAMACHEER_POLITY_PREAMBLE_TA_02",
+    "topic_slug": "polity-preamble",
+    "test_hub_level": 2,
+    "language": "ta",
+    "question_text": "முகப்புரையில் 'சமதர்மம்', 'மதச்சார்பின்மை', 'ஒருமைப்பாடு' ஆகிய சொற்கள் எந்த திருத்தத்தின் மூலம் சேர்க்கப்பட்டன?",
+    "options": {
+      "A": "44-வது திருத்தச் சட்டம், 1978",
+      "B": "42-வது திருத்தச் சட்டம், 1976",
+      "C": "73-வது திருத்தச் சட்டம், 1992",
+      "D": "103-வது திருத்தச் சட்டம், 2019",
+      "E": "மேற்கண்ட எதுவும் இல்லை"
+    },
+    "correct_answer": "B",
+    "source": "Samacheer Kalvi Textbook Back Exercises"
+  },
+  {
+    "question_id": "SAMACHEER_POLITY_PREAMBLE_TA_03",
+    "topic_slug": "polity-preamble",
+    "test_hub_level": 2,
+    "language": "ta",
+    "question_text": "இந்திய முகப்புரையில் உள்ள 'குடியரசு' (Republic) என்ற வார்த்தை எதைக் குறிக்கிறது?",
+    "options": {
+      "A": "நாட்டின் தலைவர் பரம்பரை முறைப்படி தேர்ந்தெடுக்கப்படுகிறார்",
+      "B": "நாட்டின் தலைவர் மக்களால் நேரடியாகவோ மறைமுகமாகவோ தேர்ந்தெடுக்கப்படுகிறார்",
+      "C": "நாடு வெளிநாட்டு கட்டுப்பாட்டிலிருந்து விடுபட்டது",
+      "D": "அனைத்து குடிமக்களும் சட்டத்தின் முன் சமம்",
+      "E": "மேற்கண்ட எதுவும் இல்லை"
+    },
+    "correct_answer": "B",
+    "source": "Samacheer Kalvi Textbook Back Exercises"
+  },
+  {
+    "question_id": "SAMACHEER_APTITUDE_COMPOUND_INTEREST_EN_01",
+    "topic_slug": "aptitude-compound-interest",
+    "test_hub_level": 2,
+    "language": "en",
+    "question_text": "Find the simple interest on ₹5000 at 10% per annum for 3 years.",
+    "options": {
+      "A": "₹1200",
+      "B": "₹1500",
+      "C": "₹1800",
+      "D": "₹2000",
+      "E": "Answer not known"
+    },
+    "correct_answer": "B",
+    "source": "Samacheer Kalvi Textbook Back Exercises"
+  },
+  {
+    "question_id": "SAMACHEER_APTITUDE_COMPOUND_INTEREST_EN_02",
+    "topic_slug": "aptitude-compound-interest",
+    "test_hub_level": 2,
+    "language": "en",
+    "question_text": "If the difference between CI and SI on a certain sum of money for 2 years at 5% per annum is ₹25, find the principal.",
+    "options": {
+      "A": "₹5000",
+      "B": "₹8000",
+      "C": "₹10000",
+      "D": "₹12000",
+      "E": "Answer not known"
+    },
+    "correct_answer": "C",
+    "source": "Samacheer Kalvi Textbook Back Exercises"
+  },
+  {
+    "question_id": "SAMACHEER_APTITUDE_COMPOUND_INTEREST_TA_01",
+    "topic_slug": "aptitude-compound-interest",
+    "test_hub_level": 2,
+    "language": "ta",
+    "question_text": "₹5000 க்கு ஆண்டு வட்டி 10% வீதம் எனில் 3 ஆண்டுகளுக்குத் தனிவட்டியைக் காண்க.",
+    "options": {
+      "A": "₹1200",
+      "B": "₹1500",
+      "C": "₹1800",
+      "D": "₹2000",
+      "E": "விடை தெரியவில்லை"
+    },
+    "correct_answer": "B",
+    "source": "Samacheer Kalvi Textbook Back Exercises"
+  },
+  {
+    "question_id": "SAMACHEER_APTITUDE_COMPOUND_INTEREST_TA_02",
+    "topic_slug": "aptitude-compound-interest",
+    "test_hub_level": 2,
+    "language": "ta",
+    "question_text": "ஒரு குறிப்பிட்ட தொகைக்கு 5% வட்டி வீதத்தில் 2 ஆண்டுகளுக்குக் கூட்டுவட்டிக்கும் தனிவட்டிக்கும் உள்ள வித்தியாசம் ₹25 எனில், அசலைக் காண்க.",
+    "options": {
+      "A": "₹5000",
+      "B": "₹8000",
+      "C": "₹10000",
+      "D": "₹12000",
+      "E": "விடை தெரியவில்லை"
+    },
+    "correct_answer": "C",
+    "source": "Samacheer Kalvi Textbook Back Exercises"
+  },
+  {
+    "question_id": "SAMACHEER_TAMIL_ILAKKANAM_ROOT_WORDS_EN_01",
+    "topic_slug": "tamil-ilakkanam-root-words",
+    "test_hub_level": 2,
+    "language": "en",
+    "question_text": "'வந்தான்' என்னும் வினைமுற்றுச் சொல்லின் வேர்ச்சொல்லைத் தேர்ந்தெடுக்க.",
+    "options": {
+      "A": "வந்து",
+      "B": "வந்த",
+      "C": "வா",
+      "D": "வரு",
+      "E": "விடை தெரியவில்லை"
+    },
+    "correct_answer": "C",
+    "source": "Samacheer Kalvi Textbook Back Exercises"
+  },
+  {
+    "question_id": "SAMACHEER_TAMIL_ILAKKANAM_ROOT_WORDS_EN_02",
+    "topic_slug": "tamil-ilakkanam-root-words",
+    "test_hub_level": 2,
+    "language": "en",
+    "question_text": "'படித்தான்' என்ற சொல்லின் தொழிற்பெயரைக் கண்டறிக.",
+    "options": {
+      "A": "படித்த",
+      "B": "படித்து",
+      "C": "படித்தல்",
+      "D": "படித்தவன்",
+      "E": "விடை தெரியவில்லை"
+    },
+    "correct_answer": "C",
+    "source": "Samacheer Kalvi Textbook Back Exercises"
+  },
+  {
+    "question_id": "SAMACHEER_TAMIL_ILAKKANAM_ROOT_WORDS_EN_03",
+    "topic_slug": "tamil-ilakkanam-root-words",
+    "test_hub_level": 2,
+    "language": "en",
+    "question_text": "கீழ்கண்டவற்றுள் ஏவல் வினைமுற்றுச் சொல்லைத் தேர்ந்தெடுக்க.",
+    "options": {
+      "A": "வாழ்க",
+      "B": "எழுது",
+      "C": "வாழிய",
+      "D": "எழுதிய",
+      "E": "விடை தெரியவில்லை"
+    },
+    "correct_answer": "B",
+    "source": "Samacheer Kalvi Textbook Back Exercises"
+  },
+  {
+    "question_id": "SAMACHEER_TAMIL_ILAKKANAM_ROOT_WORDS_TA_01",
+    "topic_slug": "tamil-ilakkanam-root-words",
+    "test_hub_level": 2,
+    "language": "ta",
+    "question_text": "'வந்தான்' என்னும் வினைமுற்றுச் சொல்லின் வேர்ச்சொல்லைத் தேர்ந்தெடுக்க.",
+    "options": {
+      "A": "வந்து",
+      "B": "வந்த",
+      "C": "வா",
+      "D": "வரு",
+      "E": "விடை தெரியவில்லை"
+    },
+    "correct_answer": "C",
+    "source": "Samacheer Kalvi Textbook Back Exercises"
+  },
+  {
+    "question_id": "SAMACHEER_TAMIL_ILAKKANAM_ROOT_WORDS_TA_02",
+    "topic_slug": "tamil-ilakkanam-root-words",
+    "test_hub_level": 2,
+    "language": "ta",
+    "question_text": "'படித்தான்' என்ற சொல்லின் தொழிற்பெயரைக் கண்டறிக.",
+    "options": {
+      "A": "படித்த",
+      "B": "படித்து",
+      "C": "படித்தல்",
+      "D": "படித்தவன்",
+      "E": "விடை தெரியவில்லை"
+    },
+    "correct_answer": "C",
+    "source": "Samacheer Kalvi Textbook Back Exercises"
+  },
+  {
+    "question_id": "SAMACHEER_TAMIL_ILAKKANAM_ROOT_WORDS_TA_03",
+    "topic_slug": "tamil-ilakkanam-root-words",
+    "test_hub_level": 2,
+    "language": "ta",
+    "question_text": "கீழ்கண்டவற்றுள் ஏவல் வினைமுற்றுச் சொல்லைத் தேர்ந்தெடுக்க.",
+    "options": {
+      "A": "வாழ்க",
+      "B": "எழுது",
+      "C": "வாழிய",
+      "D": "எழுதிய",
+      "E": "விடை தெரியவில்லை"
+    },
+    "correct_answer": "B",
+    "source": "Samacheer Kalvi Textbook Back Exercises"
+  }
+]

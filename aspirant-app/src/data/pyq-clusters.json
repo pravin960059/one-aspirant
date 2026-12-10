@@ -1,0 +1,183 @@
+{
+  "71130b85-a499-56fa-80cb-30d367838b91": {
+    "cluster_id": "71130b85-a499-56fa-80cb-30d367838b91",
+    "asked_count": 2,
+    "exam_names": [
+      "TNPSC Group 4 (2022)",
+      "TNPSC Group 4 (2024)"
+    ],
+    "questions": [
+      {
+        "id": "26801dda-bc59-599b-a597-11df979d3810",
+        "exam_id": "TNPSC_G4_2024",
+        "exam_name": "TNPSC Group 4 (2024)",
+        "question_number": 13,
+        "topic_slug": "tamil-ilakkanam-root-words",
+        "stem_ta": "பொருந்தாத சொல்லைக் கண்டறிக.",
+        "stem_en": "Find the unsuitable word.",
+        "correct_answer": "D"
+      },
+      {
+        "id": "71b2c019-f0e0-56fd-989a-3f925f7eb630",
+        "exam_id": "TNPSC_G4_2022",
+        "exam_name": "TNPSC Group 4 (2022)",
+        "question_number": 16,
+        "topic_slug": "tamil-ilakkanam-root-words",
+        "stem_ta": "குற்றியலுகரம் அடிப்படையில் பொருந்தாச் சொல் கண்டறிக.",
+        "stem_en": "குற்றியலுகரம் அடிப்படையில் பொருந்தாச் சொல் கண்டறிக.",
+        "correct_answer": "D"
+      },
+      {
+        "id": "bda902f0-dbb2-57e9-aa98-817c0f65cbbc",
+        "exam_id": "TNPSC_G4_2022",
+        "exam_name": "TNPSC Group 4 (2022)",
+        "question_number": 17,
+        "topic_slug": "tamil-ilakkanam-root-words",
+        "stem_ta": "பொருந்தாச் சொல்லைக் கண்டறிக.",
+        "stem_en": "பொருந்தாச் சொல்லைக் கண்டறிக.",
+        "correct_answer": "C"
+      }
+    ]
+  },
+  "4c6f65c6-a862-5e55-928c-1d800413910d": {
+    "cluster_id": "4c6f65c6-a862-5e55-928c-1d800413910d",
+    "asked_count": 2,
+    "exam_names": [
+      "TNPSC Group 4 (2022)",
+      "TNPSC Group 4 (2024)"
+    ],
+    "questions": [
+      {
+        "id": "99964396-7a74-5925-b8cf-4aed4f367301",
+        "exam_id": "TNPSC_G4_2024",
+        "exam_name": "TNPSC Group 4 (2024)",
+        "question_number": 32,
+        "topic_slug": "tamil-ilakkanam-root-words",
+        "stem_ta": "சந்து இலக்கியம் (அ) வாயில் இலக்கியம் என்று அழைக்கப்படுவது",
+        "stem_en": "The literature called 'Santhu Ilakkiyam' (or) 'Vayil Ilakkiyam' is",
+        "correct_answer": "B"
+      },
+      {
+        "id": "4e53fb03-5a2b-5860-ab8c-dc7eb36ab385",
+        "exam_id": "TNPSC_G4_2022",
+        "exam_name": "TNPSC Group 4 (2022)",
+        "question_number": 75,
+        "topic_slug": "tamil-ilakkanam-root-words",
+        "stem_ta": "வாயில் இலக்கியம் என அழைக்கப்படுவது",
+        "stem_en": "வாயில் இலக்கியம் என அழைக்கப்படுவது",
+        "correct_answer": "A"
+      }
+    ]
+  },
+  "fedaadb6-cd0f-5be0-b490-66e4ed1ac878": {
+    "cluster_id": "fedaadb6-cd0f-5be0-b490-66e4ed1ac878",
+    "asked_count": 3,
+    "exam_names": [
+      "TNPSC Group 1 (2024)",
+      "TNPSC Group 2/2A (2024)",
+      "TNPSC Group 4 (2024)"
+    ],
+    "questions": [
+      {
+        "id": "a8ead18f-d569-56a2-846e-68c40786b977",
+        "exam_id": "TNPSC_G4_2024",
+        "exam_name": "TNPSC Group 4 (2024)",
+        "question_number": 111,
+        "topic_slug": "science-physics-measurements-units",
+        "stem_ta": "ஹரப்பர்களால் அறியப்படாத விலங்கு எது?",
+        "stem_en": "Which animal was not known to the Harappans?",
+        "correct_answer": "C"
+      },
+      {
+        "id": "fd346d3e-940a-5a61-a445-f9a1c9b71ec9",
+        "exam_id": "TNPSC_G2_2024",
+        "exam_name": "TNPSC Group 2/2A (2024)",
+        "question_number": 13,
+        "topic_slug": "tamil-ilakkanam-root-words",
+        "stem_ta": "கீழ்கண்டவற்றுள் ஹロッパ நாகரிகம் பற்றி தவறான கூற்று எது?",
+        "stem_en": "Which one of the following is not correct about Harappan culture?",
+        "correct_answer": "A"
+      },
+      {
+        "id": "c3ebaee8-1413-57af-b570-8cacff26d00b",
+        "exam_id": "TNPSC_G2_2024",
+        "exam_name": "TNPSC Group 2/2A (2024)",
+        "question_number": 65,
+        "topic_slug": "tamil-ilakkanam-root-words",
+        "stem_ta": "கீழ்க்கண்டவற்றுள் எந்த ஹரப்பா நாகரீகத் தளங்கள் தற்பொழுது இந்தியாவில் இல்லை?",
+        "stem_en": "Which of the following Harappan sites are not in India?",
+        "correct_answer": "A"
+      },
+      {
+        "id": "9db10223-32bf-5e7d-a1a0-79346f05bd94",
+        "exam_id": "TNPSC_G1_2024",
+        "exam_name": "TNPSC Group 1 (2024)",
+        "question_number": 175,
+        "topic_slug": "polity-preamble",
+        "stem_ta": "பின்வருவனவற்றுள் ஹரப்பா நாகரிகம் குறித்த தவறான கூற்று எது?",
+        "stem_en": "Which of the following statements about the Harappan Civilisation is not correct?",
+        "correct_answer": "C"
+      }
+    ]
+  },
+  "a6643d83-1e79-5958-8a8d-16a465f2c09b": {
+    "cluster_id": "a6643d83-1e79-5958-8a8d-16a465f2c09b",
+    "asked_count": 2,
+    "exam_names": [
+      "TNPSC Group 4 (2022)",
+      "TNPSC Group 4 (2024)"
+    ],
+    "questions": [
+      {
+        "id": "3e9f5d0e-b461-552b-9cb1-0cf6e5f64c2d",
+        "exam_id": "TNPSC_G4_2024",
+        "exam_name": "TNPSC Group 4 (2024)",
+        "question_number": 195,
+        "topic_slug": "science-physics-measurements-units",
+        "stem_ta": "அசல் தொகை ரூ. 10,000 ஆனது 15% ஆண்டு வட்டியில் 3 ஆண்டுகளுக்கு கிடைக்கும் கூட்டு வட்டிக்கும், தனி வட்டிக்கும் இடையேயான வித்தியாசம் காண்க.",
+        "stem_en": "For the principal Rs.10,000 the rate of interest is 15 p.a. for 3 years. Find the difference between C.I and S.I.",
+        "correct_answer": "C"
+      },
+      {
+        "id": "c5f059cd-2bcd-5a91-8680-f0f05700bcc2",
+        "exam_id": "TNPSC_G4_2022",
+        "exam_name": "TNPSC Group 4 (2022)",
+        "question_number": 121,
+        "topic_slug": "inm-inc-moderates-extremists",
+        "stem_ta": "15% ஆண்டு வட்டியில் 3 ஆண்டுகளுக்குக் கிடைக்கும் கூட்டு வட்டிக்கும், தனி வட்டிக்கும் இடையேயுள்ள வித்தியாசம் ₹ 1,134 எனில் அதன் அசல்",
+        "stem_en": "If the difference between C.I. and S.I. on some principal at 15% p.a. for 3 years is ₹ 1,134. Then the principal is",
+        "correct_answer": "A"
+      }
+    ]
+  },
+  "c9039373-c828-5d82-b87f-025e0210fc51": {
+    "cluster_id": "c9039373-c828-5d82-b87f-025e0210fc51",
+    "asked_count": 2,
+    "exam_names": [
+      "TNPSC Group 2/2A (2024)",
+      "TNPSC Group 4 (2022)"
+    ],
+    "questions": [
+      {
+        "id": "6a32149e-e64c-56b9-8b9e-7657987ab546",
+        "exam_id": "TNPSC_G4_2022",
+        "exam_name": "TNPSC Group 4 (2022)",
+        "question_number": 72,
+        "topic_slug": "tamil-ilakkanam-root-words",
+        "stem_ta": "பெருமான் திருமொழியைப் பாடியவர் யார்?",
+        "stem_en": "பெருமான் திருமொழியைப் பாடியவர் யார்?",
+        "correct_answer": "B"
+      },
+      {
+        "id": "7269e047-7a6e-505f-b625-98e4d5fea53f",
+        "exam_id": "TNPSC_G2_2024",
+        "exam_name": "TNPSC Group 2/2A (2024)",
+        "question_number": 196,
+        "topic_slug": "tamil-ilakkanam-root-words",
+        "stem_ta": "பெரியாழ் திருமொழியைப் பாடியவர் யார்?",
+        "stem_en": "பெரியாழ் திருமொழியைப் பாடியவர் யார்?",
+        "correct_answer": "D"
+      }
+    ]
+  }
+}

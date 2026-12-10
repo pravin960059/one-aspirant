@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "primary-container": "#047857", "tertiary-fixed": "#ffdf9f", "secondary": "#466558", "primary-fixed-dim": "#7bd8b1", "background": "#ecfef2", "surface-tint": "#006c4e", "tertiary": "#694d00", "on-tertiary": "#ffffff", "surface-variant": "#d6e7dc", "tertiary-container": "#876400", "surface-container-low": "#e7f8ed", "surface-container-lowest": "#ffffff", "secondary-fixed": "#c8eada", "on-primary-container": "#9ffdd3", "on-secondary-fixed-variant": "#2f4d41", "surface-container-high": "#dbece1", "on-error-container": "#93000a", "surface": "#ecfef2", "on-surface-variant": "#3e4943", "outline-variant": "#bdc9c1", "on-background": "#101e18", "on-tertiary-fixed": "#261a00", "outline": "#6e7a73", "secondary-fixed-dim": "#adcebf", "on-primary-fixed-variant": "#00513a", "on-error": "#ffffff", "on-primary-fixed": "#002115", "on-secondary": "#ffffff", "tertiary-fixed-dim": "#f9bd22", "on-tertiary-fixed-variant": "#5c4300", "primary-fixed": "#97f5cc", "on-secondary-fixed": "#012017", "inverse-primary": "#7bd8b1", "on-surface": "#101e18", "on-secondary-container": "#4c6b5e", "surface-container-highest": "#d6e7dc", "inverse-on-surface": "#e4f5ea", "on-tertiary-container": "#ffe8be", "error-container": "#ffdad6", "error": "#ba1a1a", "surface-dim": "#cdded3", "inverse-surface": "#25342c", "primary": "#005d42", "surface-container": "#e1f2e7", "on-primary": "#ffffff", "secondary-container": "#c8eada", "surface-bright": "#ecfef2" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter": "1rem", "space-lg": "1.25rem", "gutter-lg": "1.5rem", "margin": "1rem", "space-sm": "0.5rem", "space-xs": "0.25rem", "space-md": "0.875rem", "margin-md": "1.5rem", "margin-lg": "2rem", "space-xl": "2rem" }, "fontFamily": { "label-md": ["\"Source Sans 3\""], "label-lg": ["\"Source Sans 3\""], "display-lg": ["\"Source Sans 3\""], "body-sm": ["\"Source Sans 3\""], "display-lg-mobile": ["\"Source Sans 3\""], "body-lg": ["\"Source Sans 3\""], "label-sm": ["\"Source Sans 3\""], "headline-sm": ["\"Source Sans 3\""], "headline-lg": ["\"Source Sans 3\""], "headline-md": ["\"Source Sans 3\""], "body-md": ["\"Source Sans 3\"" ] }, "fontSize": { "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }], "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }], "display-lg": ["36px", { "lineHeight": "44px", "fontWeight": "700" }], "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }], "display-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }], "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }], "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "600" }], "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }], "headline-lg": ["26px", { "lineHeight": "34px", "fontWeight": "600" }], "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }], "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-30 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-14 px-gutter flex items-center justify-between gap-gutter"><div class="flex items-center gap-space-md"><img alt="1% Aspirants Emblem" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCa_PRP5gBfoL3Vg1shLdM3W0rnHxgrDYjLhun-dpYnR0-B8S68Rk9gQZxDA-VFehOSSu38lWtLvPXL531kZAXKBeiDAJFBje-gDKe-cxTaCWZ0YMGTHsr0ZtI08gilv-qcan9KyMXVQHRqTAvXa5ga3UB1a43Muzguf413OQKnPWYpTAqCvUBIakzqpf3gJwhFABfqjyxLscD3rF-qdsEyokDKXPRUbYmEOQNXCQrv"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm tracking-tight text-primary leading-none">One Percent Aspirants</span><span class="font-label-sm text-label-sm text-on-surface-variant">TNPSC Civil Services Exam Portal</span></div></div><div class="hidden xl:flex items-center gap-space-md"><div class="flex items-center bg-surface-container-low p-space-xs rounded-lg"><span class="font-label-sm text-label-sm px-space-sm py-space-xs bg-primary text-on-primary rounded font-bold">EN (Default)</span><span class="font-label-sm text-label-sm px-space-sm py-space-xs text-on-surface-variant hover:text-on-surface cursor-pointer transition-colors">Both</span><span class="font-label-sm text-label-sm px-space-sm py-space-xs text-on-surface-variant hover:text-on-surface cursor-pointer transition-colors">தமிழ்</span></div><div class="flex items-center gap-space-xs bg-surface-container px-space-sm py-space-xs rounded-lg text-on-surface"><span class="material-symbols-outlined text-sm text-primary">bolt</span><span class="font-label-sm text-label-sm font-semibold">Offline Ready</span><span class="text-outline-variant font-body-sm">|</span><button class="font-label-sm text-label-sm text-primary hover:underline flex items-center gap-space-xs" type="button"><span class="material-symbols-outlined text-sm">install_mobile</span>Install App</button></div><div class="flex items-center gap-space-xs bg-tertiary-fixed text-on-tertiary-fixed px-space-md py-space-xs rounded-full font-label-md text-label-md"><span class="material-symbols-outlined text-base text-tertiary">local_fire_department</span><span class="font-bold">12 Days</span><span class="font-normal opacity-90">Streak</span></div><button class="flex items-center gap-space-xs bg-tertiary-fixed-dim hover:bg-tertiary-fixed text-on-tertiary-fixed px-space-md py-space-xs rounded-lg font-label-md text-label-md shadow-[0_1px_8px_rgba(0,0,0,0.04)] transition-colors" type="button"><span class="material-symbols-outlined text-base">stars</span><span class="font-bold">Pro Pass ₹99</span></button></div><div class="flex items-center gap-space-md"><nav class="hidden lg:flex items-center gap-space-xs" data-active-classes="bg-primary text-on-primary font-bold rounded-lg"><a class="font-label-md text-label-md px-space-sm py-space-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container rounded-lg transition-colors" data-path="study-and-practice-workspace" href="#">Study Workspace</a><a aria-current="page" class="px-space-sm py-space-xs transition-colors bg-primary text-on-primary font-bold rounded-lg" data-path="mock-exam-simulator" href="#">Mock Exam</a><a class="font-label-md text-label-md px-space-sm py-space-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container rounded-lg transition-colors" data-path="ai-mistake-telemetry" href="#">Mistake Telemetry</a><a class="font-label-md text-label-md px-space-sm py-space-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container rounded-lg transition-colors" data-path="admin-matrix-studio" href="#">Matrix Studio</a></nav><div class="relative flex items-center"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2tQUUu_fXGkWm-cR66SOwndOA053eo3uuFqEGk1ursY7iy2OB9nqqbVGayuhrRdDTH0XFW8P1amPcfyjrTW-rJ9FPimVT95Pp88hZHAzawnTvWyg3arqEUoEKWwGE2jY-LdCbn1pTlwUNeU0Rbzv_1I1ThrwWPjxBnpWSQ0TosjSY-jlTHIz9Z4TtggF4BDXl_xH7CdzbUtN8pyJFgw9nUEBPpQnf0P12X1RB52k"/><span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-primary-container rounded-full ring-2 ring-surface-container-lowest"></span></div></div></div><div class="h-10 bg-inverse-surface px-gutter flex items-center overflow-x-auto text-inverse-on-surface text-nowrap scrollbar-none"><div class="flex items-center gap-space-sm"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline-variant font-bold pr-space-xs">Syllabus:</span><button class="font-label-md text-label-md px-space-sm py-0.5 rounded bg-primary-container text-on-primary-container font-semibold transition-colors" type="button">Polity</button><button class="font-label-md text-label-md px-space-sm py-0.5 rounded text-surface-variant hover:text-on-primary hover:bg-secondary/40 transition-colors" type="button">Aptitude &amp; Maths</button><button class="font-label-md text-label-md px-space-sm py-0.5 rounded text-surface-variant hover:text-on-primary hover:bg-secondary/40 transition-colors" type="button">General Science</button><button class="font-label-md text-label-md px-space-sm py-0.5 rounded text-surface-variant hover:text-on-primary hover:bg-secondary/40 transition-colors" type="button">Geography</button><button class="font-label-md text-label-md px-space-sm py-0.5 rounded text-surface-variant hover:text-on-primary hover:bg-secondary/40 transition-colors" type="button">History &amp; INM</button><button class="font-label-md text-label-md px-space-sm py-0.5 rounded text-surface-variant hover:text-on-primary hover:bg-secondary/40 transition-colors" type="button">Economics</button><button class="font-label-md text-label-md px-space-sm py-0.5 rounded text-surface-variant hover:text-on-primary hover:bg-secondary/40 transition-colors" type="button">TN Admin</button><button class="font-label-md text-label-md px-space-sm py-0.5 rounded text-surface-variant hover:text-on-primary hover:bg-secondary/40 transition-colors" type="button">TN History &amp; Culture</button><button class="font-label-md text-label-md px-space-sm py-0.5 rounded text-surface-variant hover:text-on-primary hover:bg-secondary/40 transition-colors" type="button">Reasoning</button><button class="font-label-md text-label-md px-space-sm py-0.5 rounded text-surface-variant hover:text-on-primary hover:bg-secondary/40 transition-colors" type="button">General Tamil</button></div></div></header><aside class="fixed left-0 top-24 bottom-0 w-64 bg-surface-container-low z-20 flex flex-col justify-between py-space-md overflow-y-auto"><div class="px-space-md"><div class="font-label-sm text-label-sm uppercase tracking-wider text-outline px-space-sm mb-space-sm">Core Curriculum</div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary text-on-primary font-bold rounded-lg shadow-sm"><a class="flex items-center gap-space-md px-space-sm py-space-sm rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="study-and-practice-workspace" href="#"><span class="material-symbols-outlined text-lg">menu_book</span>Study Workspace</a><a aria-current="page" class="flex items-center gap-space-md px-space-sm py-space-sm transition-colors bg-primary text-on-primary font-bold rounded-lg shadow-sm" data-path="mock-exam-simulator" href="#"><span class="material-symbols-outlined text-lg">timer</span>Exam Simulator</a><a class="flex items-center gap-space-md px-space-sm py-space-sm rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="ai-mistake-telemetry" href="#"><span class="material-symbols-outlined text-lg">query_stats</span>Mistake Telemetry</a><a class="flex items-center gap-space-md px-space-sm py-space-sm rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="admin-matrix-studio" href="#"><span class="material-symbols-outlined text-lg">hub</span>Matrix Studio</a></nav></div><div class="px-space-md"><div class="bg-surface-container-lowest p-space-sm rounded-lg shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center justify-between mb-space-xs"><span class="font-label-sm text-label-sm text-on-surface-variant font-bold">Daily Rank Goal</span><span class="font-label-sm text-label-sm text-primary font-bold">Top 1%</span></div><div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden"><div class="bg-primary h-full w-[84%]"></div></div><div class="flex justify-between items-center mt-space-xs"><span class="font-label-sm text-label-sm text-on-surface-variant">84/100 PYQs Solved</span><span class="font-label-sm text-label-sm text-tertiary-container font-semibold">+420 pts</span></div></div></div></aside><div class="pl-64"><main class="relative pt-24 min-h-screen bg-surface w-full px-gutter"><div class="flex flex-col w-full pb-margin-lg">
+<!-- TOP EXAM CONTROL BAR -->
+<section class="sticky top-24 z-30 mb-space-md bg-surface-container-lowest shadow-md rounded-xl px-gutter py-space-sm flex flex-wrap items-center justify-between gap-space-md">
+<!-- Left: Exam Title & Badge -->
+<div class="flex items-center gap-space-md min-w-0">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider bg-surface-container-high text-primary px-space-xs py-0.5 rounded font-bold">Group 1 Prelims</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">• GS Paper I</span>
+</div>
+<h1 class="font-headline-sm text-headline-sm text-on-surface truncate font-bold">
+          TNPSC Group 1 General Studies Full Mock Test #04
+        </h1>
+</div>
+<div class="hidden sm:flex items-center gap-space-xs bg-primary-container text-on-primary-container px-space-md py-space-xs rounded-lg font-label-md text-label-md whitespace-nowrap shadow-sm">
+<span class="material-symbols-outlined text-base">pin</span>
+<span>Q. 42 of 200</span>
+</div>
+</div>
+<!-- Center: Countdown Timer Pill -->
+<div class="flex items-center">
+<div class="flex items-center gap-space-xs bg-tertiary-fixed text-on-tertiary-fixed px-space-lg py-space-xs rounded-full shadow-sm animate-pulse" id="liveTimerContainer">
+<span class="material-symbols-outlined text-lg text-tertiary">timer</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-tertiary font-bold">Remaining:</span>
+<span class="font-headline-sm text-headline-sm font-bold tracking-tight text-on-tertiary-fixed" id="liveTimerDisplay">02:44:18</span>
+</div>
+</div>
+<!-- Right: Exam Actions -->
+<div class="flex items-center gap-space-xs ml-auto sm:ml-0">
+<button class="flex items-center gap-space-xs bg-surface-container hover:bg-surface-container-high text-on-surface px-space-md py-space-xs rounded-lg font-label-md text-label-md transition-colors shadow-sm" id="pauseExamBtn" type="button">
+<span class="material-symbols-outlined text-base">pause</span>
+<span class="hidden md:inline">Pause</span>
+</button>
+<button class="flex items-center gap-space-xs bg-surface-container hover:bg-surface-container-high text-error px-space-md py-space-xs rounded-lg font-label-md text-label-md transition-colors shadow-sm" id="clearChoiceBtn" type="button">
+<span class="material-symbols-outlined text-base">ink_eraser</span>
+<span class="hidden md:inline">Clear</span>
+</button>
+<button class="flex items-center gap-space-xs bg-tertiary-fixed-dim hover:bg-tertiary-fixed text-on-tertiary-fixed px-space-md py-space-xs rounded-lg font-label-md text-label-md transition-colors shadow-sm" id="markReviewQuickBtn" type="button">
+<span class="material-symbols-outlined text-base">flag</span>
+<span class="hidden lg:inline">Review</span>
+</button>
+<button class="flex items-center gap-space-xs bg-primary hover:bg-surface-tint text-on-primary px-space-lg py-space-xs rounded-lg font-label-lg text-label-lg font-bold shadow-md transition-all hover:scale-[1.02]" id="submitExamDialogBtn" type="button">
+<span class="material-symbols-outlined text-lg">check_circle</span>
+<span>Submit Test</span>
+</button>
+</div>
+</section>
+<!-- 2-COLUMN EXAM ARENA -->
+<div class="flex flex-col lg:flex-row items-start gap-gutter-lg w-full">
+<!-- LEFT: QUESTION ARENA (flex-1) -->
+<main class="flex-1 w-full flex flex-col gap-space-md min-w-0">
+<!-- Question Surface Box -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-lg relative overflow-hidden">
+<!-- Watermark / Security Stripe -->
+<div class="flex flex-wrap items-center justify-between gap-space-xs pb-space-sm bg-surface-container-low px-space-md py-space-xs rounded-lg">
+<div class="flex items-center gap-space-md flex-wrap">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">Question 42</span>
+<span class="font-label-sm text-label-sm bg-surface-container-highest text-on-surface px-space-sm py-0.5 rounded font-semibold">Subject: Indian Polity</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Unit-V • Constitution &amp; Executive</span>
+</div>
+<div class="flex items-center gap-space-md">
+<span class="font-label-sm text-label-sm font-bold text-primary-container bg-secondary-container px-space-xs py-0.5 rounded">+1.5 Marks</span>
+<span class="font-label-sm text-label-sm text-error bg-error-container/40 px-space-xs py-0.5 rounded">-0.00 Neg</span>
+<span class="flex items-center gap-space-xs text-outline font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-sm text-primary">verified_user</span>
+<span>ContentShield™ Encrypted</span>
+</span>
+</div>
+</div>
+<!-- Bilingual Language Switcher for Question Stem -->
+<div class="flex items-center justify-between bg-surface-container-low p-space-xs rounded-lg">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-base text-primary">translate</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-bold">Display Mode:</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="font-label-sm text-label-sm px-space-sm py-0.5 bg-primary text-on-primary rounded font-bold" type="button">Bilingual (EN + தமிழ்)</button>
+<button class="font-label-sm text-label-sm px-space-sm py-0.5 text-on-surface-variant hover:text-on-surface" type="button">English Only</button>
+<button class="font-label-sm text-label-sm px-space-sm py-0.5 text-on-surface-variant hover:text-on-surface" type="button">தமிழ் மட்டும்</button>
+</div>
+</div>
+<!-- Question Stem Text -->
+<div class="flex flex-col gap-space-md text-on-surface">
+<p class="font-body-lg text-body-lg font-semibold leading-relaxed">
+            Consider the following statements regarding the <span class="text-primary font-bold">Attorney General for India</span>:
+          </p>
+<!-- Numbered Statements with TNPSC Stylized List -->
+<div class="flex flex-col gap-space-sm bg-surface-container-low p-space-md rounded-lg">
+<div class="flex items-start gap-space-sm">
+<span class="font-label-md text-label-md w-6 h-6 rounded-full bg-surface-container-highest text-on-surface flex items-center justify-center flex-shrink-0 font-bold">1</span>
+<p class="font-body-md text-body-md leading-relaxed">
+                He is appointed by the President of India under <strong>Article 76</strong> of the Constitution.
+                <span class="block text-on-surface-variant font-body-sm text-body-sm mt-0.5 italic">அரசியலமைப்பின் 76வது பிரிவின் கீழ் இவர் இந்திய குடியரசுத் தலைவரால் நியமிக்கப்படுகிறார்.</span>
+</p>
+</div>
+<div class="flex items-start gap-space-sm">
+<span class="font-label-md text-label-md w-6 h-6 rounded-full bg-surface-container-highest text-on-surface flex items-center justify-center flex-shrink-0 font-bold">2</span>
+<p class="font-body-md text-body-md leading-relaxed">
+                He must have the qualifications required to be appointed a Judge of the Supreme Court.
+                <span class="block text-on-surface-variant font-body-sm text-body-sm mt-0.5 italic">உச்ச நீதிமன்ற நீதிபதியாக நியமிக்கப்படுவதற்குத் தேவையான தகுதிகளை இவர் கொண்டிருக்க வேண்டும்.</span>
+</p>
+</div>
+<div class="flex items-start gap-space-sm">
+<span class="font-label-md text-label-md w-6 h-6 rounded-full bg-surface-container-highest text-on-surface flex items-center justify-center flex-shrink-0 font-bold">3</span>
+<p class="font-body-md text-body-md leading-relaxed">
+                In the performance of his official duties, he has the right of audience in all courts in the territory of India.
+                <span class="block text-on-surface-variant font-body-sm text-body-sm mt-0.5 italic">தனது அதிகாரப்பூர்வ கடமைகளை நிறைவேற்றுவதில், இந்திய எல்லைக்குள் உள்ள அனைத்து நீதிமன்றங்களிலும் முன்னிலையாகும் உரிமை கொண்டவர்.</span>
+</p>
+</div>
+<div class="flex items-start gap-space-sm">
+<span class="font-label-md text-label-md w-6 h-6 rounded-full bg-surface-container-highest text-on-surface flex items-center justify-center flex-shrink-0 font-bold">4</span>
+<p class="font-body-md text-body-md leading-relaxed">
+                He has the right to vote when participating in proceedings of Parliament.
+                <span class="block text-on-surface-variant font-body-sm text-body-sm mt-0.5 italic">நாடாளுமன்ற நடவடிக்கைகளில் பங்கேற்கும் போது இவருக்கு வாக்களிக்கும் உரிமை உண்டு.</span>
+</p>
+</div>
+</div>
+<p class="font-body-md text-body-md font-semibold text-on-surface pt-space-xs">
+            Which of the statements given above are correct? / <span class="font-normal italic text-on-surface-variant">மேற்கண்ட கூற்றுகளில் எவை சரியானவை?</span>
+</p>
+</div>
+<!-- OMR Standard 5-Option Radio Selector -->
+<fieldset class="flex flex-col gap-space-sm pt-space-xs" id="omrOptionsGroup">
+<legend class="sr-only">Choose correct answer</legend>
+<!-- Option A -->
+<label class="group relative flex items-center justify-between p-space-md rounded-xl bg-surface-container-lowest hover:bg-surface-container-low cursor-pointer transition-all shadow-sm">
+<div class="flex items-center gap-space-md">
+<input class="sr-only peer" name="omrQuestion42" type="radio" value="A"/>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest group-hover:bg-primary-fixed text-on-surface font-headline-sm text-headline-sm font-bold flex items-center justify-center peer-checked:bg-primary peer-checked:text-on-primary transition-all">
+                A
+              </div>
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg text-on-surface font-semibold peer-checked:text-primary">1 and 2 only</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">1 மற்றும் 2 மட்டும்</span>
+</div>
+</div>
+<div class="w-6 h-6 rounded-full bg-surface-container-highest flex items-center justify-center peer-checked:bg-primary">
+<span class="w-2.5 h-2.5 rounded-full bg-surface-container-lowest"></span>
+</div>
+</label>
+<!-- Option B (Selected Radio State) -->
+<label class="group relative flex items-center justify-between p-space-md rounded-xl bg-secondary-container/40 cursor-pointer shadow-sm">
+<div class="flex items-center gap-space-md">
+<input checked="" class="sr-only peer" name="omrQuestion42" type="radio" value="B"/>
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary font-headline-sm text-headline-sm font-bold flex items-center justify-center shadow-sm">
+                B
+              </div>
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg text-primary font-bold">1, 2 and 3 only</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">1, 2 மற்றும் 3 மட்டும்</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm text-primary font-bold px-space-xs py-0.5 rounded bg-surface-container-lowest shadow-sm">Bubble Filled</span>
+<div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center">
+<span class="w-2.5 h-2.5 rounded-full bg-on-primary"></span>
+</div>
+</div>
+</label>
+<!-- Option C -->
+<label class="group relative flex items-center justify-between p-space-md rounded-xl bg-surface-container-lowest hover:bg-surface-container-low cursor-pointer transition-all shadow-sm">
+<div class="flex items-center gap-space-md">
+<input class="sr-only peer" name="omrQuestion42" type="radio" value="C"/>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest group-hover:bg-primary-fixed text-on-surface font-headline-sm text-headline-sm font-bold flex items-center justify-center peer-checked:bg-primary peer-checked:text-on-primary transition-all">
+                C
+              </div>
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg text-on-surface font-semibold">1, 3 and 4 only</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">1, 3 மற்றும் 4 மட்டும்</span>
+</div>
+</div>
+<div class="w-6 h-6 rounded-full bg-surface-container-highest flex items-center justify-center peer-checked:bg-primary">
+<span class="w-2.5 h-2.5 rounded-full bg-surface-container-lowest"></span>
+</div>
+</label>
+<!-- Option D -->
+<label class="group relative flex items-center justify-between p-space-md rounded-xl bg-surface-container-lowest hover:bg-surface-container-low cursor-pointer transition-all shadow-sm">
+<div class="flex items-center gap-space-md">
+<input class="sr-only peer" name="omrQuestion42" type="radio" value="D"/>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest group-hover:bg-primary-fixed text-on-surface font-headline-sm text-headline-sm font-bold flex items-center justify-center peer-checked:bg-primary peer-checked:text-on-primary transition-all">
+                D
+              </div>
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg text-on-surface font-semibold">1, 2, 3 and 4</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">1, 2, 3 மற்றும் 4</span>
+</div>
+</div>
+<div class="w-6 h-6 rounded-full bg-surface-container-highest flex items-center justify-center peer-checked:bg-primary">
+<span class="w-2.5 h-2.5 rounded-full bg-surface-container-lowest"></span>
+</div>
+</label>
+<!-- Option E (TNPSC Mandatory 'Answer Not Known') -->
+<label class="group relative flex items-center justify-between p-space-md rounded-xl bg-surface-container hover:bg-surface-container-high cursor-pointer transition-all shadow-sm">
+<div class="flex items-center gap-space-md">
+<input class="sr-only peer" name="omrQuestion42" type="radio" value="E"/>
+<div class="w-8 h-8 rounded-full bg-outline-variant group-hover:bg-outline text-on-surface font-headline-sm text-headline-sm font-bold flex items-center justify-center peer-checked:bg-on-surface peer-checked:text-inverse-on-surface transition-all">
+                E
+              </div>
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg text-on-surface font-semibold">Answer not known</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">விடை தெரியவில்லை (TNPSC Mandatory OMR Clause)</span>
+</div>
+</div>
+<div class="w-6 h-6 rounded-full bg-surface-container-highest flex items-center justify-center peer-checked:bg-on-surface">
+<span class="w-2.5 h-2.5 rounded-full bg-surface-container-lowest"></span>
+</div>
+</label>
+</fieldset>
+<!-- Context & Question Metadata Callout Bar -->
+<div class="mt-space-sm bg-surface-container-low p-space-md rounded-lg flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-base text-primary">history_edu</span>
+<span class="font-label-md text-label-md text-on-surface">PYQ Tag: TNPSC Group 1 Prelims (2022) • Q.78</span>
+</div>
+<div class="flex items-center gap-space-xs text-outline font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-sm">menu_book</span>
+<span>Samacheer 12th Polity • Chapter 5</span>
+</div>
+</div>
+</div>
+<!-- BOTTOM ACTION BAR -->
+<footer class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-wrap items-center justify-between gap-space-md">
+<button class="flex items-center gap-space-xs bg-surface-container-low hover:bg-surface-container text-on-surface px-space-lg py-space-sm rounded-lg font-label-lg text-label-lg transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-base">arrow_back</span>
+<span>Previous Question</span>
+</button>
+<div class="flex items-center gap-space-sm flex-wrap ml-auto">
+<button class="flex items-center gap-space-xs bg-tertiary-fixed text-on-tertiary-fixed hover:bg-tertiary-fixed-dim px-space-lg py-space-sm rounded-lg font-label-lg text-label-lg font-semibold transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-base">bookmark_add</span>
+<span>Save &amp; Mark for Review</span>
+</button>
+<button class="flex items-center gap-space-xs bg-primary hover:bg-surface-tint text-on-primary px-space-xl py-space-sm rounded-lg font-headline-sm text-headline-sm font-bold shadow-md transition-all hover:scale-[1.01]" type="button">
+<span>Save &amp; Next</span>
+<span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+</div>
+</footer>
+<!-- High-stakes Notice Card -->
+<div class="bg-surface-container p-space-md rounded-xl flex items-center gap-space-md text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-xl flex-shrink-0">gavel</span>
+<p class="font-body-sm text-body-sm leading-relaxed">
+<strong class="text-on-surface">TNPSC Exam Rule 14(b):</strong> Candidates must shade Option (E) if the answer is completely unknown. Blank bubbles carry penalty evaluation checks. Answers saved automatically every 10 seconds to ContentShield Cloud.
+        </p>
+</div>
+</main>
+<!-- RIGHT: STICKY OMR QUESTION PALETTE RAIL (340px width) -->
+<aside class="w-full lg:w-[340px] flex-shrink-0 flex flex-col gap-space-md">
+<!-- Exam Summary Progress Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">Candidate Telemetry</span>
+<span class="font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed px-space-xs py-0.5 rounded font-bold">Live Session</span>
+</div>
+<!-- Metrics Bento row -->
+<div class="grid grid-cols-2 gap-space-xs text-center pt-space-xs">
+<div class="bg-surface-container-low p-space-xs rounded-lg">
+<span class="block font-headline-md text-headline-md font-bold text-primary">38 / 200</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Answered</span>
+</div>
+<div class="bg-surface-container-low p-space-xs rounded-lg">
+<span class="block font-headline-md text-headline-md font-bold text-tertiary">164</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Minutes Left</span>
+</div>
+</div>
+<!-- Overall Progress bar -->
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden mt-space-xs">
+<div class="bg-primary h-full rounded-full transition-all duration-500" style="width: 19%;"></div>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-outline">
+<span>Completion: 19.0%</span>
+<span>Target Cutoff: 142/200</span>
+</div>
+</div>
+<!-- Palette Box -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">OMR Question Matrix</h2>
+<span class="font-label-sm text-label-sm text-outline-variant font-semibold">200 Questions</span>
+</div>
+<!-- Legend -->
+<div class="grid grid-cols-2 gap-x-space-md gap-y-space-xs text-on-surface bg-surface-container-low p-space-sm rounded-lg font-label-sm text-label-sm">
+<div class="flex items-center gap-space-xs">
+<span class="w-3.5 h-3.5 rounded-full bg-primary-container flex-shrink-0"></span>
+<span>Answered (<strong class="text-primary">38</strong>)</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="w-3.5 h-3.5 rounded-full bg-error flex-shrink-0"></span>
+<span>Not Answered (<strong class="text-error">4</strong>)</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="w-3.5 h-3.5 rounded-full bg-tertiary-fixed-dim flex-shrink-0"></span>
+<span>Marked Review (<strong class="text-tertiary">6</strong>)</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="w-3.5 h-3.5 rounded-full bg-surface-container-highest flex-shrink-0"></span>
+<span>Not Visited (<strong class="text-outline">152</strong>)</span>
+</div>
+</div>
+<!-- Filter Subject Tabs -->
+<div class="flex items-center gap-space-xs overflow-x-auto pb-space-xs scrollbar-none">
+<button class="font-label-sm text-label-sm px-space-sm py-1 bg-primary text-on-primary rounded font-bold whitespace-nowrap" type="button">All (200)</button>
+<button class="font-label-sm text-label-sm px-space-sm py-1 bg-surface-container hover:bg-surface-container-high text-on-surface-variant rounded whitespace-nowrap" type="button">Polity (30)</button>
+<button class="font-label-sm text-label-sm px-space-sm py-1 bg-surface-container hover:bg-surface-container-high text-on-surface-variant rounded whitespace-nowrap" type="button">Maths (25)</button>
+<button class="font-label-sm text-label-sm px-space-sm py-1 bg-surface-container hover:bg-surface-container-high text-on-surface-variant rounded whitespace-nowrap" type="button">Science (25)</button>
+<button class="font-label-sm text-label-sm px-space-sm py-1 bg-surface-container hover:bg-surface-container-high text-on-surface-variant rounded whitespace-nowrap" type="button">History (30)</button>
+</div>
+<!-- 200 Questions OMR Matrix (10 columns grid scrollable window) -->
+<div class="max-h-[380px] overflow-y-auto pr-space-xs scrollbar-none">
+<div class="grid grid-cols-10 gap-1.5 p-space-xs bg-surface-container-low rounded-lg" id="omrGridContainer">
+<!-- Questions 1 to 38: Answered (Green: bg-primary text-on-primary) -->
+<!-- Render sample 1..41 -->
+<!-- Q1 to Q15 -->
+<button class="w-7 h-7 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center hover:opacity-90 transition-transform" type="button">1</button>
+<button class="w-7 h-7 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center hover:opacity-90" type="button">2</button>
+<button class="w-7 h-7 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center hover:opacity-90" type="button">3</button>
+<button class="w-7 h-7 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center hover:opacity-90" type="button">4</button>
+<button class="w-7 h-7 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center hover:opacity-90" type="button">5</button>
+<button class="w-7 h-7 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center hover:opacity-90" type="button">6</button>
+<button class="w-7 h-7 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center hover:opacity-90" type="button">7</button>
+<button class="w-7 h-7 rounded-full bg-tertiary-fixed-dim text-on-tertiary-fixed text-[11px] font-bold flex items-center justify-center hover:opacity-90" type="button">8</button>
+<button class="w-7 h-7 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center hover:opacity-90" type="button">9</button>
+<button class="w-7 h-7 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center hover:opacity-90" type="button">10</button>
+<button class="w-7 h-7 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center hover:opacity-90" type="button">11</button>
+<button class="w-7 h-7 rounded-full bg-error text-on-error text-[11px] font-bold flex items-center justify-center hover:opacity-90" type="button">12</button>
+<button class="w-7 h-7 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center hover:opacity-90" type="button">13</button>
+<button class="w-7 h-7 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center hover:opacity-90" type="button">14</button>
+<button class="w-7 h-7 rounded-full bg-tertiary-fixed-dim text-on-tertiary-fixed text-[11px] font-bold flex items-center justify-center hover:opacity-90" type="button">15</button>
+<button class="w-7 h-7 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center hover:opacity-90" type="button">16</button>
+<button class="w-7 h-7 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center hover:opacity-90" type="button">17</button>
+<button class="w-7 h-7 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center hover:opacity-90" type="button">18</button>
+<button class="w-7 h-7 rounded-full bg-error text-on-error text-[11px] font-bold flex items-center justify-center hover:opacity-90" type="button">19</button>
+<button class="w-7 h-7 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center hover:opacity-90" type="button">20</button>
+<button class="w-7 h-7 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center hover:opacity-90" type="button">21</button>
+<button class="w-7 h-7 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center hover:opacity-90" type="button">22</button>
+<button class="w-7 h-7 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center hover:opacity-90" type="button">23</button>
+<button class="w-7 h-7 rounded-full bg-tertiary-fixed-dim text-on-tertiary-fixed text-[11px] font-bold flex items-center justify-center hover:opacity-90" type="button">24</button>
+<button class="w-7 h-7 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center hover:opacity-90" type="button">25</button>
+<button class="w-7 h-7 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center hover:opacity-90" type="button">26</button>
+<button class="w-7 h-7 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center hover:opacity-90" type="button">27</button>
+<button class="w-7 h-7 rounded-full bg-error text-on-error text-[11px] font-bold flex items-center justify-center hover:opacity-90" type="button">28</button>
+<button class="w-7 h-7 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center hover:opacity-90" type="button">29</button>
+<button class="w-7 h-7 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center hover:opacity-90" type="button">30</button>
+<button class="w-7 h-7 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center hover:opacity-90" type="button">31</button>
+<button class="w-7 h-7 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center hover:opacity-90" type="button">32</button>
+<button class="w-7 h-7 rounded-full bg-tertiary-fixed-dim text-on-tertiary-fixed text-[11px] font-bold flex items-center justify-center hover:opacity-90" type="button">33</button>
+<button class="w-7 h-7 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center hover:opacity-90" type="button">34</button>
+<button class="w-7 h-7 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center hover:opacity-90" type="button">35</button>
+<button class="w-7 h-7 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center hover:opacity-90" type="button">36</button>
+<button class="w-7 h-7 rounded-full bg-tertiary-fixed-dim text-on-tertiary-fixed text-[11px] font-bold flex items-center justify-center hover:opacity-90" type="button">37</button>
+<button class="w-7 h-7 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center hover:opacity-90" type="button">38</button>
+<button class="w-7 h-7 rounded-full bg-error text-on-error text-[11px] font-bold flex items-center justify-center hover:opacity-90" type="button">39</button>
+<button class="w-7 h-7 rounded-full bg-tertiary-fixed-dim text-on-tertiary-fixed text-[11px] font-bold flex items-center justify-center hover:opacity-90" type="button">40</button>
+<!-- Q41: Answered -->
+<button class="w-7 h-7 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center hover:opacity-90" type="button">41</button>
+<!-- Q42: CURRENT QUESTION (Highlighted active ring) -->
+<button class="w-7 h-7 rounded-full bg-surface-container-lowest text-primary text-[11px] font-bold flex items-center justify-center shadow-md scale-110" type="button">42</button>
+<!-- Q43 to Q60: Not Visited (Gray) -->
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center hover:bg-surface-variant" type="button">43</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center hover:bg-surface-variant" type="button">44</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center hover:bg-surface-variant" type="button">45</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center hover:bg-surface-variant" type="button">46</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center hover:bg-surface-variant" type="button">47</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center hover:bg-surface-variant" type="button">48</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center hover:bg-surface-variant" type="button">49</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center hover:bg-surface-variant" type="button">50</button>
+<!-- Row 6: 51 - 60 -->
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center" type="button">51</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center" type="button">52</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center" type="button">53</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center" type="button">54</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center" type="button">55</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center" type="button">56</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center" type="button">57</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center" type="button">58</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center" type="button">59</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center" type="button">60</button>
+<!-- Row 7: 61 - 70 -->
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center" type="button">61</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center" type="button">62</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center" type="button">63</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center" type="button">64</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center" type="button">65</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center" type="button">66</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center" type="button">67</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center" type="button">68</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center" type="button">69</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center" type="button">70</button>
+<!-- Condensed visual indicator for questions 71..200 with jump picker -->
+<div class="col-span-10 py-space-xs flex items-center justify-center gap-space-xs bg-surface-container-highest/60 rounded text-center">
+<span class="font-label-sm text-label-sm text-outline">Q.71 to Q.200 (130 Unvisited Items)</span>
+</div>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center" type="button">71</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center" type="button">72</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center" type="button">73</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center" type="button">74</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center" type="button">75</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center" type="button">76</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center" type="button">77</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center" type="button">78</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center" type="button">79</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center" type="button">80</button>
+<!-- Ellipsis jump bar to Question 200 -->
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center" type="button">191</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center" type="button">192</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center" type="button">193</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center" type="button">194</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center" type="button">195</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center" type="button">196</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center" type="button">197</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center" type="button">198</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center" type="button">199</button>
+<button class="w-7 h-7 rounded-full bg-surface-container-highest text-on-surface-variant text-[11px] font-medium flex items-center justify-center font-bold" type="button">200</button>
+</div>
+</div>
+<!-- Jump to Question Direct Form -->
+<div class="flex items-center gap-space-xs pt-space-xs">
+<input class="w-full bg-surface-container-low px-space-md py-1.5 rounded-lg text-on-surface font-label-md text-label-md placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest" max="200" min="1" placeholder="Go to Q#" type="number"/>
+<button class="bg-secondary text-on-secondary px-space-md py-1.5 rounded-lg font-label-md text-label-md font-bold hover:bg-on-secondary-fixed-variant transition-colors" type="button">
+            Jump
+          </button>
+</div>
+</div>
+<!-- Quick Instruction Reference Box -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md text-on-surface font-bold flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-base text-primary">info</span>
+          Official TNPSC OMR Rule
+        </span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+          Article 88 allows the Attorney General right to speak in both Houses of Parliament, but <strong>WITHOUT the right to vote</strong>. Keep this critical elimination trap in mind!
+        </p>
+</div>
+</aside>
+</div>
+<!-- Interactive Simulator Script: Countdown, Radio toggle & Palette highlight -->
+<script>
+    (function initMockSimulator() {
+      // Countdown Timer Logic
+      let totalSeconds = (2 * 3600) + (44 * 60) + 18;
+      const timerDisplay = document.getElementById('liveTimerDisplay');
+      
+      const interval = setInterval(function() {
+        if (totalSeconds <= 0) {
+          clearInterval(interval);
+          if (timerDisplay) timerDisplay.textContent = '00:00:00';
+          return;
+        }
+        totalSeconds--;
+        const hours = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+        const minutes = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+        const seconds = String(totalSeconds % 60).padStart(2, '0');
+        if (timerDisplay) {
+          timerDisplay.textContent = hours + ':' + minutes + ':' + seconds;
+        }
+      }, 1000);
+
+      // Clear response handler
+      const clearBtn = document.getElementById('clearChoiceBtn');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', function() {
+          const checkedRadio = document.querySelector('input[name="omrQuestion42"]:checked');
+          if (checkedRadio) {
+            checkedRadio.checked = false;
+          }
+        });
+      }
+    })();
+  </script>
+</div></main><footer class="w-full bg-surface-container-lowest py-space-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="w-full px-gutter flex flex-col md:flex-row items-center justify-between gap-space-sm text-center md:text-left"><p class="font-body-sm text-body-sm text-on-surface-variant">1% Aspirants • Built for the top 1% TNPSC rank holders • Ultra-fast 4G optimized • ContentShield Protected</p><div class="flex items-center gap-space-md font-label-sm text-label-sm text-outline"><span class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-sm text-primary">verified_user</span>Samacheer 6-12th Mapped</span><span>TNPSC Group 1, 2, 4</span></div></div></footer></div></body></html>

@@ -1,0 +1,330 @@
+{
+  "polity-preamble": {
+    "en": {
+      "pillar_1_approach_md": "### Exam Weightage & Approach\nThe Preamble to the Constitution is a high-yield core topic for both TNPSC Group Services (Group 1, 2, 4) and Civil Services Preliminary examinations. On average, 1 to 2 direct or analytical questions appear annually in TNPSC Polity sections.\n\n### High-Yield Focal Areas\n1. **Source & Inspiration**: Based on Jawaharlal Nehru's 'Objective Resolution' introduced on December 13, 1946, and adopted by the Constituent Assembly on January 22, 1947.\n2. **Key Terminologies**: Sovereign, Socialist, Secular, Democratic, and Republic (the sequence is heavily tested).\n3. **Amendments**: The 42nd Constitutional Amendment Act, 1976, which added three new words: Socialist, Secular, and Integrity.\n4. **Judicial Interpretations**: Landmark cases establishing whether the Preamble is an integral part of the Constitution (Berubari Union case, Kesavananda Bharati case, and LIC of India case).\n\n### Common Trap Pitfalls\n- *Trap*: Assuming the Preamble is justiciable or enforceable in courts of law.\n- *Reality*: The Preamble is neither a source of power to legislature nor a prohibition upon its powers; it is non-justiciable.\n- *Trap*: Confusing the enactment date (Nov 26, 1949) with the commencement date (Jan 26, 1950) mentioned in the Preamble.",
+      "pillar_2_notes_md": "### Preamble to the Constitution (അരசியலமைப்பின் முகப்புரை)\n\n#### Definition & Meaning\nThe term **'Preamble'** refers to the introduction or preface to the Constitution. It contains the ideals, objectives, and basic principles of the Constitution. Described as the **'Key to the Constitution'**, it highlights the soul and vision of the framers.\n\n#### Historical Background\n- **Objective Resolution**: Drafted and moved by Pandit Jawaharlal Nehru on December 13, 1946; unanimously adopted by the Constituent Assembly on January 22, 1947.\n- **Adoption Date**: November 26, 1949 (Constitution adopted); Commenced on January 26, 1950.\n\n#### Core Ideals of the Preamble\n1. **Sovereign**: India is internally supreme and externally free, owing no allegiance to any foreign power.\n2. **Socialist**: Democratic socialism aiming to end poverty, ignorance, disease, and inequality of opportunity (Added by 42nd Amendment, 1976).\n3. **Secular**: All religions in India receive equal respect, protection, and support from the state (Added by 42nd Amendment, 1976).\n4. **Democratic**: The government gets its authority from the will of the people expressed through universal adult franchise.\n5. **Republic**: The head of the state (President of India) is elected directly or indirectly for a fixed term, not hereditary.\n\n#### Objectives Enshrined\n- **Justice**: Social, Economic, and Political.\n- **Liberty**: Of thought, expression, belief, faith, and worship.\n- **Equality**: Of status and of opportunity.\n- **Fraternity**: Assuring the dignity of the individual and the unity and integrity of the Nation (Integrity added by 42nd Amendment, 1976).\n\n> **Do You Know? / தகவல் பேழை**\n> The Preamble has been amended only **once** so far—by the **42nd Constitutional Amendment Act of 1976**, which added three words: **Socialist, Secular, and Integrity**.",
+      "pillar_3_sources_json": [
+        {
+          "standard": "8th Standard / 11th Standard",
+          "subject": "Civics / Polity",
+          "unit_title": "Indian Constitution / Salient Features of Indian Constitution",
+          "page_numbers": "240 - 246",
+          "curated_reference": "Samacheer Kalvi New Textbook - Civics Unit 1, highlighting Preamble definition, historical context, and adoption timeline."
+        }
+      ],
+      "pillar_4_essential_concepts_md": "### Essential Concepts & Landmark Cases\n\n#### 1. Constitutional Amendments\n- **42nd Amendment Act, 1976**: The only amendment made to the Preamble to date. Inserted the words *Socialist*, *Secular*, and *Integrity*.\n\n#### 2. Landmark Supreme Court Cases\n- **Berubari Union Case (1960)**:\n  - The Supreme Court held that the Preamble is **not a part** of the Constitution.\n- **Kesavananda Bharati Case (1973)**:\n  - The Supreme Court rejected the earlier opinion and held that the Preamble **is an integral part** of the Constitution. It can be amended under Article 368, provided the 'Basic Structure' is not destroyed.\n- **LIC of India Case (1995)**:\n  - The Supreme Court reaffirmed that the Preamble is an integral part of the Constitution.\n\n#### 3. Mathematical Representation of Key Dates\n$$\\text{Adoption Date} = \\text{26 November 1949}$$\n$$\\text{Enforcement Date} = \\text{26 January 1950}$$",
+      "book_back_questions": [
+        {
+          "question": "When was the Indian Constitution finally adopted by the Constituent Assembly?",
+          "options": {
+            "A": "August 15, 1947",
+            "B": "November 26, 1949",
+            "C": "January 26, 1950",
+            "D": "December 9, 1946",
+            "E": "None of the above"
+          },
+          "correct_answer": "B",
+          "level": 2,
+          "tag": "Concept Check"
+        },
+        {
+          "question": "Which amendment act introduced the words 'Socialist', 'Secular', and 'Integrity' into the Preamble?",
+          "options": {
+            "A": "44th Amendment Act, 1978",
+            "B": "42nd Amendment Act, 1976",
+            "C": "73rd Amendment Act, 1992",
+            "D": "103rd Amendment Act, 2019",
+            "E": "None of the above"
+          },
+          "correct_answer": "B",
+          "level": 2,
+          "tag": "Concept Check"
+        },
+        {
+          "question": "What does the term 'Republic' signify in the Indian Preamble?",
+          "options": {
+            "A": "Head of the state is hereditary",
+            "B": "Head of the state is elected by the people directly or indirectly",
+            "C": "Country is free from external control",
+            "D": "All citizens are treated equal before law",
+            "E": "None of the above"
+          },
+          "correct_answer": "B",
+          "level": 2,
+          "tag": "Concept Check"
+        }
+      ]
+    },
+    "ta": {
+      "pillar_1_approach_md": "### தேர்வு அணுகுமுறை மற்றும் முக்கியத்துவம்\nஇந்திய அரசியலமைப்பின் முகப்புரை (Preamble) என்பது டி.என்.பி.எஸ்.சி (TNPSC Group 1, 2, 4) மற்றும் குடிமைப் பணி தேர்வுகளில் மிக முக்கியமான பகுதியாகும். ஒவ்வொரு ஆண்டும் அரசியலமைப்புப் பிரிவிலிருந்து நேரடி அல்லது பகுப்பாய்வு சார்ந்த கேள்விகள் கேட்கப்படுகின்றன.\n\n### அதிக முக்கியத்துவம் வாய்ந்த பகுதிகள்\n1. **மூலக் கருத்து**: டிசம்பர் 13, 1946 அன்று ஜவஹர்லால் நேருவால் தாக்கல் செய்யப்பட்டு, ஜனவரி 22, 1947 அன்று அரசியலமைப்பு நிர்ணய சபையால் ஏற்றுக்கொள்ளப்பட்ட 'குறிக்கோள் தீர்மானம்' (Objective Resolution).\n2. **முக்கிய வார்த்தைகள்**: இறையாண்மை, சமதர்மம், மதச்சார்பின்மை, ஜனநாயகம், குடியரசு (இதன் சரியான வரிசை முறை முக்கியமானது).\n3. **திருத்தங்கள்**: 1976 ஆம் ஆண்டின் 42 வது அரசியலமைப்பு திருத்தச் சட்டம், இதன் மூலம் மூன்று புதிய சொற்கள் சேர்க்கப்பட்டன (சமதர்மம், மதச்சார்பின்மை, ஒருமைப்பாடு).\n4. **நீதிமன்ற தீர்ப்புகள்**: முகப்புரை அரசியலமைப்பின் ஒரு பகுதியா இல்லையா என்பது குறித்த முக்கிய வழக்குகள் (பெருபாரி வழக்கு, கேசவானந்த பாரதி வழக்கு, எல்.ஐ.சி வழக்கு).\n\n### பொதுவான தவறுகள் மற்றும் எச்சரிக்கைகள்\n- *தவறான கருத்து*: முகப்புரையை நீதிமன்றத்தில் வழக்கு தொடுத்து நிலைநாட்ட முடியும் (Justiciable).\n- *உண்மை நிலை*: முகப்புரை நீதிமன்றத்தால் சட்டப்பூர்வமாக நடைமுறைப்படுத்த முடியாதது (Non-justiciable).\n- *தவறான கருத்து*: முகப்புரையில் குறிப்பிடப்பட்டுள்ள ஏற்றுக்கொள்ளப்பட்ட நாள் (நவம்பர் 26, 1949) மற்றும் நடைமுறைக்கு வந்த நாள் (ஜனவரி 26, 1950) இரண்டும் ஒன்று.",
+      "pillar_2_notes_md": "### அரசியலமைப்பின் முகப்புரை (Preamble)\n\n#### வரையறை மற்றும் பொருள்\n**'முகப்புரை'** என்பது அரசியலமைப்பின் அறிமுகம் அல்லது முகவுரை ஆகும். இது அரசியலமைப்பின் இலட்சியங்கள், நோக்கங்கள் மற்றும் அடிப்படைக் கொள்கைகளைக் கொண்டுள்ளது. இது அரசியலமைப்பின் **'திறவுகோல்'** என்று வர்ணிக்கப்படுகிறது.\n\n#### வரலாற்றுப் பின்னணி\n- **குறிக்கோள் தீர்மானம்**: பண்டித ஜவஹர்லால் நேருவால் டிசம்பர் 13, 1946 அன்று அறிமுகப்படுத்தப்பட்டு, ஜனவரி 22, 1947 அன்று அரசியலமைப்பு நிர்ணய சபையால் ஏற்றுக்கொள்ளப்பட்டது.\n- **ஏற்றுக்கொள்ளப்பட்ட நாள்**: நவம்பர் 26, 1949; நடைமுறைக்கு வந்த நாள்: ஜனவரி 26, 1950.\n\n#### முகப்புரையின் முக்கியக் கொள்கைகள்\n1. **இறையாண்மை (Sovereign)**: இந்தியா உள்நாட்டில் உயர்ந்த அதிகாரமிக்கதாகவும், வெளிநாடுகளின் கட்டுப்பாட்டிலிருந்து முழு விடுதலையுடன் விளங்குவதைக் குறிக்கிறது.\n2. **சமதர்மம் (Socialist)**: வறுமை, அறியாமை மற்றும் சமத்துவமின்மையை போக்குவதை நோக்கமாகக் கொண்டது (42-வது திருத்தச் சட்டம், 1976-ன் மூலம் சேர்க்கப்பட்டது).\n3. **மதச்சார்பின்மை (Secular)**: அனைத்து மதங்களுக்கும் சமமான மரியாதை மற்றும் பாதுகாப்பு அளித்தல் (42-வது திருத்தச் சட்டம், 1976-ன் மூலம் சேர்க்கப்பட்டது).\n4. **ஜனநாயகம் (Democratic)**: மக்களால் தேர்ந்தெடுக்கப்பட்ட அரசாங்கம்.\n5. **குடியரசு (Republic)**: நாட்டின் தலைவர் (இந்தியக் குடியரசுத் தலைவர்) மக்களால் நேரடியாகவோ அல்லது மறைமுகமாகவோ குறிப்பிட்ட காலத்திற்கு தேர்ந்தெடுக்கப்படுகிறார்.\n\n#### உறுதி செய்யப்பட்டுள்ள நோக்கங்கள்\n- **நீதி**: சமூக, பொருளாதார மற்றும் அரசியல் நீதி.\n- **சுதந்திரம்**: சிந்தனை, வெளிப்பாடு, நம்பிக்கை மற்றும் வழிபாட்டு சுதந்திரம்.\n- **சமத்துவம்**: அந்தஸ்து மற்றும் வாய்ப்புகளில் சமத்துவம்.\n- **சகோதரத்துவம்**: தனிமனிதனின் மாண்பு மற்றும் நாட்டின் ஒற்றுமை மற்றும் ஒருமைப்பாட்டை உறுதி செய்தல்.\n\n> **தகவல் பேழை / Do You Know?**\n> முகப்புரை இதுவரை ** ஒரே ஒரு முறை** மட்டுமே திருத்தப்பட்டுள்ளது—**1976 ஆம் ஆண்டின் 42-வது அரசியலமைப்புத் திருத்தச் சட்டம்** மூலம் **சமதர்மம், மதச்சார்பின்மை மற்றும் ஒருமைப்பாடு** ஆகிய மூன்று சொற்கள் சேர்க்கப்பட்டன.",
+      "pillar_3_sources_json": [
+        {
+          "standard": "8 ஆம் வகுப்பு / 11 ஆம் வகுப்பு",
+          "subject": "குடிமையியல் / அரசியல் அறிவியல்",
+          "unit_title": "இந்திய அரசியலமைப்பு / அரசியலமைப்பின் சிறப்பியல்புகள்",
+          "page_numbers": "240 - 246",
+          "curated_reference": "சமச்சீர் கல்வி புதிய புத்தகம் - குடிமையியல் அலகு 1, முகப்புரை வரையறை, வரலாற்று பின்னணி மற்றும் ஏற்றுக்கொள்ளப்பட்ட காலக்கோடு."
+        }
+      ],
+      "pillar_4_essential_concepts_md": "### முக்கியக் கருத்துகள் மற்றும் உச்ச நீதிமன்ற வழக்குகள்\n\n#### 1. அரசியலமைப்புத் திருத்தம்\n- **42-வது திருத்தச் சட்டம், 1976**: முகப்புரையில் திருத்தம் செய்யப்பட்ட ஒரே சட்டம். இதன் மூலம் *சமதர்மம் (Socialist)*, *மதச்சார்பின்மை (Secular)* மற்றும் *ஒருமைப்பாடு (Integrity)* ஆகிய சொற்கள் சேர்க்கப்பட்டன.\n\n#### 2. வரலாற்றுச் சிறப்புமிக்க உச்ச நீதிமன்ற வழக்குகள்\n- **பெருபாரி யூனியன் வழக்கு (1960)**:\n  - முகப்புரை என்பது அரசியலமைப்பின் ஒரு பகுதி **அல்ல** என்று உச்ச நீதிமன்றம் தீர்ப்பளித்தது.\n- **கேசவானந்த பாரதி வழக்கு (1973)**:\n  - முந்தைய தீர்ப்பை மாற்றி அமைத்து, முகப்புரை என்பது அரசியலமைப்பின் **ஒரு அங்கம்** என்று உச்ச நீதிமன்றம் தீர்ப்பளித்தது. அரசியலமைப்பின் 'அடிப்படைக் கட்டமைப்பு' (Basic Structure) பாதிக்கப்படாமல் இருக்க Article 368-ன் கீழ் முகப்புரையை திருத்தலாம்.\n- **எல்.ஐ.சி ஆஃப் இந்தியா வழக்கு (1995)**:\n  - முகப்புரை அரசியலமைப்பின் ஒருங்கிணைந்த பகுதி என்பதை உச்ச நீதிமன்றம் மீண்டும் உறுதிப்படுத்தியது.\n\n#### 3. முக்கிய தேதிகளின் கணித வெளிப்பாடு\n$$\\text{ஏற்றுக்கொள்ளப்பட்ட நாள்} = \\text{நவம்பர் 26, 1949}$$\n$$\\text{நடைமுறைப்படுத்தப்பட்ட நாள்} = \\text{ஜனவரி 26, 1950}$$\n$$\\text{திருத்தப்பட்ட ஆண்டு} = \\text{1976 (42-வது திருத்தம்)}$$",
+      "book_back_questions": [
+        {
+          "question": "இந்திய அரசியலமைப்பு நிர்ணய சபையால் எப்போது அதிகாரப்பூர்வமாக ஏற்றுக்கொள்ளப்பட்டது?",
+          "options": {
+            "A": "ஆகஸ்ட் 15, 1947",
+            "B": "நவம்பர் 26, 1949",
+            "C": "ஜனவரி 26, 1950",
+            "D": "டிசம்பர் 9, 1946",
+            "E": "மேற்கண்ட எதுவும் இல்லை"
+          },
+          "correct_answer": "B",
+          "level": 2,
+          "tag": "Concept Check"
+        },
+        {
+          "question": "முகப்புரையில் 'சமதர்மம்', 'மதச்சார்பின்மை', 'ஒருமைப்பாடு' ஆகிய சொற்கள் எந்த திருத்தத்தின் மூலம் சேர்க்கப்பட்டன?",
+          "options": {
+            "A": "44-வது திருத்தச் சட்டம், 1978",
+            "B": "42-வது திருத்தச் சட்டம், 1976",
+            "C": "73-வது திருத்தச் சட்டம், 1992",
+            "D": "103-வது திருத்தச் சட்டம், 2019",
+            "E": "மேற்கண்ட எதுவும் இல்லை"
+          },
+          "correct_answer": "B",
+          "level": 2,
+          "tag": "Concept Check"
+        },
+        {
+          "question": "இந்திய முகப்புரையில் உள்ள 'குடியரசு' (Republic) என்ற வார்த்தை எதைக் குறிக்கிறது?",
+          "options": {
+            "A": "நாட்டின் தலைவர் பரம்பரை முறைப்படி தேர்ந்தெடுக்கப்படுகிறார்",
+            "B": "நாட்டின் தலைவர் மக்களால் நேரடியாகவோ மறைமுகமாகவோ தேர்ந்தெடுக்கப்படுகிறார்",
+            "C": "நாடு வெளிநாட்டு கட்டுப்பாட்டிலிருந்து விடுபட்டது",
+            "D": "அனைத்து குடிமக்களும் சட்டத்தின் முன் சமம்",
+            "E": "மேற்கண்ட எதுவும் இல்லை"
+          },
+          "correct_answer": "B",
+          "level": 2,
+          "tag": "Concept Check"
+        }
+      ]
+    }
+  },
+  "aptitude-compound-interest": {
+    "en": {
+      "pillar_1_approach_md": "### Exam Weightage & Analysis\n- **TNPSC Group 1, 2, 4 Weightage:** Simple Interest and Compound Interest form the backbone of the Quantitative Aptitude section, accounting for 3 to 5 questions in every preliminary examination.\n- **High-Yield Focal Areas:** \n  1. Difference between Compound Interest and Simple Interest for 2 years ($CI - SI = P(R/100)^2$) and 3 years ($CI - SI = P(R/100)^2 \\cdot \\frac{300+R}{100}$). \n  2. Finding principal or rate when amount becomes $n$ times in a given period.\n  3. Population growth and depreciation models using compound interest formulas.\n- **Common Trap Pitfalls:** \n  - Confusing half-yearly or quarterly compounding where the rate must be halved/quartered and time doubled/quadrupled.\n  - Forgetting to add overhead expenses to cost price in related commercial math problems.",
+      "pillar_2_notes_md": "### Comprehensive Revision Notes\n\n#### 1. Simple Interest (SI)\nSimple interest is calculated uniformly on the original principal throughout the loan period.\n- **Formula:** $SI = \\frac{P \\times N \\times R}{100}$\n  - $P$ = Principal amount\n  - $N$ = Number of years\n  - $R$ = Rate of interest per annum\n- **Total Amount ($A$):** $A = P + SI$\n\n#### 2. Compound Interest (CI)\nIn compound interest, the interest accrued at the end of each specified period is added to the principal, and the amount becomes the principal for the next period.\n- **Amount Formula:** $A = P \\left(1 + \\frac{R}{100}\\right)^n$\n- **Compound Interest:** $CI = A - P$\n- **Half-Yearly Compounding:** Rate becomes $R/2$, Time becomes $2n$.\n- **Quarterly Compounding:** Rate becomes $R/4$, Time becomes $4n$.\n\n#### 3. Commercial Mathematics Link (Samacheer Insights)\n- **Marked Price & Discount:** Selling Price = Marked Price - Discount.\n- **Overhead Expenses:** Total Cost Price = Cost Price + Overhead Expenses.",
+      "pillar_3_sources_json": [
+        {
+          "standard": "8th Standard",
+          "term": "Term 1 / Term 3",
+          "unit_title": "Life Mathematics & Compound Interest",
+          "page_range": "127-135",
+          "description": "Samacheer Kalvi textbook chapters covering cost price, overhead expenses, simple interest, and compound interest basics."
+        }
+      ],
+      "pillar_4_essential_concepts_md": "### Essential Mathematical Formulas\n\n- **Simple Interest:**\n  $$SI = \\frac{P \\times N \\times R}{100}$|\n\n- **Compound Interest Amount:**\n  $$A = P \\left(1 + \\frac{R}{100}\\right)^n$$\n\n- **Difference between CI and SI for 2 Years:**\n  $$CI - SI = P \\left(\\frac{R}{100}\\right)^2$$\n\n- **Difference between CI and SI for 3 Years:**\n  $$CI - SI = P \\left(\\frac{R}{100}\\right)^2 \\left(\\frac{300 + R}{100}\\right)$$",
+      "book_back_questions": [
+        {
+          "level": "2: Concept Check",
+          "question": "Find the simple interest on ₹5000 at 10% per annum for 3 years.",
+          "options": {
+            "A": "₹1200",
+            "B": "₹1500",
+            "C": "₹1800",
+            "D": "₹2000",
+            "E": "Answer not known"
+          },
+          "correct_answer": "B"
+        },
+        {
+          "level": "2: Concept Check",
+          "question": "If the difference between CI and SI on a certain sum of money for 2 years at 5% per annum is ₹25, find the principal.",
+          "options": {
+            "A": "₹5000",
+            "B": "₹8000",
+            "C": "₹10000",
+            "D": "₹12000",
+            "E": "Answer not known"
+          },
+          "correct_answer": "C"
+        }
+      ]
+    },
+    "ta": {
+      "pillar_1_approach_md": "### தேர்வு அணுகுமுறை & பகுப்பாய்வு\n- **TNPSC குரூப் 1, 2, 4 தேர்வு எடை:** தனிவட்டி மற்றும் கூட்டுவட்டி தலைப்பு திறனறிதல் பகுதியில் மிக முக்கியமானதாகும். ஒவ்வொரு தேர்വிலும் இ<bos>2 முதல் 5 கேள்விகள் கேட்கப்படுகின்றன.\n- **அதிக முக்கியத்துவம் பெறும் பகுதிகள்:**\n  1. 2 ஆண்டுகள் மற்றும் 3 ஆண்டுகளுக்கு கூட்டுவட்டிக்கும் தனிவட்டிக்கும் உள்ள வித்தியாசம் ($CI - SI$).\n  2. ஒரு குறிப்பிட்ட தொகையானது குறிப்பிட்ட காலத்திற்குள் எத்தனை மடங்காகும் என்பதைக் கண்டறிதல்.\n  3. மக்கள் தொகை பெருக்கம் மற்றும் தேய்மான கணக்குகள்.\n- **தவிர்க்க வேண்டிய பொதுவான தவறுகள்:**\n  - அரை ஆண்டு மற்றும் காலாண்டு கூட்டுவட்டி கணக்கிடும்போது வட்டி விகிதத்தை பாதியாகவோ அல்லது கால்வாசியாகவோ மாற்றுவதை மறப்பது.",
+      "pillar_2_notes_md": "### விரிவான திருப்புதல் குறிப்புகள்\n\n#### 1. தனிவட்டி (Simple Interest)\nதனிவட்டி என்பது அசல் மீது நிர்ணயிக்கப்பட்ட காலத்திற்கு ஒரே சீராகக் கணக்கிடப்படும் வட்டியாகும்.\n- **சூத்திரம்:** $SI = \\frac{P \\times N \\times R}{100}$\n  - $P$ = அசல், $N$ = ஆண்டுகள், $R$ = வட்டி வீதம்\n- **மொத்தத் தொகை ($A$):** $A = P + SI$\n\n#### 2. கூட்டுவட்டி (Compound Interest)\nகூட்டுவட்டியில், ஒவ்வொரு குறிப்பிட்ட கால முடிவிலும் வட்டியானது அசலுடன் சேர்க்கப்பட்டு, அடுத்த ஆண்டுக்கு அதுவே புதிய அசலாக மாறுகிறது.\n- **தொகைக்கான சூத்திரம்:** $A = P \\left(1 + \\frac{R}{100}\\right)^n$\n- **கூட்டுவட்டி:** $CI = A - P$\n- **அரை ஆண்டுக்கு ஒருமுறை:** வட்டி விகிதம் $R/2$, காலம் $2n$.\n- **காலாண்டுக்கு ஒருமுறை:** வட்டி விகிதம் $R/4$, காலம் $4n$.",
+      "pillar_3_sources_json": [
+        {
+          "standard": "8 ஆம் வகுப்பு",
+          "term": "பருவம் 1 / பருவம் 3",
+          "unit_title": "வாழ்வியல் கணிதம் & கூட்டுவட்டி",
+          "page_range": "127-135",
+          "description": "சமச்சீர் கல்வி பாடப்புத்தகத்தில் உள்ள அடக்கவிலை, தனிவட்டி மற்றும் கூட்டுவட்டி தொடர்பான பகுதிகள்."
+        }
+      ],
+      "pillar_4_essential_concepts_md": "### முக்கியக் கணிதச் சூத்திரங்கள்\n\n- **தனிவட்டி:**\n  $$SI = \\frac{P \\times N \\times R}{100}$|\n\n- **கூட்டுவட்டித் தொகை:**\n  $$A = P \\left(1 + \\frac{R}{100}\\right)^n$$\n\n- **2 ஆண்டுகளுக்கான CI மற்றும் SI வித்தியாசம்:**\n  $$CI - SI = P \\left(\\frac{R}{100}\\right)^2$$\n\n- **3 ஆண்டுகளுக்கான CI மற்றும் SI வித்தியாசம்:**\n  $$CI - SI = P \\left(\\frac{R}{100}\\right)^2 \\left(\\frac{300 + R}{100}\\right)$$",
+      "book_back_questions": [
+        {
+          "level": "2: Concept Check",
+          "question": "₹5000 க்கு ஆண்டு வட்டி 10% வீதம் எனில் 3 ஆண்டுகளுக்குத் தனிவட்டியைக் காண்க.",
+          "options": {
+            "A": "₹1200",
+            "B": "₹1500",
+            "C": "₹1800",
+            "D": "₹2000",
+            "E": "விடை தெரியவில்லை"
+          },
+          "correct_answer": "B"
+        },
+        {
+          "level": "2: Concept Check",
+          "question": "ஒரு குறிப்பிட்ட தொகைக்கு 5% வட்டி வீதத்தில் 2 ஆண்டுகளுக்குக் கூட்டுவட்டிக்கும் தனிவட்டிக்கும் உள்ள வித்தியாசம் ₹25 எனில், அசலைக் காண்க.",
+          "options": {
+            "A": "₹5000",
+            "B": "₹8000",
+            "C": "₹10000",
+            "D": "₹12000",
+            "E": "விடை தெரியவில்லை"
+          },
+          "correct_answer": "C"
+        }
+      ]
+    }
+  },
+  "tamil-ilakkanam-root-words": {
+    "en": {
+      "pillar_1_approach_md": "# TNPSC Strategy & Exam Pattern: Root Words & Verb Conjugation\n\n## 1. Exam Weightage & Frequency\n- **Weightage**: 2 to 4 questions per paper in TNPSC Group 1, Group 2/2A, and Group 4 (General Tamil Section - பகுதி 'ஆ').\n- **Targeting**: High-yield syllabus area under 'வேர்ச்சொல்லைத் தேர்வு செய்தல்', 'வேர்ச்சொல்லைக் கொடுத்து வினைமுற்று, வினையெச்சம், பெயரெச்சம், தொழிற்பெயரை உருவாக்கல்'.\n\n## 2. High-Yield Focal Areas\n- **Extracting Root Word (வேர்ச்சொல் அறிதல்)**: Root words must always be in the imperative form (ஏவல் பொருள்).\n- **Verb Derivatives**: Converting a given root word into:\n  - **Finite Verb (வினைமுற்று)**: e.g., படி $\\rightarrow$ படித்தான் / படிப்பாள்\n  - **Adjectival Participle (பெயரெச்சம்)**: e.g., படி $\\rightarrow$ படித்த (ends with 'அ' sound)\n  - **Adverbial Participle (வினையெச்சம்)**: e.g., படி $\\rightarrow$ படித்து (ends with 'உ' or 'இ' sound)\n  - **Verbal Noun (தொழிற்பெயர்)**: e.g., படி $\\rightarrow$ படித்தல் / படிப்பு\n  - **Participial Noun (வினையாலணையும் பெயர்)**: e.g., படி $\\rightarrow$ படித்தவன்\n\n## 3. Common Trap Pitfalls\n- **Trap 1**: Selecting an adverbial participle or past stem as the root word (e.g., choosing 'வந்து' or 'வந்த' instead of 'வா' for 'வந்தான்').\n- **Trap 2**: Morphological changes in shortened roots (e.g., 'கண்டான்' root is 'காண்', not 'கண்' or 'கண்டு'; 'நின்றான்' root is 'நில்', not 'நின்').\n- **Trap 3**: Confusing 'ஏவல் வினைமுற்று' with 'வியங்கோள் வினைமுற்று' (e.g., வாழ்க - வியங்கோள் vs வாழ்த்து - ஏவல்).",
+      "pillar_2_notes_md": "# Root Words (வேர்ச்சொல்) & Verb Conjugation (வினைமுற்று)\n\n## 1. Understanding Root Words (வேர்ச்சொல் / பகுதி)\nA **Root Word (வேர்ச்சொல்)** in Tamil is the fundamental, indivisible base of a verb. It is synonymous with **பகுதி** in word analysis (பகுபத உறுப்பிலக்கணம்). Key characteristic: It must function as an **imperative command (ஏவல்)** directed at a second person (முன்னிலை).\n\n### Examples:\n- **படித்தான்** $\\rightarrow$ வேர்ச்சொல்: **படி**\n- **ஓடினாள்** $\\rightarrow$ வேர்ச்சொல்: **ஓடு**\n- **தந்தான்** $\\rightarrow$ வேர்ச்சொல்: **தா**\n- **கண்டான்** $\\rightarrow$ வேர்ச்சொல்: **காண்**\n\n--- \n\n## 2. Classification of Verb Conjugations derived from Root Words\nFrom a single root word (e.g., **செய்**), multiple grammatical forms can be derived:\n\n| Form Type | Tamil Name | Sound Marker | Example (Root: செய்) |\n| :--- | :--- | :--- | :--- |\n| Imperative Verb | ஏவல் வினை | Command Base | செய் |\n| Finite Verb | வினைமுற்று | Complete Action + Person/Gender | செய்தான் / செய்வாள் |\n| Adjectival Participle | பெயரெச்சம் | Ends in 'அ' (செய்த + பெயர்) | செய்த (பையன்) |\n| Adverbial Participle | வினையெச்சம் | Ends in 'உ' or 'இ' (செய்து + வினை) | செய்து (முடித்தான்) |\n| Verbal Noun | தொழிற்பெயர் | Suffixes: -தல், -அல், -கை, -மை | செய்தல் / செய்கை |\n| Participial Noun | வினையாலணையும் பெயர் | Action bearer | செய்தவன் / செய்தவள் |\n\n--- \n\n## 3. Samacheer Kalvi High-Yield Box Concepts (தகவல் பேழை)\n\n> **தகவல் பேழை: ஏவல் வினைமுற்று vs வியங்கோள் வினைமுற்று**\n> - **ஏவல் வினைமுற்று**: Occurs only in Second Person (முன்னிலை). Can be singular or plural (எ.கா: படி, படியுங்கள்).\n> - **வியங்கோள் வினைமுற்று**: Occurs across all 5 genders/numbers and 3 places. Takes suffixes like '-க', '-இய', '-இயர்' (எ.கா: வாழ்க, வாழிய, வாழியர்). Expresses wish, request, command, or curse.",
+      "pillar_3_sources_json": [
+        {
+          "standard": "Standard 7",
+          "term": "Term 1",
+          "unit": "Unit 3",
+          "lesson_title": "பகுபத உறுப்பிலக்கணம் & வினைமுற்று",
+          "page_numbers": "62-65"
+        },
+        {
+          "standard": "Standard 8",
+          "term": "Full Year",
+          "unit": "Unit 1",
+          "lesson_title": "வினைமுற்று",
+          "page_numbers": "18-21"
+        },
+        {
+          "standard": "Standard 9",
+          "term": "Full Year",
+          "unit": "Unit 2",
+          "lesson_title": "துணைவினைகள் & பகுபத உறுப்புகள்",
+          "page_numbers": "42-46"
+        }
+      ],
+      "pillar_4_essential_concepts_md": "# Essential Patterns & Conjugation Rules\n\n## 1. Root Word Extraction Formula\n$$\\text{Verb Form} \\xrightarrow{\\text{Remove Tense Marker + Gender Suffix}} \\text{Root Word (Imperative Form)}$$\n\n### Irregular Transformations (சிறப்பு வேர்ச்சொல் மாற்றங்கள்):\n- **வந்தான்** $\\rightarrow$ **வா** (வந்த $\\rightarrow$ குறுகிய வடிவம் 'வ' $\\rightarrow$ வேர்ச்சொல் 'வா')\n- **தந்தது** $\\rightarrow$ **தா**\n- **கண்டான்** $\\rightarrow$ **காண்**\n- **நின்றான்** $\\rightarrow$ **நில்**\n- **கற்றான்** $\\rightarrow$ **கல்**\n- **செத்தான்** $\\rightarrow$ **சாகு**\n- **கேட்டான்** $\\rightarrow$ **கேள்**\n- **மீட்டான்** $\\rightarrow$ **மீள்**\n\n## 2. Tense Markers (கால இடைநிலைகள்)\n- **Past Tense (இறந்தகால இடைநிலை)**: த், ட், ற், இன் (e.g., செய்தான் $\\rightarrow$ த், கண்டான் $\rightarrow$ ட்)\n- **Present Tense (நிகழ்கால இடைநிலை)**: கிறு, கின்ற, ஆநின்ற (e.g., செய்கிறான் $\\rightarrow$ கிறு)\n- **Future Tense (எதிர்கால இடைநிலை)**: ப், வ் (e.g., செய்வான் $\\rightarrow$ வ், படிப்பான் $\rightarrow$ ப்)",
+      "book_back_questions": [
+        {
+          "question": "'வந்தான்' என்னும் வினைமுற்றுச் சொல்லின் வேர்ச்சொல்லைத் தேர்ந்தெடுக்க.",
+          "options": {
+            "A": "வந்து",
+            "B": "வந்த",
+            "C": "வா",
+            "D": "வரு",
+            "E": "விடை தெரியவில்லை"
+          },
+          "correct_answer": "C",
+          "explanation": "'வந்தான்' என்னும் வினைமுற்றின் வேர்ச்சொல் ஏவல் பொருளில் அமையும் 'வா' என்பதாகும். (வ என்பது வா என்பதன் விகாரம்)."
+        },
+        {
+          "question": "'படித்தான்' என்ற சொல்லின் தொழிற்பெயரைக் கண்டறிக.",
+          "options": {
+            "A": "படித்த",
+            "B": "படித்து",
+            "C": "படித்தல்",
+            "D": "படித்தவன்",
+            "E": "விடை தெரியவில்லை"
+          },
+          "correct_answer": "C",
+          "explanation": "வேர்ச்சொல்லான 'படி' என்பதன் தொழிற்பெயர் '-தல்' விகுதி பெற்று 'படித்தல்' என அமையும்."
+        },
+        {
+          "question": "கீழ்கண்டவற்றுள் ஏவல் வினைமுற்றுச் சொல்லைத் தேர்ந்தெடுக்க.",
+          "options": {
+            "A": "வாழ்க",
+            "B": "எழுது",
+            "C": "வாழிய",
+            "D": "எழுதிய",
+            "E": "விடை தெரியவில்லை"
+          },
+          "correct_answer": "B",
+          "explanation": "'எழுது' என்பது முன்னிலையில் ஒருவரை ஏவும் ஏவல் வினைமுற்றுச் சொல்லாகும். 'வாழ்க', 'வாழிய' என்பன வியங்கோள் வினைமுற்றுகள்."
+        }
+      ]
+    },
+    "ta": {
+      "pillar_1_approach_md": "# TNPSC தேர்வு உத்தி: வேர்ச்சொல் அறிதல் & வினைமுற்று\n\n## 1. தேர்வு எடையும் வினா எண்ணிக்கையும்\n- **வினாக்கள் எண்ணிக்கை**: டி.என்.பி.எஸ்.சி குரூப் 1, குரூப் 2/2A மற்றும் குரூப் 4 பொதுத்தமிழ் பகுதி-ஆ (இலக்கணம்) பகுதியில் 2 முதல் 4 வினாக்கள் வரை கேட்கப்படுகின்றன.\n- **முக்கியத் தலைப்பு**: 'வேர்ச்சொல்லைத் தேர்வு செய்தல்', 'வேர்ச்சொல்லைக் கொடுத்து வினைமுற்று, வினையெச்சம், பெயரெச்சம், தொழிற்பெயரை உருவாக்கல்'.\n\n## 2. அதிகக் கவனம் செலுத்த வேண்டிய பகுதிகள்\n- **வேர்ச்சொல்லைக் கண்டறிதல்**: வேர்ச்சொல் என்பது எப்போதும் **ஏவல் பொருளில் (முன்னிலை ஒருமை)** மட்டுமே அமையும்.\n- **வேர்ச்சொல்லிலிருந்து பிற சொற்களை உருவாக்குதல்**:\n  - **வினைமுற்று**: எ.கா: படி $\\rightarrow$ படித்தான் / படித்தாள்\n  - **பெயரெச்சம்**: எ.கா: படி $\\rightarrow$ படித்த ('அ' ஓசையில் முடியும்)\n  - **வினையெச்சம்**: எ.கா: படி $\\rightarrow$ படித்து ('உ' அல்லது 'இ' ஓசையில் முடியும்)\n  - **தொழிற்பெயர்**: எ.கா: படி $\\rightarrow$ படித்தல் / படிப்பு\n  - **வினையாலணையும் பெயர்**: எ.கா: படி $\\rightarrow$ படித்தவன்\n\n## 3. தவறவிடும் குழப்பமான பகுதிகள் (Traps)\n- **தவறு 1**: வினையெச்சத்தையோ பெயரெச்சத்தையோ வேர்ச்சொல்லாகக் கருதுதல் (எ.கா: 'வந்தான்' என்ற சொல்லின் வேர்ச்சொல் 'வந்து' அல்ல, 'வா' ஆகும்).\n- **தவறு 2**: விகாரமடைந்த வேர்ச்சொற்களைத் தவறாகத் தேர்ந்தெடுத்தல் (எ.கா: 'கண்டான்' - வேர்ச்சொல் 'காண்' [கண் அல்ல]; 'நின்றான்' - வேர்ச்சொல் 'நில்' [நின் அல்ல]).\n- **தவறு 3**: ஏவல் வினைமுற்றையும் வியங்கோள் வினைமுற்றையும் குழப்பிக் கொள்ளுதல்.",
+      "pillar_2_notes_md": "# வேர்ச்சொல் அறிதல் & வினைமுற்று விகாரங்கள்\n\n## 1. வேர்ச்சொல் (பகுதி) என்றால் என்ன?\nஒரு வினையின் அடிப்படை அலகு **வேர்ச்சொல்** எனப்படும். இது பகுபத உறுப்பிலக்கணத்தில் **பகுதி** என அழைக்கப்படும். வேர்ச்சொல் எப்போதும் முன்னிலையில் ஒருவரை ஏவும் **ஏவல் கட்டளையாகவே** அமையும்.\n\n### எடுத்துக்காட்டுகள்:\n- **படித்தான்** $\\rightarrow$ வேர்ச்சொல்: **படி**\n- **ஓடினாள்** $\\rightarrow$ வேர்ச்சொல்: **ஓடு**\n- **தந்தான்** $\\rightarrow$ வேர்ச்சொல்: **தா**\n- **கண்டான்** $\\rightarrow$ வேர்ச்சொல்: **காண்**\n\n--- \n\n## 2. வேர்ச்சொல்லிலிருந்து உருவாகும் சொற்படிவங்கள்\nஒரு வேர்ச்சொல்லிலிருந்து (எ.கா: **செய்**) பல்வேறு இலக்கண வடிவங்களை உருவாக்கலாம்:\n\n| வகை | இலக்கணப் பெயர் | இறுதி ஓசை / விகுதி | எடுத்துக்காட்டு (வேர்ச்சொல்: செய்) |\n| :--- | :--- | :--- | :--- |\n| ஏவல் வினை | ஏவல் வினைமுற்று | கட்டளை வடிவம் | செய் |\n| முற்று வினை | வினைமுற்று | திணை, பால், எண் காட்டும் | செய்தான் / செய்வாள் |\n| எச்ச வினை 1 | பெயரெச்சம் | 'அ' ஓசை (செய்த + பெயர்) | செய்த (மாணவன்) |\n| எச்ச வினை 2 | வினையெச்சம் | 'உ' / 'இ' ஓசை (செய்து + வினை) | செய்து (முடித்தான்) |\n| தொழில் பெயர் | தொழிற்பெயர் | -தல், -அல், -கை விகுதிகள் | செய்தல் / செய்கை |\n| வினையாலணையும் பெயர் | வினையாலணையும் பெயர் | வினையைச் செய்த பேரைக் குறிப்பது | செய்தவன் / செய்தவள் |\n\n--- \n\n## 3. சமச்சீர் கல்வி தகவல் பேழை\n\n> **தகவல் பேழை: ஏவல் வினைமுற்று vs வியங்கோள் வினைமுற்று**\n> - **ஏவல் வினைமுற்று**: முன்னிலையில் மட்டும் வரும். ஒருமை, பன்மை வேறுபாடு உண்டு (எ.கா: படி, படியுங்கள்).\n> - **வியங்கோள் வினைமுற்று**: இருதிணை, ஐம்பால், மூவிடங்களுக்கும் பொதுவாய் வரும். 'க', 'இய', 'இயர்' விகுதிகளைப் பெற்று வாழ்த்துதல், வைதல், விதித்தல், வேண்டல் பொருள்களில் வரும் (எ.கா: வாழ்க, வாழிய).",
+      "pillar_3_sources_json": [
+        {
+          "standard": "ஏழாம் வகுப்பு",
+          "term": "பருவம் 1",
+          "unit": "இயல் 3",
+          "lesson_title": "பகுபத உறுப்பிலக்கணம் & வினைமுற்று",
+          "page_numbers": "62-65"
+        },
+        {
+          "standard": "எட்டாம் வகுப்பு",
+          "term": "முழு புத்தகம்",
+          "unit": "இயல் 1",
+          "lesson_title": "வினைமுற்று",
+          "page_numbers": "18-21"
+        },
+        {
+          "standard": "ஒன்பதாம் வகுப்பு",
+          "term": "முழு புத்தகம்",
+          "unit": "இயல் 2",
+          "lesson_title": "துணைவினைகள் & பகுபத உறுப்புகள்",
+          "page_numbers": "42-46"
+        }
+      ],
+      "pillar_4_essential_concepts_md": "# முக்கிய விதிகளும் மாற்று வடிவங்களும்\n\n## 1. வேர்ச்சொல் கண்டறியும் சூத்திரம்\n$$\\text{வினைச்சொல்} \\xrightarrow{\\text{கால இடைநிலை + விகுதி நீக்குதல்}} \\text{வேர்ச்சொல் (ஏவல் வடிவம்)}$$\n\n### முக்கியமான வேர்ச்சொல் மாற்றங்கள் (விதிவிலக்குகள்):\n- **வந்தான்** $\\rightarrow$ **வா**\n- **தந்தது** $\\rightarrow$ **தா**\n- **கண்டான்** $\\rightarrow$ **காண்**\n- **நின்றான்** $\\rightarrow$ **நில்**\n- **கற்றான்** $\\rightarrow$ **கல்**\n- **செத்தான்** $\\rightarrow$ **சாகு**\n- **கேட்டான்** $\\rightarrow$ **கேள்**\n- **மீட்டான்** $\\rightarrow$ **மீள்**\n\n## 2. கால இடைநிலைகள்\n- **இறந்தகால இடைநிலைகள்**: த், ட், ற், இன் (எ.கா: செய்தான் $\\rightarrow$ த், கண்டான் $\rightarrow$ ட்)\n- **நிகழ்கால இடைநிலைகள்**: கிறு, கின்ற, ஆநின்ற (எ.கா: செய்கிறான் $\rightarrow$ கிறு)\n- **எதிர்கால இடைநிலைகள்**: ப், வ் (எ.கா: படிப்பான் $\rightarrow$ ப், செய்வான் $\rightarrow$ வ்)",
+      "book_back_questions": [
+        {
+          "question": "'வந்தான்' என்னும் வினைமுற்றுச் சொல்லின் வேர்ச்சொல்லைத் தேர்ந்தெடுக்க.",
+          "options": {
+            "A": "வந்து",
+            "B": "வந்த",
+            "C": "வா",
+            "D": "வரு",
+            "E": "விடை தெரியவில்லை"
+          },
+          "correct_answer": "C",
+          "explanation": "'வந்தான்' என்னும் வினைமுற்றின் வேர்ச்சொல் ஏவல் பொருளில் அமையும் 'வா' என்பதாகும். (வ என்பது வா என்பதன் விகாரம்)."
+        },
+        {
+          "question": "'படித்தான்' என்ற சொல்லின் தொழிற்பெயரைக் கண்டறிக.",
+          "options": {
+            "A": "படித்த",
+            "B": "படித்து",
+            "C": "படித்தல்",
+            "D": "படித்தவன்",
+            "E": "விடை தெரியவில்லை"
+          },
+          "correct_answer": "C",
+          "explanation": "வேர்ச்சொல்லான 'படி' என்பதன் தொழிற்பெயர் '-தல்' விகுதி பெற்று 'படித்தல்' என அமையும்."
+        },
+        {
+          "question": "கீழ்கண்டவற்றுள் ஏவல் வினைமுற்றுச் சொல்லைத் தேர்ந்தெடுக்க.",
+          "options": {
+            "A": "வாழ்க",
+            "B": "எழுது",
+            "C": "வாழிய",
+            "D": "எழுதிய",
+            "E": "விடை தெரியவில்லை"
+          },
+          "correct_answer": "B",
+          "explanation": "'எழுது' என்பது முன்னிலையில் ஒருவரை ஏவும் ஏவல் வினைமுற்றுச் சொல்லாகும். 'வாழ்க', 'வாழிய' என்பன வியங்கோள் வினைமுற்றுகள்."
+        }
+      ]
+    }
+  }
+}

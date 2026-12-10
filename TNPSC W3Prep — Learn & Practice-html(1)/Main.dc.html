@@ -1,0 +1,1253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TNPSC W3Prep</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&amp;family=Source+Sans+3:wght@400;600;700&amp;family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&amp;display=swap">
+<style>
+body{margin:0;background:#f3f6f4}
+*{box-sizing:border-box}
+button{font:inherit}
+[lang="ta"]{font-family:'Noto Sans Tamil','Latha','Nirmala UI',sans-serif;line-height:1.8}
+.math{font-family:'STIX Two Text','Times New Roman',serif}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;font-size:.82em;line-height:1.15}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em .05em}
+.fr>span:last-child{padding:.05em .2em 0}
+sub,sup{font-size:.62em;line-height:0}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.strip{scrollbar-width:thin}
+@media (min-width:1024px){
+.topbar{position:sticky;top:0;z-index:20}
+.stk{position:sticky;top:132px;align-self:flex-start}
+.side{max-width:300px}
+.rail{max-width:320px}
+}
+</style>
+</helmet>
+
+<div style="width:100%;color:#0f172a;font-family:'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:17px;line-height:1.55">
+
+<!-- TOP NAV -->
+<header class="topbar" style="background:#0b2a20;color:#ecfdf5">
+  <div style="max-width:1440px;margin:0 auto;padding:10px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+    <div style="display:flex;align-items:center;gap:12px">
+      <svg width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="TNPSC W3Prep logo"><rect width="40" height="40" rx="10" fill="#34d399"></rect><path d="M8 29h7v-6h7v-6h7v-6" fill="none" stroke="#04241a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      <div style="display:flex;flex-direction:column;line-height:1.15">
+        <span style="font-size:22px;font-weight:700;letter-spacing:.2px">TNPSC W3Prep</span>
+        <span lang="ta" style="font-size:14px;color:#a7f3d0;line-height:1.4">வெற்றிப் பாதை</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+      <div role="group" aria-label="Language mode" style="display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.1)">
+        <sc-for list="{{langs}}" as="l" hint-placeholder-count="3">
+          <button aria-pressed="{{l.pressed}}" onClick="{{l.pick}}" style="{{l.style}}">{{l.label}}</button>
+        </sc-for>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.1);font-weight:600">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#fbbf24" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>
+        <span>{{streakLabel}}</span>
+      </div>
+      <button onClick="{{openModal}}" style="min-height:44px;padding:0 20px;border:0;border-radius:999px;background:#fbbf24;color:#2a1a00;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+        <span>{{proBtnLabel}}</span>
+      </button>
+    </div>
+  </div>
+  <nav aria-label="Subjects" style="border-top:1px solid rgba(255,255,255,.14);background:#08201a">
+    <div class="strip" style="max-width:1440px;margin:0 auto;padding:6px 24px;display:flex;gap:6px;overflow-x:auto">
+      <sc-for list="{{subjects}}" as="s" hint-placeholder-count="8">
+        <button disabled="{{s.disabled}}" onClick="{{s.pick}}" style="{{s.style}}">{{s.label}}</button>
+      </sc-for>
+    </div>
+  </nav>
+</header>
+
+<!-- BODY -->
+<div style="max-width:1440px;margin:0 auto;padding:24px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+
+  <!-- LEFT SIDEBAR -->
+  <aside class="stk side" style="flex:1 1 260px;min-width:0;background:#fff;border:1px solid #d5ded9;border-radius:14px;overflow:hidden">
+    <button aria-expanded="{{sideOpen}}" onClick="{{toggleSide}}" style="width:100%;min-height:52px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;border:0;background:#ecfdf5;color:#064e3b;font-weight:700;font-size:17px;cursor:pointer">
+      <span>{{lblSyllabus}}</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{chevStyle}}"><path d="m6 9 6 6 6-6"></path></svg>
+    </button>
+    <sc-if value="{{sideOpen}}" hint-placeholder-val="{{ true }}">
+      <nav aria-label="Syllabus" style="padding:8px 12px 16px;display:flex;flex-direction:column;gap:14px">
+        <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <div style="padding:8px 8px 2px;font-size:13px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#475569">{{g.title}}</div>
+            <sc-for list="{{g.items}}" as="it" hint-placeholder-count="2">
+              <button disabled="{{it.disabled}}" aria-current="{{it.current}}" onClick="{{it.pick}}" style="{{it.style}}">
+                <span style="display:flex;flex-direction:column;gap:0;min-width:0;text-align:left">
+                  <span style="font-weight:600;font-size:16px">{{it.label}}</span>
+                  <span style="font-size:13px;color:#475569;font-weight:400">{{it.sub}}</span>
+                </span>
+                <sc-if value="{{it.done}}" hint-placeholder-val="{{ true }}">
+                  <span style="flex:none;width:24px;height:24px;border-radius:50%;background:#047857;color:#fff;display:flex;align-items:center;justify-content:center" title="Completed">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Completed" role="img"><path d="M20 6 9 17l-5-5"></path></svg>
+                  </span>
+                </sc-if>
+              </button>
+            </sc-for>
+          </div>
+        </sc-for>
+      </nav>
+    </sc-if>
+  </aside>
+
+  <!-- MAIN CANVAS -->
+  <main style="flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:24px">
+
+    <!-- SECTION A: concept -->
+    <section aria-labelledby="topic-title" style="background:#fff;border:1px solid #d5ded9;border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:20px">
+      <div style="font-size:14px;color:#475569;font-weight:600">{{crumb}}</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <h1 id="topic-title" style="margin:0;display:flex;flex-direction:column;gap:2px;font-size:34px;line-height:1.2;font-weight:700;color:#0f172a">
+          <sc-if value="{{title.sT}}" hint-placeholder-val="{{ true }}"><span lang="ta" style="line-height:1.5">{{title.ta}}</span></sc-if>
+          <sc-if value="{{title.sE}}" hint-placeholder-val="{{ true }}"><span style="{{title.enStyle}}">{{title.en}}</span></sc-if>
+        </h1>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <span style="display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:2px 12px;border-radius:999px;background:#ecfdf5;border:1px solid #6ee7b7;color:#064e3b;font-size:14px;font-weight:600">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg>
+            <span>{{chBadge}}</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- concept bullets -->
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <sc-for list="{{points}}" as="p" hint-placeholder-count="3">
+          <div style="display:flex;gap:14px;align-items:flex-start">
+            <span style="flex:none;width:28px;height:28px;border-radius:50%;background:#047857;color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px">{{p.n}}</span>
+            <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+              <sc-if value="{{p.sT}}" hint-placeholder-val="{{ true }}"><div lang="ta" style="color:#0f172a">{{p.ta}}</div></sc-if>
+              <sc-if value="{{p.sE}}" hint-placeholder-val="{{ true }}"><div style="{{p.enStyle}}">{{p.en}}</div></sc-if>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+
+      <!-- chapter-specific typeset banners -->
+      <sc-if value="{{fCI}}" hint-placeholder-val="{{ false }}">
+        <div class="math" style="background:#f6faf8;border:1px solid #d5ded9;border-radius:12px;padding:18px 22px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 40px;font-size:28px;color:#0f172a">
+          <span style="white-space:nowrap"><i>A</i> = <i>P</i> <span style="font-size:1.4em;line-height:1">(</span>1 + <span class="fr"><span><i>r</i></span><span>100</span></span><span style="font-size:1.4em;line-height:1">)</span><sup><i>n</i></sup></span>
+          <span style="white-space:nowrap">CI = <i>A</i> − <i>P</i></span>
+          <span style="white-space:nowrap"><i>A</i> = <i>P</i> <span style="font-size:1.4em;line-height:1">(</span>1 + <span class="fr"><span><i>r</i></span><span>200</span></span><span style="font-size:1.4em;line-height:1">)</span><sup>2<i>n</i></sup> <span style="font-family:'Source Sans 3',sans-serif;font-size:14px;color:#475569">half-yearly</span></span>
+        </div>
+      </sc-if>
+      <sc-if value="{{fAcid}}" hint-placeholder-val="{{ false }}">
+        <div class="math" style="background:#f6faf8;border:1px solid #d5ded9;border-radius:12px;padding:18px 22px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 40px;font-size:28px;color:#0f172a">
+          <span style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap">HCl + NaOH
+            <svg width="56" height="12" viewBox="0 0 56 12" aria-label="yields" role="img"><path d="M2 6h48M44 1l7 5-7 5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            NaCl + H<sub>2</sub>O</span>
+          <span style="white-space:nowrap">pH = −log<sub>10</sub> [H<sup>+</sup>]</span>
+          <span style="white-space:nowrap">pH + pOH = 14</span>
+        </div>
+      </sc-if>
+      <sc-if value="{{hasChips}}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <sc-for list="{{chips}}" as="c" hint-placeholder-count="5">
+            <div style="flex:1 1 150px;background:#f6faf8;border:1px solid #d5ded9;border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;gap:0">
+              <span style="{{c.nameStyle}}" lang="{{c.nameLang}}">{{c.name}}</span>
+              <span style="font-size:15px;color:#334155" lang="{{c.landLang}}">{{c.land}}</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <!-- Samacheer box + shortcut -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px">
+        <div style="border:2px solid #b45309;border-radius:12px;overflow:hidden;background:#fffbeb;color:#422006;display:flex;flex-direction:column">
+          <div style="background:#b45309;color:#fff;padding:8px 16px;font-weight:700;display:flex;align-items:center;gap:8px">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
+            <span>{{boxTitle}}</span>
+          </div>
+          <div style="padding:14px 16px;display:flex;flex-direction:column;gap:12px">
+            <sc-for list="{{boxItems}}" as="b" hint-placeholder-count="3">
+              <div style="display:flex;flex-direction:column;gap:2px">
+                <sc-if value="{{b.sT}}" hint-placeholder-val="{{ true }}"><div lang="ta">{{b.ta}}</div></sc-if>
+                <sc-if value="{{b.sE}}" hint-placeholder-val="{{ true }}"><div style="{{b.enStyle}}">{{b.en}}</div></sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="border-radius:12px;overflow:hidden;background:#064e3b;color:#ecfdf5;display:flex;flex-direction:column">
+          <div style="background:#047857;color:#fff;padding:8px 16px;font-weight:700;display:flex;align-items:center;gap:8px">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+            <span>{{shortTitle}}</span>
+          </div>
+          <div style="padding:14px 16px;display:flex;flex-direction:column;gap:12px">
+            <sc-for list="{{shortItems}}" as="b" hint-placeholder-count="2">
+              <div style="display:flex;flex-direction:column;gap:2px">
+                <sc-if value="{{b.sT}}" hint-placeholder-val="{{ true }}"><div lang="ta">{{b.ta}}</div></sc-if>
+                <sc-if value="{{b.sE}}" hint-placeholder-val="{{ true }}"><div style="{{b.enStyleDark}}">{{b.en}}</div></sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <a href="#practice" style="display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:10px;background:#047857;color:#fff;font-weight:700;text-decoration:none">
+          <span>{{lblTry}}</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION B: practice arena -->
+    <section id="practice" aria-labelledby="practice-title" style="background:#fff;border:1px solid #d5ded9;border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:20px;scroll-margin-top:140px">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+        <h2 id="practice-title" style="margin:0;font-size:26px;line-height:1.25">{{lblPractice}}</h2>
+        <button role="switch" aria-checked="{{pro}}" onClick="{{togglePro}}" style="display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px 0 10px;border:1px dashed #64748b;border-radius:999px;background:#f8fafc;color:#0f172a;font-weight:600;cursor:pointer">
+          <span style="{{proTrack}}"><span style="{{proKnob}}"></span></span>
+          <span style="font-size:15px">{{demoLabel}}</span>
+        </button>
+      </div>
+
+      <div role="tablist" aria-label="Difficulty" style="display:flex;flex-wrap:wrap;gap:8px">
+        <sc-for list="{{tiers}}" as="t" hint-placeholder-count="4">
+          <button role="tab" aria-selected="{{t.active}}" onClick="{{t.pick}}" style="{{t.style}}">
+            <span style="{{t.dotStyle}}"></span>
+            <span>{{t.label}}</span>
+            <span style="{{t.tagStyle}}">{{t.tag}}</span>
+            <sc-if value="{{t.showLock}}" hint-placeholder-val="{{ false }}">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-label="Locked" role="img"><rect width="18" height="11" x="3" y="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            </sc-if>
+          </button>
+        </sc-for>
+      </div>
+
+      <!-- locked state -->
+      <sc-if value="{{locked}}" hint-placeholder-val="{{ false }}">
+        <div style="border:2px dashed #94a3b8;border-radius:14px;padding:36px 24px;background:#f8fafc;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px">
+          <span style="width:56px;height:56px;border-radius:50%;background:#e2e8f0;color:#334155;display:flex;align-items:center;justify-content:center">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          </span>
+          <div style="display:flex;flex-direction:column;gap:4px;max-width:520px">
+            <div style="font-size:21px;font-weight:700">{{lockTitle}}</div>
+            <div style="color:#334155">{{lockText}}</div>
+          </div>
+          <button onClick="{{openModal}}" style="min-height:48px;padding:0 26px;border:0;border-radius:10px;background:#047857;color:#fff;font-weight:700;cursor:pointer">{{lockBtn}}</button>
+        </div>
+      </sc-if>
+
+      <!-- question cards -->
+      <sc-for list="{{questions}}" as="q" hint-placeholder-count="2">
+        <article style="border:1px solid #d5ded9;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:16px;background:#fff">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+            <span style="min-height:30px;padding:2px 12px;border-radius:8px;background:#0f172a;color:#fff;font-weight:700;display:inline-flex;align-items:center">{{q.num}}</span>
+            <span style="min-height:30px;padding:2px 12px;border-radius:8px;background:#fef3c7;border:1px solid #f59e0b;color:#78350f;font-size:14px;font-weight:600;display:inline-flex;align-items:center">{{q.exam}}</span>
+            <span style="display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:2px 12px;border-radius:999px;background:#ecfdf5;border:1px solid #6ee7b7;color:#064e3b;font-size:14px;font-weight:600">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg>
+              <span>{{q.badge}}</span>
+            </span>
+            <button aria-pressed="{{q.marked}}" onClick="{{q.toggleMark}}" style="{{q.markStyle}}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="{{q.markFill}}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path></svg>
+              <span>{{q.markLabel}}</span>
+            </button>
+          </div>
+
+          <!-- stem -->
+          <div style="display:flex;flex-direction:column;gap:4px;font-size:19px">
+            <sc-if value="{{q.sT}}" hint-placeholder-val="{{ true }}"><div lang="ta" style="font-weight:600;color:#0f172a">{{q.stemTa}}</div></sc-if>
+            <sc-if value="{{q.sE}}" hint-placeholder-val="{{ true }}"><div style="{{q.stemEnStyle}}">{{q.stemEn}}</div></sc-if>
+          </div>
+
+          <!-- visual: formulas -->
+          <sc-if value="{{q.vFormA}}" hint-placeholder-val="{{ false }}">
+            <div class="math" style="background:#f6faf8;border:1px solid #d5ded9;border-radius:12px;padding:14px 20px;font-size:28px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center">
+              <span style="white-space:nowrap"><i>A</i> = <i>P</i> <span style="font-size:1.4em;line-height:1">(</span>1 + <span class="fr"><span><i>r</i></span><span>100</span></span><span style="font-size:1.4em;line-height:1">)</span><sup><i>n</i></sup></span>
+              <span style="white-space:nowrap">CI = <i>A</i> − <i>P</i></span>
+            </div>
+          </sc-if>
+          <sc-if value="{{q.vFormDiff}}" hint-placeholder-val="{{ false }}">
+            <div class="math" style="background:#f6faf8;border:1px solid #d5ded9;border-radius:12px;padding:14px 20px;font-size:28px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center">
+              <span style="white-space:nowrap">CI − SI = <i>P</i> <span style="font-size:1.4em;line-height:1">(</span><span class="fr"><span><i>r</i></span><span>100</span></span><span style="font-size:1.4em;line-height:1">)</span><sup>2</sup></span>
+              <span style="font-family:'Source Sans 3',sans-serif;font-size:14px;color:#475569">2 years / 2 ஆண்டுகள்</span>
+            </div>
+          </sc-if>
+          <sc-if value="{{q.vFormHalf}}" hint-placeholder-val="{{ false }}">
+            <div class="math" style="background:#f6faf8;border:1px solid #d5ded9;border-radius:12px;padding:14px 20px;font-size:28px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center">
+              <span style="white-space:nowrap"><i>A</i> = <i>P</i> <span style="font-size:1.4em;line-height:1">(</span>1 + <span class="fr"><span><i>r</i></span><span>200</span></span><span style="font-size:1.4em;line-height:1">)</span><sup>2<i>n</i></sup></span>
+              <span style="font-family:'Source Sans 3',sans-serif;font-size:14px;color:#475569">half-yearly / அரையாண்டு</span>
+            </div>
+          </sc-if>
+
+          <!-- visual: chemical equation -->
+          <sc-if value="{{q.vEq}}" hint-placeholder-val="{{ false }}">
+            <div class="math" style="background:#f6faf8;border:1px solid #d5ded9;border-radius:12px;padding:16px 22px;font-size:30px;display:flex;flex-wrap:wrap;align-items:center;gap:10px">
+              <span>CaCO<sub>3</sub></span>
+              <span style="display:inline-flex;flex-direction:column;align-items:center;margin:0 8px">
+                <span style="font-size:15px;line-height:1.1">Δ</span>
+                <svg width="56" height="12" viewBox="0 0 56 12" aria-label="heat, yields" role="img"><path d="M2 6h48M44 1l7 5-7 5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </span>
+              <span>CaO</span><span>+</span><span>CO<sub>2</sub>↑</span>
+            </div>
+          </sc-if>
+
+          <!-- visual: pH scale -->
+          <sc-if value="{{q.vPH}}" hint-placeholder-val="{{ false }}">
+            <figure style="margin:0;border:1px solid #d5ded9;border-radius:12px;padding:14px;background:#fafcfb;display:flex;flex-direction:column;gap:6px">
+              <svg viewBox="0 0 640 196" role="img" aria-label="pH scale from 0 to 14. Mark A is at pH 2, B at pH 7, C at pH 8.3 and D at pH 13." style="width:100%;height:auto;max-width:700px;display:block;margin:0 auto">
+                <g>
+                  <rect x="20" y="64" width="40" height="30" fill="#e53935"></rect>
+                  <rect x="60" y="64" width="40" height="30" fill="#ee4a2e"></rect>
+                  <rect x="100" y="64" width="40" height="30" fill="#f4511e"></rect>
+                  <rect x="140" y="64" width="40" height="30" fill="#f8731a"></rect>
+                  <rect x="180" y="64" width="40" height="30" fill="#fb8c00"></rect>
+                  <rect x="220" y="64" width="40" height="30" fill="#fdb92a"></rect>
+                  <rect x="260" y="64" width="40" height="30" fill="#c0ca33"></rect>
+                  <rect x="300" y="64" width="40" height="30" fill="#43a047"></rect>
+                  <rect x="340" y="64" width="40" height="30" fill="#26a69a"></rect>
+                  <rect x="380" y="64" width="40" height="30" fill="#29b6f6"></rect>
+                  <rect x="420" y="64" width="40" height="30" fill="#1e88e5"></rect>
+                  <rect x="460" y="64" width="40" height="30" fill="#3949ab"></rect>
+                  <rect x="500" y="64" width="40" height="30" fill="#5e35b1"></rect>
+                  <rect x="540" y="64" width="40" height="30" fill="#6a1b9a"></rect>
+                  <rect x="580" y="64" width="40" height="30" fill="#4a148c"></rect>
+                </g>
+                <g font-family="'Source Sans 3',sans-serif" font-size="15" font-weight="600" fill="#0f172a" text-anchor="middle">
+                  <text x="40" y="116">0</text><text x="80" y="116">1</text><text x="120" y="116">2</text><text x="160" y="116">3</text><text x="200" y="116">4</text><text x="240" y="116">5</text><text x="280" y="116">6</text><text x="320" y="116">7</text><text x="360" y="116">8</text><text x="400" y="116">9</text><text x="440" y="116">10</text><text x="480" y="116">11</text><text x="520" y="116">12</text><text x="560" y="116">13</text><text x="600" y="116">14</text>
+                </g>
+                <g stroke="#0f172a" stroke-width="2">
+                  <line x1="120" y1="46" x2="120" y2="64"></line><line x1="320" y1="46" x2="320" y2="64"></line><line x1="372" y1="46" x2="372" y2="64"></line><line x1="560" y1="46" x2="560" y2="64"></line>
+                </g>
+                <g fill="#0f172a"><circle cx="120" cy="32" r="14"></circle><circle cx="320" cy="32" r="14"></circle><circle cx="372" cy="32" r="14"></circle><circle cx="560" cy="32" r="14"></circle></g>
+                <g font-family="'Source Sans 3',sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">
+                  <text x="120" y="38">A</text><text x="320" y="38">B</text><text x="372" y="38">C</text><text x="560" y="38">D</text>
+                </g>
+                <g font-family="'Noto Sans Tamil','Source Sans 3',sans-serif" font-size="14" font-weight="600" fill="#334155">
+                  <text x="20" y="144" text-anchor="start">Acidic · அமிலம்</text>
+                  <text x="320" y="144" text-anchor="middle">Neutral · நடுநிலை</text>
+                  <text x="620" y="144" text-anchor="end">Basic · காரம்</text>
+                </g>
+                <g font-family="'Source Sans 3',sans-serif" font-size="15" fill="#0f172a">
+                  <text x="20" y="178"><tspan font-weight="700">A</tspan> Lemon juice</text>
+                  <text x="175" y="178"><tspan font-weight="700">B</tspan> Pure water</text>
+                  <text x="325" y="178"><tspan font-weight="700">C</tspan> Baking soda</text>
+                  <text x="480" y="178"><tspan font-weight="700">D</tspan> Caustic soda</text>
+                </g>
+              </svg>
+              <figcaption style="font-size:14px;color:#475569;text-align:center">pH scale · பி.எச் அளவுகோல்</figcaption>
+            </figure>
+          </sc-if>
+
+          <!-- visual: assertion & reason -->
+          <sc-if value="{{q.vAR}}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div style="border:1px solid #d5ded9;border-radius:12px;padding:14px 16px;background:#f6faf8;display:flex;gap:12px">
+                <span style="flex:none;min-width:38px;height:30px;border-radius:8px;background:#0f172a;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center">A</span>
+                <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+                  <div style="font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#475569">{{q.arALabel}}</div>
+                  <sc-if value="{{q.sT}}" hint-placeholder-val="{{ true }}"><div lang="ta">{{q.arATa}}</div></sc-if>
+                  <sc-if value="{{q.sE}}" hint-placeholder-val="{{ true }}"><div style="{{q.arEnStyle}}">{{q.arAEn}}</div></sc-if>
+                </div>
+              </div>
+              <div style="border:1px solid #d5ded9;border-radius:12px;padding:14px 16px;background:#f6faf8;display:flex;gap:12px">
+                <span style="flex:none;min-width:38px;height:30px;border-radius:8px;background:#0f172a;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center">R</span>
+                <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+                  <div style="font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#475569">{{q.arRLabel}}</div>
+                  <sc-if value="{{q.sT}}" hint-placeholder-val="{{ true }}"><div lang="ta">{{q.arRTa}}</div></sc-if>
+                  <sc-if value="{{q.sE}}" hint-placeholder-val="{{ true }}"><div style="{{q.arEnStyle}}">{{q.arREn}}</div></sc-if>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+
+          <!-- visual: numbered statements -->
+          <sc-if value="{{q.vStmts}}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:10px;border:1px solid #d5ded9;border-radius:12px;padding:14px 16px;background:#f6faf8">
+              <sc-for list="{{q.stmts}}" as="s" hint-placeholder-count="4">
+                <div style="display:flex;gap:12px;align-items:flex-start">
+                  <span style="flex:none;width:28px;height:28px;border-radius:50%;background:#0f172a;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:2px">{{s.n}}</span>
+                  <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+                    <sc-if value="{{s.sT}}" hint-placeholder-val="{{ true }}"><div lang="ta">{{s.ta}}</div></sc-if>
+                    <sc-if value="{{s.sE}}" hint-placeholder-val="{{ true }}"><div style="{{s.enStyle}}">{{s.en}}</div></sc-if>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <!-- visual: match the following -->
+          <sc-if value="{{q.vMatch}}" hint-placeholder-val="{{ false }}">
+            <div style="border:1px solid #d5ded9;border-radius:12px;overflow:hidden;background:#fff">
+              <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#0f172a;color:#fff;font-weight:700;font-size:15px">
+                <div style="padding:10px 16px">{{q.headL}}</div>
+                <div style="padding:10px 16px">{{q.headR}}</div>
+              </div>
+              <sc-for list="{{q.rows}}" as="m" hint-placeholder-count="4">
+                <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #e2e8e5">
+                  <div style="padding:10px 16px;display:flex;gap:12px;align-items:flex-start">
+                    <span style="flex:none;width:28px;height:28px;border-radius:8px;background:#ecfdf5;border:1px solid #6ee7b7;color:#064e3b;font-weight:700;display:flex;align-items:center;justify-content:center">{{m.k}}</span>
+                    <div style="display:flex;flex-direction:column;gap:0;min-width:0">
+                      <sc-if value="{{m.sT}}" hint-placeholder-val="{{ true }}"><span lang="ta">{{m.lTa}}</span></sc-if>
+                      <sc-if value="{{m.sE}}" hint-placeholder-val="{{ true }}"><span style="{{m.enStyle}}">{{m.lEn}}</span></sc-if>
+                    </div>
+                  </div>
+                  <div style="padding:10px 16px;display:flex;gap:12px;align-items:flex-start;border-left:1px solid #e2e8e5">
+                    <span style="flex:none;width:28px;height:28px;border-radius:50%;background:#f1f5f9;border:1px solid #94a3b8;color:#0f172a;font-weight:700;display:flex;align-items:center;justify-content:center">{{m.n}}</span>
+                    <div style="display:flex;flex-direction:column;gap:0;min-width:0">
+                      <sc-if value="{{m.sT}}" hint-placeholder-val="{{ true }}"><span lang="ta">{{m.rTa}}</span></sc-if>
+                      <sc-if value="{{m.sE}}" hint-placeholder-val="{{ true }}"><span style="{{m.enStyle}}">{{m.rEn}}</span></sc-if>
+                    </div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="font-size:14px;color:#475569">{{q.matchHint}}</div>
+          </sc-if>
+
+          <!-- options -->
+          <div role="group" aria-label="Answer options" style="display:flex;flex-direction:column;gap:10px">
+            <sc-for list="{{q.opts}}" as="o" hint-placeholder-count="4">
+              <button onClick="{{o.pick}}" aria-label="{{o.aria}}" style="{{o.style}}">
+                <span style="{{o.badgeStyle}}">{{o.label}}</span>
+                <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:0;text-align:left">
+                  <sc-if value="{{o.sP}}" hint-placeholder-val="{{ false }}"><span style="font-weight:600">{{o.t}}</span></sc-if>
+                  <sc-if value="{{o.sT}}" hint-placeholder-val="{{ true }}"><span lang="ta">{{o.ta}}</span></sc-if>
+                  <sc-if value="{{o.sE}}" hint-placeholder-val="{{ true }}"><span style="{{o.enStyle}}">{{o.en}}</span></sc-if>
+                </span>
+                <sc-if value="{{o.showOk}}" hint-placeholder-val="{{ false }}">
+                  <span style="flex:none;display:inline-flex;align-items:center;gap:6px;color:#065f46;font-weight:700;font-size:15px">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>{{o.status}}
+                  </span>
+                </sc-if>
+                <sc-if value="{{o.showBad}}" hint-placeholder-val="{{ false }}">
+                  <span style="flex:none;display:inline-flex;align-items:center;gap:6px;color:#991b1b;font-weight:700;font-size:15px">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>{{o.status}}
+                  </span>
+                </sc-if>
+              </button>
+            </sc-for>
+          </div>
+
+          <!-- feedback -->
+          <sc-if value="{{q.answered}}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <sc-if value="{{q.isRight}}" hint-placeholder-val="{{ false }}">
+                <div role="status" style="display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;background:#ecfdf5;border:1px solid #059669;color:#064e3b;font-weight:700">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                  <span>{{q.rightMsg}}</span>
+                </div>
+              </sc-if>
+              <sc-if value="{{q.isWrong}}" hint-placeholder-val="{{ false }}">
+                <div role="alert" style="border-radius:12px;background:#fef2f2;border:1px solid #dc2626;color:#450a0a;overflow:hidden">
+                  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px;background:#b91c1c;color:#fff;font-weight:700">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>
+                    <span>{{q.diagTitle}}</span>
+                    <span style="margin-left:auto;padding:2px 12px;border-radius:999px;background:#fff;color:#7f1d1d;font-size:14px">{{q.diagTag}}</span>
+                  </div>
+                  <div style="padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+                    <div style="display:flex;flex-direction:column;gap:2px">
+                      <sc-if value="{{q.sT}}" hint-placeholder-val="{{ true }}"><div lang="ta">{{q.diagTa}}</div></sc-if>
+                      <sc-if value="{{q.sE}}" hint-placeholder-val="{{ true }}"><div style="{{q.diagEnStyle}}">{{q.diagEn}}</div></sc-if>
+                    </div>
+                    <div style="font-weight:700;color:#065f46">{{q.correctIs}}</div>
+                  </div>
+                </div>
+              </sc-if>
+
+              <div style="border:1px solid #d5ded9;border-radius:12px;overflow:hidden">
+                <div role="tablist" aria-label="Solution" style="display:flex;flex-wrap:wrap;background:#f1f5f3;border-bottom:1px solid #d5ded9">
+                  <button role="tab" aria-selected="{{q.solStep}}" onClick="{{q.showStep}}" style="{{q.stepTabStyle}}">{{q.stepLabel}}</button>
+                  <button role="tab" aria-selected="{{q.solShort}}" onClick="{{q.showShort}}" style="{{q.shortTabStyle}}">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+                    <span>{{q.shortLabel}}</span>
+                  </button>
+                </div>
+                <div style="padding:16px 18px">
+                  <sc-if value="{{q.solStep}}" hint-placeholder-val="{{ true }}">
+                    <div style="display:flex;flex-direction:column;gap:12px">
+                      <sc-for list="{{q.steps}}" as="st" hint-placeholder-count="3">
+                        <div style="display:flex;gap:12px;align-items:flex-start">
+                          <span style="flex:none;width:26px;height:26px;border-radius:50%;background:#047857;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:3px">{{st.n}}</span>
+                          <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+                            <sc-if value="{{st.sT}}" hint-placeholder-val="{{ true }}"><div lang="ta">{{st.ta}}</div></sc-if>
+                            <sc-if value="{{st.sE}}" hint-placeholder-val="{{ true }}"><div style="{{st.enStyle}}">{{st.en}}</div></sc-if>
+                          </div>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{q.solShort}}" hint-placeholder-val="{{ false }}">
+                    <div style="display:flex;flex-direction:column;gap:2px;padding:12px 16px;border-radius:10px;background:#064e3b;color:#ecfdf5">
+                      <sc-if value="{{q.sT}}" hint-placeholder-val="{{ true }}"><div lang="ta">{{q.shortTa}}</div></sc-if>
+                      <sc-if value="{{q.sE}}" hint-placeholder-val="{{ true }}"><div style="{{q.shortEnStyle}}">{{q.shortEn}}</div></sc-if>
+                    </div>
+                  </sc-if>
+                </div>
+              </div>
+
+              <div>
+                <button onClick="{{q.retry}}" style="min-height:44px;padding:0 20px;border:2px solid #047857;border-radius:10px;background:#fff;color:#047857;font-weight:700;cursor:pointer">{{q.retryLabel}}</button>
+              </div>
+            </div>
+          </sc-if>
+        </article>
+      </sc-for>
+    </section>
+
+    <!-- prev / next -->
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px">
+      <button disabled="{{prevDisabled}}" onClick="{{goPrev}}" style="{{prevStyle}}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+        <span>{{lblPrev}}</span>
+      </button>
+      <button disabled="{{nextDisabled}}" onClick="{{goNext}}" style="{{nextStyle}}">
+        <span>{{lblNext}}</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+      </button>
+    </div>
+  </main>
+
+  <!-- RIGHT RAIL -->
+  <aside class="stk rail" style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:16px">
+    <section style="background:#fff;border:1px solid #d5ded9;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px">
+      <h2 style="margin:0;font-size:18px">{{lblMastery}}</h2>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
+        <span style="font-size:15px;color:#334155">{{masteryText}}</span>
+        <span style="font-size:24px;font-weight:700;color:#047857">{{masteryPct}}%</span>
+      </div>
+      <div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{masteryPct}}" aria-label="Topic mastery" style="height:12px;border-radius:999px;background:#e2e8e5;overflow:hidden">
+        <div style="{{barStyle}}"></div>
+      </div>
+    </section>
+
+    <section style="background:#fff;border:1px solid #d5ded9;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px">
+      <h2 style="margin:0;font-size:18px">{{lblWeak}}</h2>
+      <sc-if value="{{noWeak}}" hint-placeholder-val="{{ true }}"><div style="font-size:15px;color:#475569">{{weakEmpty}}</div></sc-if>
+      <sc-for list="{{weak}}" as="w" hint-placeholder-count="1">
+        <button onClick="{{w.go}}" style="width:100%;text-align:left;padding:10px 12px;border:1px solid #fca5a5;border-radius:10px;background:#fef2f2;color:#450a0a;cursor:pointer;display:flex;flex-direction:column;gap:0">
+          <span style="font-weight:700">{{w.tag}}</span>
+          <span style="font-size:14px;color:#7f1d1d">{{w.where}}</span>
+        </button>
+      </sc-for>
+    </section>
+
+    <section style="background:#fff;border:1px solid #d5ded9;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px">
+      <h2 style="margin:0;font-size:18px">{{lblRevision}}</h2>
+      <sc-if value="{{noMarks}}" hint-placeholder-val="{{ true }}"><div style="font-size:15px;color:#475569">{{marksEmpty}}</div></sc-if>
+      <sc-for list="{{marks}}" as="k" hint-placeholder-count="1">
+        <button onClick="{{k.go}}" style="width:100%;text-align:left;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;color:#0f172a;cursor:pointer;display:flex;flex-direction:column;gap:0">
+          <span style="font-weight:600">{{k.snippet}}</span>
+          <span style="font-size:14px;color:#475569">{{k.where}}</span>
+        </button>
+      </sc-for>
+    </section>
+  </aside>
+</div>
+
+<!-- UPI MODAL -->
+<sc-if value="{{modal}}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;top:0;left:0;right:0;bottom:0;z-index:50;background:rgba(5,30,22,.65);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto">
+    <div role="dialog" aria-modal="true" aria-labelledby="pro-title" style="width:100%;max-width:460px;background:#fff;border-radius:18px;overflow:hidden;color:#0f172a">
+      <div style="background:#0b2a20;color:#ecfdf5;padding:20px 24px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+        <div style="display:flex;flex-direction:column;gap:2px">
+          <h2 id="pro-title" style="margin:0;font-size:24px">Pro Pass</h2>
+          <span style="color:#a7f3d0;font-size:15px">{{modalSub}}</span>
+        </div>
+        <button aria-label="Close" onClick="{{closeModal}}" style="flex:none;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div style="padding:22px 24px;display:flex;flex-direction:column;gap:18px">
+        <div style="display:flex;align-items:baseline;gap:6px">
+          <span style="font-size:40px;font-weight:700;line-height:1">₹99</span>
+          <span style="color:#475569">{{perMonth}}</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <sc-for list="{{perks}}" as="pk" hint-placeholder-count="3">
+            <div style="display:flex;gap:10px;align-items:flex-start">
+              <span style="flex:none;width:22px;height:22px;border-radius:50%;background:#047857;color:#fff;display:flex;align-items:center;justify-content:center;margin-top:2px">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+              </span>
+              <span>{{pk.text}}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <label for="upi-id" style="font-weight:600">{{upiLabel}}</label>
+          <input id="upi-id" type="text" placeholder="yourname@upi" value="{{upi}}" onChange="{{onUpi}}" style="min-height:48px;padding:0 14px;border:2px solid #94a3b8;border-radius:10px;font:inherit;color:#0f172a;background:#fff">
+        </div>
+        <button onClick="{{payNow}}" style="min-height:52px;border:0;border-radius:12px;background:#047857;color:#fff;font-weight:700;font-size:18px;cursor:pointer">{{payLabel}}</button>
+        <div style="font-size:13px;color:#475569;text-align:center">{{demoNote}}</div>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2700}}'>
+const T = (ta, en) => ({ ta: ta, en: en });
+const tr = (ta, en, tagTa, tagEn) => [ta, en, tagTa, tagEn];
+const IDS = ['a', 'b', 'c', 'd'];
+const TAMIL_LETTERS = ['அ', 'ஆ', 'இ', 'ஈ'];
+const opt = (ta, en, trap) => ({ ta: ta, en: en, trap: trap || null, plain: false });
+const pl = (t, trap) => ({ ta: t, en: t, trap: trap || null, plain: true });
+
+const AR_OPTS = (trapB, trapC, trapD, trapA) => [
+  opt("கூற்று, காரணம் இரண்டும் சரி; காரணம் கூற்றுக்குச் சரியான விளக்கம்", "Both A and R are true, and R is the correct explanation of A", trapA),
+  opt("கூற்று, காரணம் இரண்டும் சரி; ஆனால் காரணம் கூற்றுக்குச் சரியான விளக்கம் அல்ல", "Both A and R are true, but R is not the correct explanation of A", trapB),
+  opt("கூற்று சரி; காரணம் தவறு", "A is true, but R is false", trapC),
+  opt("கூற்று தவறு; காரணம் சரி", "A is false, but R is true", trapD)
+];
+
+const TIERS = [
+  { id: 'easy', ta: 'எளிது', en: 'Easy', color: '#15803d', free: true },
+  { id: 'normal', ta: 'சாதாரணம்', en: 'Normal', color: '#1d4ed8', free: false },
+  { id: 'medium', ta: 'நடுத்தரம்', en: 'Medium', color: '#c2410c', free: false },
+  { id: 'hard', ta: 'கடினம்', en: 'Hard', color: '#b91c1c', free: false }
+];
+
+const CH = {
+  ci: {
+    id: 'ci', subject: T('திறனறிவு & கணிதம்', 'Aptitude & Maths'),
+    title: T('கூட்டு வட்டி', 'Compound Interest'),
+    sidebarSub: T('8ஆம் வகுப்பு கணிதம் • வாழ்வியல் கணிதம்', '8th Maths · Life Mathematics'),
+    badge: T('8ஆம் வகுப்பு கணிதம் • வாழ்வியல் கணிதம்', '8th Std Maths • Life Mathematics'),
+    points: [
+      T("கூட்டு வட்டியில் ஒவ்வொரு காலத்தின் வட்டியும் அசலுடன் சேர்க்கப்பட்டு, அடுத்த காலத்திற்கு அந்தப் புதிய தொகைக்கே வட்டி கணக்கிடப்படும்.", "In compound interest, each period's interest is added to the principal, and the next period's interest is charged on this larger amount."),
+      T("கூட்டு வட்டி (CI) = தொகை (A) − அசல் (P).", "Compound Interest (CI) = Amount (A) − Principal (P)."),
+      T("ஆண்டுக்கு ஒருமுறை கூட்டினால் n = ஆண்டுகள். அரையாண்டுக்கு: வீதம் r/2, காலம் 2n. காலாண்டுக்கு: வீதம் r/4, காலம் 4n.", "Compounded yearly: n = number of years. Half-yearly: rate r/2, periods 2n. Quarterly: rate r/4, periods 4n.")
+    ],
+    chips: [],
+    box: [
+      T("முதல் ஆண்டில் கூட்டு வட்டியும் தனி வட்டியும் சமம்.", "In the first year, compound interest equals simple interest."),
+      T("இரண்டாம் ஆண்டு முதல் கூட்டு வட்டி, தனி வட்டியை விட அதிகம்.", "From the second year onwards, compound interest is more than simple interest."),
+      T("வட்டிக்கும் வட்டி கணக்கிடப்படுவதால் இது 'வட்டிக்கு வட்டி' எனப்படும்.", "Because interest is charged on interest, CI is often called 'interest on interest'.")
+    ],
+    shortcut: [
+      T("2 ஆண்டுகள்: CI − SI = P × (r/100)².", "For 2 years: CI − SI = P × (r/100)²."),
+      T("2 ஆண்டுகளுக்கான கூட்டு வட்டியின் ஒட்டுமொத்த வீதம் = (2r + r²/100) %.", "Effective rate for 2 years of CI = (2r + r²/100) %.")
+    ],
+    q: {
+      easy: [
+        {
+          id: 'ci-e1', exam: 'TNPSC Group 4 (2024)', v: 'formA', ans: 1,
+          badge: T('8ஆம் வகுப்பு கணிதம் • வாழ்வியல் கணிதம்', '8th Std Maths • Life Mathematics'),
+          stem: T("₹2,000 அசலுக்கு ஆண்டுக்கு 5% வட்டி வீதத்தில், ஆண்டுதோறும் கூட்டப்படும் எனில், 2 ஆண்டுகளுக்கான கூட்டு வட்டி எவ்வளவு?", "Find the compound interest on ₹2,000 for 2 years at 5% per annum, compounded annually."),
+          opts: [
+            pl("₹200", tr("எச்சரிக்கை: நீங்கள் தனி வட்டியைக் (₹200) கணக்கிட்டீர்கள்! 2ஆம் ஆண்டில் வட்டி ₹2,000-க்கு அல்ல, ₹2,100-க்குக் கணக்கிடப்பட வேண்டும்.", "Trap Alert: You calculated Simple Interest (₹200)! In year 2, interest is charged on ₹2,100, not on ₹2,000.", "தனி வட்டி × கூட்டு வட்டி", "Simple vs Compound")),
+            pl("₹205"),
+            pl("₹2,205", tr("எச்சரிக்கை: ₹2,205 என்பது தொகை (Amount), வட்டி அல்ல. கூட்டு வட்டி = தொகை − அசல் = 2,205 − 2,000.", "Trap Alert: ₹2,205 is the Amount, not the interest. CI = Amount − Principal = 2,205 − 2,000.", "தொகை × வட்டி", "Amount vs Interest")),
+            pl("₹210", tr("எச்சரிக்கை: 2ஆம் ஆண்டு வட்டியை (₹105) இருமுறை சேர்த்துவிட்டீர்கள். முதல் ஆண்டு ₹100 + இரண்டாம் ஆண்டு ₹105 = ₹205.", "Trap Alert: You added year-2 interest (₹105) twice. Year 1 ₹100 + Year 2 ₹105 = ₹205.", "ஆண்டுவாரிக் கணக்குப் பிழை", "Year-wise slip"))
+          ],
+          steps: [
+            T("சூத்திரம்: A = P(1 + r/100)ⁿ = 2000 × (1 + 5/100)² = 2000 × (21/20)²", "Use A = P(1 + r/100)ⁿ = 2000 × (1 + 5/100)² = 2000 × (21/20)²"),
+            T("A = 2000 × 441/400 = ₹2,205", "A = 2000 × 441/400 = ₹2,205"),
+            T("CI = A − P = 2,205 − 2,000 = ₹205", "CI = A − P = 2,205 − 2,000 = ₹205")
+          ],
+          short: T("ஆண்டு வாரியாக: 2,000-இல் 5% = ₹100; பிறகு 2,100-இல் 5% = ₹105. மொத்தம் ₹205 — 10 நொடியில்.", "Year by year: 5% of 2,000 = ₹100; then 5% of 2,100 = ₹105. Total ₹205 — in 10 seconds.")
+        },
+        {
+          id: 'ci-e2', exam: 'TNPSC Group 2A (2022)', v: 'formDiff', ans: 1,
+          badge: T('8ஆம் வகுப்பு கணிதம் • வாழ்வியல் கணிதம்', '8th Std Maths • Life Mathematics'),
+          stem: T("₹10,000-க்கு ஆண்டுக்கு 10% வீதத்தில் 2 ஆண்டுகளுக்கான கூட்டு வட்டிக்கும் தனி வட்டிக்கும் உள்ள வேறுபாடு எவ்வளவு?", "What is the difference between the compound interest and the simple interest on ₹10,000 for 2 years at 10% per annum?"),
+          opts: [
+            pl("₹10", tr("எச்சரிக்கை: தசமப் புள்ளிப் பிழை. 10,000 × (0.1)² = 10,000 × 0.01 = ₹100, ₹10 அல்ல.", "Trap Alert: Decimal slip. 10,000 × (0.1)² = 10,000 × 0.01 = ₹100, not ₹10.", "தசமப் புள்ளிப் பிழை", "Decimal slip")),
+            pl("₹100"),
+            pl("₹200", tr("எச்சரிக்கை: நீங்கள் n = 2 ஆல் மீண்டும் பெருக்கிவிட்டீர்கள். 2 ஆண்டுகளுக்கான வர்க்கம் சூத்திரத்திலேயே உள்ளது.", "Trap Alert: You multiplied by n = 2 again. The square for 2 years is already inside the formula.", "இரட்டைப் பெருக்கல்", "Double counting")),
+            pl("₹1,000", tr("எச்சரிக்கை: P × (r/100) = ₹1,000 என்பது ஓராண்டு வட்டி. வீதத்தை வர்க்கப்படுத்த மறந்துவிட்டீர்கள்.", "Trap Alert: P × (r/100) = ₹1,000 is only one year's interest. You forgot to square the rate.", "வர்க்கம் மறதி", "Forgot the square"))
+          ],
+          steps: [
+            T("2 ஆண்டுகளுக்கு: CI − SI = P(r/100)²", "For 2 years: CI − SI = P(r/100)²"),
+            T("= 10,000 × (10/100)² = 10,000 × 1/100", "= 10,000 × (10/100)² = 10,000 × 1/100"),
+            T("= ₹100", "= ₹100")
+          ],
+          short: T("r = 10 எனில் (r/100)² = 1/100. எனவே P-யை 100-ஆல் வகுத்தால் போதும்: 10,000 ÷ 100 = ₹100.", "With r = 10, (r/100)² = 1/100. So just divide P by 100: 10,000 ÷ 100 = ₹100.")
+        }
+      ],
+      normal: [
+        {
+          id: 'ci-n1', exam: 'TNPSC Group 4 (2022)', v: 'formHalf', ans: 1,
+          badge: T('8ஆம் வகுப்பு கணிதம் • வாழ்வியல் கணிதம்', '8th Std Maths • Life Mathematics'),
+          stem: T("₹8,000-க்கு ஆண்டுக்கு 10% வீதத்தில், அரையாண்டுக்கு ஒருமுறை கூட்டப்படும் எனில், 1 ஆண்டுக்கான கூட்டு வட்டி எவ்வளவு?", "Find the compound interest on ₹8,000 for 1 year at 10% per annum, compounded half-yearly."),
+          opts: [
+            pl("₹800", tr("எச்சரிக்கை: இது ஆண்டு வீதத்தில் ஓராண்டு வட்டி (10% × 8,000). அரையாண்டுக் கூட்டலில் இரண்டாம் பாதியில் வட்டிக்கும் வட்டி சேரும்.", "Trap Alert: This is a plain year's interest (10% of 8,000). Half-yearly compounding adds interest on interest in the second half.", "ஆண்டு × அரையாண்டு", "Yearly vs Half-yearly")),
+            pl("₹820"),
+            pl("₹840", tr("எச்சரிக்கை: இரண்டாம் பாதி வட்டியை (₹420) இருமுறை சேர்த்துவிட்டீர்கள். முதல் பாதி ₹400 + இரண்டாம் பாதி ₹420 = ₹820.", "Trap Alert: You doubled the second-half interest (₹420). First half ₹400 + second half ₹420 = ₹820.", "இரட்டைக் கணக்கு", "Double counting")),
+            pl("₹8,820", tr("எச்சரிக்கை: ₹8,820 என்பது தொகை (A). வட்டி = தொகை − அசல்.", "Trap Alert: ₹8,820 is the Amount (A). Interest = Amount − Principal.", "தொகை × வட்டி", "Amount vs Interest"))
+          ],
+          steps: [
+            T("அரையாண்டு வீதம் = 10/2 = 5%; காலங்கள் = 2", "Rate per half-year = 10/2 = 5%; number of periods = 2"),
+            T("A = 8000 × (1 + 5/100)² = 8000 × 1.1025 = ₹8,820", "A = 8000 × (1 + 5/100)² = 8000 × 1.1025 = ₹8,820"),
+            T("CI = 8,820 − 8,000 = ₹820", "CI = 8,820 − 8,000 = ₹820")
+          ],
+          short: T("முதல் பாதி: 8,000-இல் 5% = ₹400. இரண்டாம் பாதி: 8,400-இல் 5% = ₹420. மொத்தம் ₹820.", "First half: 5% of 8,000 = ₹400. Second half: 5% of 8,400 = ₹420. Total ₹820.")
+        }
+      ],
+      medium: [
+        {
+          id: 'ci-m1', exam: 'TNPSC Group 2 (2022)', v: null, ans: 2,
+          badge: T('8ஆம் வகுப்பு கணிதம் • வாழ்வியல் கணிதம்', '8th Std Maths • Life Mathematics'),
+          stem: T("ஒரு நகரத்தின் மக்கள்தொகை 20,000. ஆண்டுக்கு 5% வீதத்தில் உயர்கிறது எனில், 2 ஆண்டுகளுக்குப் பிறகு மக்கள்தொகை எவ்வளவு?", "A town has a population of 20,000, growing at 5% per year. What will the population be after 2 years?"),
+          opts: [
+            pl("21,000", tr("எச்சரிக்கை: இது ஓராண்டுக்குப் பிந்தைய மக்கள்தொகை (20,000 × 1.05).", "Trap Alert: This is the population after only 1 year (20,000 × 1.05).", "ஓராண்டு மட்டும்", "Stopped at 1 year")),
+            pl("22,000", tr("எச்சரிக்கை: இரு ஆண்டுகளும் 20,000-இன் 5% (1,000) சேர்த்துவிட்டீர்கள். 2ஆம் ஆண்டு வளர்ச்சி 21,000-இன் 5% = 1,050.", "Trap Alert: You added 5% of 20,000 (1,000) both years. Year-2 growth is 5% of 21,000 = 1,050.", "தனி × கூட்டு வளர்ச்சி", "Linear vs Compound growth")),
+            pl("22,050"),
+            pl("22,500", tr("எச்சரிக்கை: இதற்குத் தரப்படுத்தப்பட்ட முறை இல்லை — 1.1025-ஐ 1.125 எனத் தவறாகச் சுற்றியிருக்கலாம். 1.05 × 1.05 = 1.1025 எனத் துல்லியமாகக் கணக்கிடுக.", "Trap Alert: No standard method gives this — likely 1.1025 was wrongly rounded up to 1.125. Compute 1.05 × 1.05 = 1.1025 exactly.", "தவறான சுற்றல்", "Rounding error"))
+          ],
+          steps: [
+            T("P = 20,000; r = 5%; n = 2 → A = P(1 + r/100)ⁿ", "P = 20,000; r = 5%; n = 2 → A = P(1 + r/100)ⁿ"),
+            T("= 20,000 × (21/20)² = 20,000 × 441/400", "= 20,000 × (21/20)² = 20,000 × 441/400"),
+            T("= 50 × 441 = 22,050", "= 50 × 441 = 22,050")
+          ],
+          short: T("20,000 × 1.05 = 21,000; பிறகு 21,000 × 1.05 = 22,050.", "20,000 × 1.05 = 21,000; then 21,000 × 1.05 = 22,050.")
+        }
+      ],
+      hard: [
+        {
+          id: 'ci-h1', exam: 'TNPSC Group 1 (2022)', v: null, ans: 1,
+          badge: T('8ஆம் வகுப்பு கணிதம் • வாழ்வியல் கணிதம்', '8th Std Maths • Life Mathematics'),
+          stem: T("ஒரு தொகை கூட்டு வட்டியில் 5 ஆண்டுகளில் இரு மடங்காகிறது. அது எத்தனை ஆண்டுகளில் 8 மடங்காகும்?", "A sum of money doubles itself in 5 years at compound interest. In how many years will it become 8 times?"),
+          opts: [
+            pl("10", tr("எச்சரிக்கை: 10 ஆண்டுகளில் 2 × 2 = 4 மடங்கு மட்டுமே ஆகும்.", "Trap Alert: In 10 years it becomes only 2 × 2 = 4 times.", "இரட்டிப்புக் கணக்கு", "Doubling count")),
+            pl("15"),
+            pl("20", tr("எச்சரிக்கை: 20 ஆண்டுகளில் 2⁴ = 16 மடங்கு ஆகிவிடும்.", "Trap Alert: In 20 years it becomes 2⁴ = 16 times.", "இரட்டிப்புக் கணக்கு", "Doubling count")),
+            pl("35", tr("எச்சரிக்கை: இது தனி வட்டிச் சிந்தனை (7 × 5). கூட்டு வட்டியில் ஒவ்வொரு 5 ஆண்டும் மொத்தத்தை இரட்டிப்பாக்கும்.", "Trap Alert: This is simple-interest thinking (7 × 5). Under CI, every 5 years doubles the whole amount.", "தனி வட்டிச் சிந்தனை", "Simple-interest thinking"))
+          ],
+          steps: [
+            T("2ᵏ = 8 ⇒ k = 3 இரட்டிப்புகள்", "2ᵏ = 8 ⇒ k = 3 doublings"),
+            T("ஒவ்வோர் இரட்டிப்புக்கும் 5 ஆண்டுகள்", "Each doubling takes 5 years"),
+            T("காலம் = 3 × 5 = 15 ஆண்டுகள்", "Time = 3 × 5 = 15 years")
+          ],
+          short: T("2 → 4 → 8: மூன்று இரட்டிப்புகள். 3 × 5 = 15 ஆண்டுகள்.", "2 → 4 → 8: three doublings. 3 × 5 = 15 years.")
+        }
+      ]
+    }
+  },
+
+  acid: {
+    id: 'acid', subject: T('வேதியியல்', 'Chemistry'),
+    title: T('அமிலங்கள், காரங்கள் மற்றும் உப்புகள்', 'Acids, Bases & Salts'),
+    sidebarSub: T('8ஆம் வகுப்பு அறிவியல் • அமிலங்களும் காரங்களும்', '8th Science · Acids and Bases'),
+    badge: T('8ஆம் வகுப்பு அறிவியல் • அமிலங்களும் காரங்களும்', '8th Std Science • Acids and Bases'),
+    points: [
+      T("அமிலம்: நீரில் H⁺ அயனிகளைத் தரும்; புளிப்புச் சுவை; நீல லிட்மஸைச் சிவப்பாக்கும் (pH < 7).", "Acids release H⁺ ions in water, taste sour and turn blue litmus red (pH < 7)."),
+      T("காரம்: நீரில் OH⁻ அயனிகளைத் தரும்; கசப்புச் சுவை; சிவப்பு லிட்மஸை நீலமாக்கும் (pH > 7).", "Bases release OH⁻ ions in water, taste bitter and turn red litmus blue (pH > 7)."),
+      T("நடுநிலையாக்கல்: அமிலம் + காரம் → உப்பு + நீர்.", "Neutralisation: Acid + Base → Salt + Water."),
+      T("pH அளவுகோல் 0 முதல் 14 வரை; நடுநிலை = 7. ஒவ்வொரு pH அலகும் H⁺ செறிவில் 10 மடங்கு வேறுபாடு.", "The pH scale runs from 0 to 14; neutral = 7. Each pH unit is a 10-fold change in H⁺ concentration.")
+    ],
+    chips: [],
+    box: [
+      T("pH அளவுகோலை 1909-இல் சோரன்சன் (S.P.L. Sørensen) அறிமுகப்படுத்தினார்.", "The pH scale was introduced by S.P.L. Sørensen in 1909."),
+      T("மனித இரத்தத்தின் pH சுமார் 7.4; எலுமிச்சைச் சாற்றின் pH சுமார் 2.", "Human blood has a pH of about 7.4; lemon juice has a pH of about 2."),
+      T("சுத்தமான நீரின் pH = 7 — நடுநிலை.", "Pure water has pH 7 — it is neutral.")
+    ],
+    shortcut: [
+      T("pH + pOH = 14. வலிமை மிகு அமிலம் 10⁻ⁿ M எனில் pH = n.", "pH + pOH = 14. A strong acid of 10⁻ⁿ M has pH = n."),
+      T("உப்பின் இயல்பை வலிமையான பெற்றோர் தீர்மானிக்கும்: வலிமை மிகு காரம் + வலிமை குன்றிய அமிலம் → காரத்தன்மை.", "The stronger parent decides the salt's nature: strong base + weak acid → basic salt; strong acid + weak base → acidic salt.")
+    ],
+    q: {
+      easy: [
+        {
+          id: 'ac-e1', exam: 'TNPSC Group 4 (2024)', v: 'ph', ans: 0,
+          badge: T('8ஆம் வகுப்பு அறிவியல் • அமிலங்களும் காரங்களும்', '8th Std Science • Acids and Bases'),
+          stem: T("படத்தில் காட்டப்பட்டுள்ள pH அளவுகோலில், நீல லிட்மஸ் தாளைச் சிவப்பாக மாற்றும் கரைசல் எது?", "On the pH scale shown, which solution will turn blue litmus paper red?"),
+          opts: [
+            pl("A"),
+            pl("B", tr("எச்சரிக்கை: B தூய நீர் (pH 7) — நடுநிலை. லிட்மஸ் நிறத்தை மாற்றாது.", "Trap Alert: B is pure water (pH 7) — neutral. It changes neither litmus colour.", "நடுநிலை × அமிலம்", "Neutral vs Acid")),
+            pl("C", tr("எச்சரிக்கை: C சமையல் சோடா (காரம்). இது சிவப்பு லிட்மஸை நீலமாக்கும்; நீல லிட்மஸை அல்ல.", "Trap Alert: C is baking soda (a base). It turns red litmus blue, not blue litmus red.", "அமிலம் × காரம்", "Acid vs Base")),
+            pl("D", tr("எச்சரிக்கை: D வலிமை மிகு காரம் (pH 13). நீல லிட்மஸ் நீலமாகவே இருக்கும்.", "Trap Alert: D is a strong base (pH 13). Blue litmus stays blue.", "அமிலம் × காரம்", "Acid vs Base"))
+          ],
+          steps: [
+            T("நீல லிட்மஸ் சிவப்பாக மாறுவது அமிலக் கரைசலில் மட்டுமே (pH < 7).", "Blue litmus turns red only in an acid (pH < 7)."),
+            T("அளவுகோலில் 7-க்கு இடப்புறம் இருக்கும் ஒரே குறி A (pH ≈ 2, எலுமிச்சைச் சாறு).", "Only mark A (pH ≈ 2, lemon juice) lies to the left of 7.")
+          ],
+          short: T("இடப்புறம் (சிவப்புப் பகுதி) = அமிலம். 7-க்குக் குறைவான ஒரே குறி A.", "Left side (red zone) = acid. A is the only mark below 7.")
+        },
+        {
+          id: 'ac-e2', exam: 'TNPSC Group 2A (2022)', v: 'eq', ans: 1,
+          badge: T('10ஆம் வகுப்பு அறிவியல் • வேதிவினைகளின் வகைகள்', '10th Std Science • Types of Chemical Reactions'),
+          stem: T("சுண்ணாம்புக் கல்லை (CaCO₃) வெப்பப்படுத்தும்போது கீழ்க்காணும் வினை நிகழ்கிறது. இது எவ்வகை வேதிவினை?", "Heating limestone (CaCO₃) gives the reaction shown below. What type of reaction is this?"),
+          opts: [
+            opt("சேர்க்கை வினை", "Combination reaction", tr("எச்சரிக்கை: சேர்க்கை வினையில் பல வினைபடுபொருள்கள் ஒரே விளைபொருளாகும். இங்கே ஒன்று பலவாகப் பிரிகிறது.", "Trap Alert: In a combination reaction, many reactants make ONE product. Here ONE reactant splits into two.", "சேர்க்கை × சிதைவு", "Combination vs Decomposition")),
+            opt("சிதைவு வினை", "Decomposition reaction", null),
+            opt("இடப்பெயர்ச்சி வினை", "Displacement reaction", tr("எச்சரிக்கை: இடப்பெயர்ச்சியில் வீரியமிக்க தனிமம் வேறொரு தனிமத்தை இடம்பெயர்க்கும். இங்கே அப்படி எதுவும் இல்லை.", "Trap Alert: Displacement needs a more reactive element to replace another. Nothing like that happens here.", "இடப்பெயர்ச்சி × சிதைவு", "Displacement vs Decomposition")),
+            opt("இரட்டை இடப்பெயர்ச்சி வினை", "Double displacement reaction", tr("எச்சரிக்கை: இரட்டை இடப்பெயர்ச்சியில் இரு சேர்மங்கள் அயனிகளைப் பரிமாறும். இங்கே ஒரே சேர்மம்தான் உள்ளது.", "Trap Alert: Double displacement swaps ions between TWO compounds. Here there is only one compound.", "இரட்டை இடப்பெயர்ச்சி × சிதைவு", "Double displacement vs Decomposition"))
+          ],
+          steps: [
+            T("வினைபடுபொருள் ஒன்று (CaCO₃); விளைபொருள்கள் இரண்டு (CaO, CO₂).", "One reactant (CaCO₃); two products (CaO, CO₂)."),
+            T("ஒரு சேர்மம் எளிய பொருள்களாகப் பிரிகிறது ⇒ சிதைவு வினை; வெப்பம் (Δ) தேவை ⇒ வெப்பச் சிதைவு.", "One compound breaks into simpler substances ⇒ decomposition; heat (Δ) is needed ⇒ thermal decomposition.")
+          ],
+          short: T("ஒன்று → பல = சிதைவு. பல → ஒன்று = சேர்க்கை.", "One → many = decomposition. Many → one = combination.")
+        }
+      ],
+      normal: [
+        {
+          id: 'ac-n1', exam: 'TNPSC Group 4 (2022)', v: 'eq', ans: 1,
+          badge: T('10ஆம் வகுப்பு அறிவியல் • அணுக்களும் மூலக்கூறுகளும்', '10th Std Science • Atoms and Molecules'),
+          stem: T("10 கிராம் CaCO₃-ஐ முழுமையாக வெப்பப்படுத்தினால் கிடைக்கும் CaO-வின் நிறை எவ்வளவு? (Ca = 40, C = 12, O = 16)", "How much CaO is obtained on completely heating 10 g of CaCO₃? (Ca = 40, C = 12, O = 16)"),
+          opts: [
+            pl("4.4 g", tr("எச்சரிக்கை: 4.4 g என்பது CO₂-வின் நிறை (44/100 × 10). நீங்கள் மற்றொரு விளைபொருளைக் கணக்கிட்டீர்கள்.", "Trap Alert: 4.4 g is the mass of CO₂ (44/100 × 10). You found the other product.", "தவறான விளைபொருள்", "Wrong product")),
+            pl("5.6 g"),
+            pl("10 g", tr("எச்சரிக்கை: நிறை அழிவின்மை விதிப்படி CaO + CO₂ = 10 g. CaO மட்டும் 10 g அல்ல.", "Trap Alert: By conservation of mass, CaO + CO₂ = 10 g together. CaO alone cannot be 10 g.", "நிறை அழிவின்மை", "Conservation of mass")),
+            pl("5.0 g", tr("எச்சரிக்கை: நீங்கள் பாதி நிறை என்று ஊகித்தீர்கள். மோலார் நிறைகளைப் பயன்படுத்துக: 56/100.", "Trap Alert: You assumed half the mass. Use molar masses instead: 56/100.", "ஊகக் கணக்கு", "Guesswork"))
+          ],
+          steps: [
+            T("CaCO₃ = 40 + 12 + (3 × 16) = 100 g/mol; CaO = 40 + 16 = 56 g/mol", "CaCO₃ = 40 + 12 + (3 × 16) = 100 g/mol; CaO = 40 + 16 = 56 g/mol"),
+            T("100 g CaCO₃ → 56 g CaO", "100 g CaCO₃ → 56 g CaO"),
+            T("10 g CaCO₃ → 10 × 56/100 = 5.6 g CaO", "10 g CaCO₃ → 10 × 56/100 = 5.6 g CaO")
+          ],
+          short: T("100 → 56 + 44. 10 g-க்குத் தசமப் புள்ளியை ஓரிடம் இடப்புறம் நகர்த்துக: 5.6 g CaO + 4.4 g CO₂.", "100 → 56 + 44. For 10 g, shift the decimal one place left: 5.6 g CaO + 4.4 g CO₂.")
+        }
+      ],
+      medium: [
+        {
+          id: 'ac-m1', exam: 'TNPSC Group 2 (2022)', v: null, ans: 1,
+          badge: T('10ஆம் வகுப்பு அறிவியல் • கரைசல்கள்', '10th Std Science • Solutions'),
+          stem: T("0.001 M HCl கரைசலின் pH மதிப்பு என்ன? (HCl முழுமையாக அயனியாகிறது)", "What is the pH of a 0.001 M HCl solution? (HCl ionises completely)"),
+          opts: [
+            pl("1", tr("எச்சரிக்கை: 0.001 = 10⁻³. அடுக்கு 3, எனவே pH = 3; 1 அல்ல.", "Trap Alert: 0.001 = 10⁻³. The exponent is 3, so pH = 3, not 1.", "அடுக்குப் பிழை", "Exponent slip")),
+            pl("3"),
+            pl("11", tr("எச்சரிக்கை: 11 என்பது pOH (14 − 3). கேட்கப்பட்டது pH.", "Trap Alert: 11 is the pOH (14 − 3). The question asks for pH.", "pH × pOH", "pH vs pOH")),
+            pl("0.001", tr("எச்சரிக்கை: 0.001 என்பது செறிவு; pH அல்ல. pH = −log[H⁺].", "Trap Alert: 0.001 is the concentration, not the pH. pH = −log[H⁺].", "செறிவு × pH", "Concentration vs pH"))
+          ],
+          steps: [
+            T("HCl → H⁺ + Cl⁻ ; [H⁺] = 0.001 = 10⁻³ M", "HCl → H⁺ + Cl⁻ ; [H⁺] = 0.001 = 10⁻³ M"),
+            T("pH = −log₁₀[H⁺] = −log₁₀(10⁻³)", "pH = −log₁₀[H⁺] = −log₁₀(10⁻³)"),
+            T("pH = 3", "pH = 3")
+          ],
+          short: T("வலிமை மிகு அமிலம் 10⁻ⁿ M எனில் pH = n. இங்கே n = 3.", "Strong acid of 10⁻ⁿ M ⇒ pH = n. Here n = 3.")
+        }
+      ],
+      hard: [
+        {
+          id: 'ac-h1', exam: 'TNPSC Group 1 (2022)', v: 'ar', ans: 2,
+          badge: T('10ஆம் வகுப்பு அறிவியல் • வேதிவினைகளின் வகைகள்', '10th Std Science • Types of Chemical Reactions'),
+          stem: T("கூற்று (A) மற்றும் காரணம் (R) ஆகியவற்றை ஆராய்ந்து, சரியான விடையைத் தேர்ந்தெடுக்க.", "Examine Assertion (A) and Reason (R), and choose the correct answer."),
+          ar: {
+            a: T("சோடியம் கார்பனேட் கரைசல் சிவப்பு லிட்மஸை நீலமாக மாற்றும்.", "Aqueous sodium carbonate turns red litmus paper blue."),
+            r: T("சோடியம் கார்பனேட் ஒரு வலிமை மிகு அமிலம் மற்றும் வலிமை குன்றிய காரத்தின் உப்பு.", "Sodium carbonate is the salt of a strong acid and a weak base.")
+          },
+          opts: AR_OPTS(
+            tr("எச்சரிக்கை: R தவறு. Na₂CO₃ உருவாவது வலிமை குன்றிய அமிலம் (H₂CO₃) மற்றும் வலிமை மிகு காரம் (NaOH) இவற்றிலிருந்து.", "Trap Alert: R is false. Na₂CO₃ comes from the WEAK acid H₂CO₃ and the STRONG base NaOH.", "உப்பின் பெற்றோர்", "Parents of the salt"),
+            null,
+            tr("எச்சரிக்கை: கூற்று (A) சரி — Na₂CO₃ கரைசல் காரத்தன்மை உடையது, எனவே 'A தவறு' என்பது பிழை.", "Trap Alert: A is actually true — Na₂CO₃ solution is basic, so 'A is false' is wrong.", "கூற்றை மதிப்பிடுதல்", "Judging the assertion"),
+            tr("எச்சரிக்கை: R தவறு என்பதால் 'இரண்டும் சரி' என்ற தேர்வு பொருந்தாது. வலிமை மிகு காரம் + வலிமை குன்றிய அமிலம் = காரத்தன்மை உப்பு.", "Trap Alert: R is false, so 'both true' cannot hold. Strong base + weak acid gives a basic salt.", "உப்பின் பெற்றோர்", "Parents of the salt")
+          ),
+          steps: [
+            T("A: Na₂CO₃ கரைசல் காரத்தன்மை உடையது (நீராற்பகுப்பு) ⇒ சிவப்பு லிட்மஸ் நீலமாகும் ⇒ A சரி.", "A: Na₂CO₃ solution is basic (hydrolysis) ⇒ red litmus turns blue ⇒ A is true."),
+            T("R: Na₂CO₃ = NaOH (வலிமை மிகு காரம்) + H₂CO₃ (வலிமை குன்றிய அமிலம்) ⇒ R தவறு.", "R: Na₂CO₃ = NaOH (strong base) + H₂CO₃ (weak acid) ⇒ R is false."),
+            T("முடிவு: A சரி; R தவறு.", "Conclusion: A is true; R is false.")
+          ],
+          short: T("வலிமையானதே வெல்லும்: வலிமை மிகு காரம் + வலிமை குன்றிய அமிலம் → காரம்; வலிமை மிகு அமிலம் + வலிமை குன்றிய காரம் → அமிலம்; இரண்டும் வலிமை மிகு → நடுநிலை.", "The stronger parent wins: strong base + weak acid → basic; strong acid + weak base → acidic; both strong → neutral.")
+        }
+      ]
+    }
+  },
+
+  sangam: {
+    id: 'sangam', subject: T('அலகு 8: தமிழக வரலாறு', 'Unit 8: History of TN'),
+    title: T('சங்க காலமும் கீழடியும்', 'Sangam Era & Keezhadi'),
+    sidebarSub: T('11ஆம் வகுப்பு வரலாறு • தொடக்கத் தமிழ்ச் சமூகம்', '11th History · Early Tamil Society'),
+    badge: T('11ஆம் வகுப்பு வரலாறு • தொடக்கத் தமிழ்ச் சமூகமும் பண்பாடும்', '11th Std History • Early Tamil Society and Culture'),
+    points: [
+      T("சங்க காலம் (சுமார் கி.மு. 300 – கி.பி. 300) தமிழ் இலக்கியத்தின் தொடக்க காலம். மதுரையில் பாண்டியர் ஆதரவில் தமிழ்ச் சங்கங்கள் செயல்பட்டதாகக் கூறப்படுகிறது.", "The Sangam Age (c. 300 BCE – 300 CE) is the earliest phase of Tamil literature. Tamil Sangams are said to have flourished at Madurai under Pandya patronage."),
+      T("சங்க இலக்கியம்: எட்டுத்தொகை (8) + பத்துப்பாட்டு (10) = 18 மேல்கணக்கு நூல்கள். தொல்காப்பியம் தமிழின் தொன்மையான இலக்கண நூல்.", "Sangam literature: Ettuthokai (8) + Pathuppattu (10) = the 18 'Melkanakku' works. Tolkappiyam is the oldest surviving Tamil grammar."),
+      T("ஐந்திணைகள்: குறிஞ்சி, முல்லை, மருதம், நெய்தல், பாலை.", "The five Tinais: Kurinji, Mullai, Marutham, Neithal and Palai."),
+      T("கீழடி: சிவகங்கை மாவட்டம், வைகை ஆற்றங்கரை. தமிழி (தமிழ்-பிராமி) எழுத்துப் பொறிப்புடைய பானை ஓடுகள் கிடைத்துள்ளன.", "Keezhadi: Sivaganga district, on the banks of the Vaigai. Potsherds with Tamil-Brahmi (Tamizhi) inscriptions have been found.")
+    ],
+    chips: [
+      { name: T('குறிஞ்சி', 'Kurinji'), land: T('மலையும் மலை சார்ந்த இடமும்', 'Hills') },
+      { name: T('முல்லை', 'Mullai'), land: T('காடும் காடு சார்ந்த இடமும்', 'Forests') },
+      { name: T('மருதம்', 'Marutham'), land: T('வயலும் வயல் சார்ந்த இடமும்', 'Farmland') },
+      { name: T('நெய்தல்', 'Neithal'), land: T('கடலும் கடல் சார்ந்த இடமும்', 'Seashore') },
+      { name: T('பாலை', 'Palai'), land: T('வறண்ட நிலம்', 'Arid land') }
+    ],
+    box: [
+      T("கீழடி அகழாய்வு 2014-இல் இந்தியத் தொல்லியல் துறையால் தொடங்கப்பட்டது; பின்னர் தமிழ்நாடு அரசுத் தொல்லியல் துறை தொடர்ந்தது.", "Keezhadi excavation began in 2014 under the Archaeological Survey of India; the Tamil Nadu State Department of Archaeology later continued it."),
+      T("கீழடிப் படிவுகளின் கார்பன் காலக்கணிப்பு சுமார் கி.மு. 6ஆம் நூற்றாண்டைக் குறிக்கிறது.", "Carbon dating of the Keezhadi deposits points to about the 6th century BCE."),
+      T("செங்கல் கட்டுமானங்களும் மட்பாண்டங்களும் வெளிப்பட்டுள்ளன.", "Brick structures and pottery have been unearthed.")
+    ],
+    shortcut: [
+      T("கீழடி = சிவகங்கை · அழகன்குளம் = இராமநாதபுரம் · ஆதிச்சநல்லூர் = தூத்துக்குடி · கொடுமணல் = ஈரோடு.", "Keezhadi = Sivaganga · Alagankulam = Ramanathapuram · Adichanallur = Thoothukudi · Kodumanal = Erode."),
+      T("மேல்கணக்கு = எட்டுத்தொகை (8) + பத்துப்பாட்டு (10) = 18. கீழ்க்கணக்கு = 18 அறநூல்கள்.", "Melkanakku = Ettuthokai (8) + Pathuppattu (10) = 18. Keezhkanakku = 18 didactic works.")
+    ],
+    q: {
+      easy: [
+        {
+          id: 'sg-e1', exam: 'TNPSC Group 4 (2024)', v: null, ans: 1,
+          badge: T('11ஆம் வகுப்பு வரலாறு • தொடக்கத் தமிழ்ச் சமூகமும் பண்பாடும்', '11th Std History • Early Tamil Society and Culture'),
+          stem: T("கீழடி அகழாய்வுத் தளம் அமைந்துள்ள மாவட்டம் எது?", "In which district is the Keezhadi excavation site located?"),
+          opts: [
+            opt("மதுரை", "Madurai", tr("எச்சரிக்கை: கீழடி மதுரைக்கு அருகில் உள்ளது; ஆனால் அது சிவகங்கை மாவட்டத்தில் உள்ளது.", "Trap Alert: Keezhadi is near Madurai city, but it falls under Sivaganga district.", "அருகிலுள்ள நகரம்", "Nearest-city trap")),
+            opt("சிவகங்கை", "Sivaganga", null),
+            opt("தஞ்சாவூர்", "Thanjavur", tr("எச்சரிக்கை: தஞ்சாவூர் சோழர் மையம்; கீழடி சங்க காலத் தளம் வைகைக் கரையில் உள்ளது.", "Trap Alert: Thanjavur is the Chola heartland; Keezhadi is a Sangam-age site on the Vaigai.", "காலக் குழப்பம்", "Era confusion")),
+            opt("இராமநாதபுரம்", "Ramanathapuram", tr("எச்சரிக்கை: இராமநாதபுரத்தில் உள்ளது அழகன்குளம் (சங்ககாலத் துறைமுகம்) — வேறு தளம்.", "Trap Alert: Ramanathapuram has Alagankulam (a Sangam-age port) — a different site.", "தளக் குழப்பம்", "Site confusion"))
+          ],
+          steps: [
+            T("கீழடி வைகை ஆற்றங்கரையில், மதுரைக்கு அருகில் உள்ளது.", "Keezhadi lies on the bank of the Vaigai, close to Madurai."),
+            T("நிர்வாக ரீதியாக அது சிவகங்கை மாவட்டத்தைச் சேர்ந்தது.", "Administratively, it belongs to Sivaganga district.")
+          ],
+          short: T("கீழடி = சிவகங்கை · அழகன்குளம் = இராமநாதபுரம் · ஆதிச்சநல்லூர் = தூத்துக்குடி · கொடுமணல் = ஈரோடு.", "Keezhadi = Sivaganga · Alagankulam = Ramanathapuram · Adichanallur = Thoothukudi · Kodumanal = Erode.")
+        },
+        {
+          id: 'sg-e2', exam: 'TNPSC Group 2A (2022)', v: 'match', ans: 0,
+          badge: T('11ஆம் வகுப்பு வரலாறு • தொடக்கத் தமிழ்ச் சமூகமும் பண்பாடும்', '11th Std History • Early Tamil Society and Culture'),
+          stem: T("ஐந்திணைகளை அவற்றுக்குரிய நிலங்களுடன் பொருத்துக.", "Match the Tinais with their landscapes."),
+          match: {
+            headL: T('பட்டியல் I (திணை)', 'List I (Tinai)'),
+            headR: T('பட்டியல் II (நிலம்)', 'List II (Landscape)'),
+            hint: T('விடைகளில் உள்ள எண்கள் A, B, C, D வரிசையில் உள்ளன.', 'The numbers in each option are codes for A, B, C, D in order.'),
+            rows: [
+              { k: 'A', l: T('குறிஞ்சி', 'Kurinji'), n: '1', r: T('கடற்கரை', 'Seashore') },
+              { k: 'B', l: T('முல்லை', 'Mullai'), n: '2', r: T('காடு', 'Forest') },
+              { k: 'C', l: T('மருதம்', 'Marutham'), n: '3', r: T('மலை', 'Hills') },
+              { k: 'D', l: T('நெய்தல்', 'Neithal'), n: '4', r: T('வயல்', 'Farmland') }
+            ]
+          },
+          opts: [
+            pl("3 – 2 – 4 – 1"),
+            pl("2 – 3 – 4 – 1", tr("எச்சரிக்கை: குறிஞ்சி, முல்லை இரண்டையும் மாற்றிவிட்டீர்கள். குறிஞ்சி = மலை (3); முல்லை = காடு (2).", "Trap Alert: You swapped Kurinji and Mullai. Kurinji = Hills (3); Mullai = Forest (2).", "முதல் இணை மாற்றம்", "First pair swapped")),
+            pl("3 – 2 – 1 – 4", tr("எச்சரிக்கை: கடைசி இரண்டை மாற்றிவிட்டீர்கள். மருதம் = வயல் (4); நெய்தல் = கடற்கரை (1).", "Trap Alert: You swapped the last two. Marutham = Farmland (4); Neithal = Seashore (1).", "கடைசி இணை மாற்றம்", "Last pair swapped")),
+            pl("1 – 4 – 3 – 2", tr("எச்சரிக்கை: எல்லா இணைகளும் தவறு. மனப்பாடம்: மலை–குறிஞ்சி, காடு–முல்லை, வயல்–மருதம், கடல்–நெய்தல்.", "Trap Alert: Every pair is wrong. Recall: hills–Kurinji, forest–Mullai, farmland–Marutham, sea–Neithal.", "நினைவுப் பிழை", "Recall failure"))
+          ],
+          steps: [
+            T("குறிஞ்சி → மலை (3); முல்லை → காடு (2)", "Kurinji → Hills (3); Mullai → Forest (2)"),
+            T("மருதம் → வயல் (4); நெய்தல் → கடற்கரை (1)", "Marutham → Farmland (4); Neithal → Seashore (1)"),
+            T("குறியீடு: 3 – 2 – 4 – 1", "Code: 3 – 2 – 4 – 1")
+          ],
+          short: T("மலை–குறிஞ்சி · காடு–முல்லை · வயல்–மருதம் · கடல்–நெய்தல் · வறண்ட நிலம்–பாலை.", "Hills–Kurinji · Forest–Mullai · Farmland–Marutham · Sea–Neithal · Arid land–Palai.")
+        }
+      ],
+      normal: [
+        {
+          id: 'sg-n1', exam: 'TNPSC Group 4 (2022)', v: null, ans: 0,
+          badge: T('11ஆம் வகுப்பு வரலாறு • தொடக்கத் தமிழ்ச் சமூகமும் பண்பாடும்', '11th Std History • Early Tamil Society and Culture'),
+          stem: T("சிலப்பதிகாரத்தை இயற்றியவர் யார்?", "Who is the author of the Tamil epic Silappathikaram?"),
+          opts: [
+            opt("இளங்கோவடிகள்", "Ilango Adigal", null),
+            opt("சீத்தலைச் சாத்தனார்", "Sithalai Sathanar", tr("எச்சரிக்கை: சீத்தலைச் சாத்தனார் இரட்டைக் காப்பியமான மணிமேகலையை இயற்றியவர்.", "Trap Alert: Sithalai Sathanar wrote Manimekalai, the twin epic.", "இரட்டைக் காப்பியம்", "Twin-epic mix-up")),
+            opt("தொல்காப்பியர்", "Tolkappiyar", tr("எச்சரிக்கை: தொல்காப்பியர் இயற்றியது தொல்காப்பியம் என்னும் இலக்கண நூல்.", "Trap Alert: Tolkappiyar wrote the grammar work Tolkappiyam.", "இலக்கணம் × காப்பியம்", "Grammar vs Epic")),
+            opt("திருத்தக்கதேவர்", "Thiruttakka Thevar", tr("எச்சரிக்கை: திருத்தக்கதேவர் இயற்றியது சீவக சிந்தாமணி (சமணக் காப்பியம்).", "Trap Alert: Thiruttakka Thevar wrote Sivaka Sinthamani, a Jain epic.", "காப்பியக் குழப்பம்", "Epic mix-up"))
+          ],
+          steps: [
+            T("சிலப்பதிகாரம் — இளங்கோவடிகள்.", "Silappathikaram — Ilango Adigal."),
+            T("இரட்டைக் காப்பியங்கள்: சிலப்பதிகாரம் + மணிமேகலை.", "The twin epics: Silappathikaram + Manimekalai.")
+          ],
+          short: T("இளங்கோ – சிலம்பு · சாத்தனார் – மணிமேகலை · திருத்தக்கதேவர் – சீவக சிந்தாமணி.", "Ilango – Silambu · Sathanar – Manimekalai · Thiruttakka Thevar – Sivaka Sinthamani.")
+        }
+      ],
+      medium: [
+        {
+          id: 'sg-m1', exam: 'TNPSC Group 2 (2022)', v: null, ans: 3,
+          badge: T('11ஆம் வகுப்பு வரலாறு • தொடக்கத் தமிழ்ச் சமூகமும் பண்பாடும்', '11th Std History • Early Tamil Society and Culture'),
+          stem: T("பின்வருவனவற்றுள் எட்டுத்தொகை நூல்களில் அடங்காதது எது?", "Which of the following is NOT part of the Ettuthokai (Eight Anthologies)?"),
+          opts: [
+            opt("நற்றிணை", "Natrinai", tr("எச்சரிக்கை: நற்றிணை எட்டுத்தொகையில் உள்ளது. கேள்வி 'அடங்காதது' என்பதைக் கவனிக்க.", "Trap Alert: Natrinai IS in Ettuthokai. Note the question asks for the one that is NOT.", "'அல்லாதது' கேள்வி", "Reverse-question trap")),
+            opt("குறுந்தொகை", "Kuruntokai", tr("எச்சரிக்கை: குறுந்தொகை எட்டுத்தொகையில் உள்ளது.", "Trap Alert: Kuruntokai IS in Ettuthokai.", "'அல்லாதது' கேள்வி", "Reverse-question trap")),
+            opt("பதிற்றுப்பத்து", "Pathirruppathu", tr("எச்சரிக்கை: 'பத்து' என முடிவதால் பத்துப்பாட்டு என எண்ணாதீர்; பதிற்றுப்பத்து எட்டுத்தொகை நூல்.", "Trap Alert: The word 'pathu' tempts you to think Pathuppattu, but Pathirruppathu is an Ettuthokai work.", "பெயர் மயக்கம்", "Name-alike trap")),
+            opt("முல்லைப்பாட்டு", "Mullaippattu", null)
+          ],
+          steps: [
+            T("எட்டுத்தொகை: நற்றிணை, குறுந்தொகை, ஐங்குறுநூறு, பதிற்றுப்பத்து, பரிபாடல், கலித்தொகை, அகநானூறு, புறநானூறு.", "Ettuthokai: Natrinai, Kuruntokai, Ainkurunuru, Pathirruppathu, Paripadal, Kalithokai, Akananuru, Purananuru."),
+            T("முல்லைப்பாட்டு பத்துப்பாட்டைச் சேர்ந்தது (நப்பூதனார்).", "Mullaippattu belongs to Pathuppattu (by Napputhanar).")
+          ],
+          short: T("அகம்: நற்றிணை, குறுந்தொகை, ஐங்குறுநூறு, கலித்தொகை, அகநானூறு · புறம்: புறநானூறு, பதிற்றுப்பத்து · இரண்டும்: பரிபாடல்.", "Akam: Natrinai, Kuruntokai, Ainkurunuru, Kalithokai, Akananuru · Puram: Purananuru, Pathirruppathu · Both: Paripadal.")
+        }
+      ],
+      hard: [
+        {
+          id: 'sg-h1', exam: 'TNPSC Group 1 (2022)', v: 'stmts', ans: 1,
+          badge: T('11ஆம் வகுப்பு வரலாறு • தொடக்கத் தமிழ்ச் சமூகமும் பண்பாடும்', '11th Std History • Early Tamil Society and Culture'),
+          stem: T("கீழடி அகழாய்வு குறித்த பின்வரும் கூற்றுகளில் எவை சரி?", "Which of the following statements about the Keezhadi excavation are correct?"),
+          stmts: [
+            T("இது சிவகங்கை மாவட்டத்தில் வைகை ஆற்றங்கரையில் அமைந்துள்ளது.", "It lies in Sivaganga district on the bank of the Vaigai."),
+            T("தமிழி (தமிழ்-பிராமி) எழுத்துப் பொறிப்புடைய பானை ஓடுகள் கிடைத்துள்ளன.", "Potsherds with Tamil-Brahmi (Tamizhi) inscriptions have been found."),
+            T("கார்பன் காலக்கணிப்பு சுமார் கி.மு. 6ஆம் நூற்றாண்டைக் குறிக்கிறது.", "Carbon dating points to about the 6th century BCE."),
+            T("தொடக்கத்திலிருந்தே தமிழ்நாடு அரசுத் தொல்லியல் துறை மட்டுமே இங்கு அகழாய்வு செய்தது.", "From the very beginning, only the Tamil Nadu State Department of Archaeology excavated here.")
+          ],
+          opts: [
+            pl("1, 2", tr("எச்சரிக்கை: கூற்று 3-உம் சரி. கார்பன் காலக்கணிப்பு கி.மு. 6ஆம் நூற்றாண்டைக் காட்டுகிறது.", "Trap Alert: Statement 3 is also correct — carbon dating points to the 6th century BCE.", "முழுமையற்ற விடை", "Incomplete answer")),
+            pl("1, 2, 3"),
+            pl("2, 3, 4", tr("எச்சரிக்கை: கூற்று 4 தவறு. தொடக்க அகழாய்வை 2014-இல் இந்தியத் தொல்லியல் துறை செய்தது; கூற்று 1-உம் சரி.", "Trap Alert: Statement 4 is false — the Archaeological Survey of India began the digs in 2014. Statement 1 is also correct.", "'மட்டுமே' கூற்று", "'Only' statement trap")),
+            pl("1, 3, 4", tr("எச்சரிக்கை: கூற்று 4 தவறு; கூற்று 2 சரி.", "Trap Alert: Statement 4 is false; statement 2 is correct.", "'மட்டுமே' கூற்று", "'Only' statement trap"))
+          ],
+          steps: [
+            T("1 ✔ (வைகை, சிவகங்கை) · 2 ✔ (தமிழி பானை ஓடுகள்) · 3 ✔ (சுமார் கி.மு. 6ஆம் நூற்றாண்டு).", "1 ✔ (Vaigai, Sivaganga) · 2 ✔ (Tamizhi potsherds) · 3 ✔ (about 6th century BCE)."),
+            T("4 ✘ — அகழாய்வு 2014-இல் இந்தியத் தொல்லியல் துறையால் தொடங்கப்பட்டது.", "4 ✘ — the excavation was started by the ASI in 2014."),
+            T("சரியான தொகுப்பு: 1, 2, 3", "Correct set: 1, 2, 3")
+          ],
+          short: T("'மட்டுமே', 'தொடக்கத்திலிருந்தே' போன்ற முழுமைச் சொற்கள் இருந்தால் அந்தக் கூற்று பெரும்பாலும் தவறு.", "Absolute words like 'only' and 'from the very beginning' usually mark a false statement.")
+        }
+      ]
+    }
+  }
+};
+
+const ORDER = ['ci', 'acid', 'sangam'];
+const SEED_DONE = { ratio: true, periodic: true };
+
+const DEF = { lang: 'both', chapter: 'ci', tier: 'easy', pro: false, modal: false, side: true, answers: {}, sol: {}, marks: {}, upi: '' };
+
+class Component extends DCLogic {
+  renderVals() {
+    const S = Object.assign({}, DEF, this.state || {});
+    const set = (o) => this.setState(o);
+    const showTa = S.lang !== 'en';
+    const showEn = S.lang !== 'ta';
+    const both = S.lang === 'both';
+    const one = (t) => (S.lang === 'ta' ? t.ta : t.en);
+    const j = (t) => (S.lang === 'ta' ? t.ta : S.lang === 'en' ? t.en : t.en + ' · ' + t.ta);
+    const enStyle = both ? 'color:#334155' : 'color:#0f172a';
+    const enStyleDark = both ? 'color:#a7f3d0' : 'color:#ecfdf5';
+    const bi = (t, extra) => Object.assign({ ta: t.ta, en: t.en, sT: showTa, sE: showEn, enStyle: enStyle, enStyleDark: enStyleDark }, extra || {});
+
+    const ch = CH[S.chapter];
+    const tierDef = TIERS.find((t) => t.id === S.tier);
+    const locked = !tierDef.free && !S.pro;
+
+    /* ---------- top bar ---------- */
+    const segStyle = (on) => 'min-height:44px;min-width:64px;padding:0 16px;border:0;border-radius:999px;font-weight:700;cursor:pointer;' + (on ? 'background:#34d399;color:#04241a;' : 'background:transparent;color:#d1fae5;');
+    const langs = [{ id: 'ta', label: 'தமிழ்' }, { id: 'en', label: 'EN' }, { id: 'both', label: 'Both' }].map((l) => ({
+      label: l.label, pressed: S.lang === l.id, style: segStyle(S.lang === l.id), pick: () => set({ lang: l.id })
+    }));
+    const SUBJECTS = [
+      { t: T('பொதுத் தமிழ்', 'General Tamil'), ch: null },
+      { t: T('அலகு 8: தமிழக வரலாறு', 'Unit 8: History of TN'), ch: 'sangam' },
+      { t: T('அலகு 9: தமிழக நிர்வாகம்', 'Unit 9: TN Admin'), ch: null },
+      { t: T('திறனறிவு & கணிதம்', 'Aptitude & Maths'), ch: 'ci' },
+      { t: T('இயற்பியல்', 'Physics'), ch: null },
+      { t: T('வேதியியல்', 'Chemistry'), ch: 'acid' },
+      { t: T('நுண்ணுயிரியல்', 'Microbiology'), ch: null },
+      { t: T('இந்திய அரசியலமைப்பு', 'Indian Polity'), ch: 'none' }
+    ];
+    const subjects = SUBJECTS.map((s) => {
+      const real = s.ch && s.ch !== 'none';
+      const on = real && s.ch === S.chapter;
+      return {
+        label: one(s.t), disabled: !real,
+        style: 'flex:none;min-height:44px;padding:0 16px;border:0;border-radius:8px;white-space:nowrap;font-weight:600;font-size:16px;' + (on ? 'background:#ecfdf5;color:#064e3b;cursor:pointer;' : real ? 'background:transparent;color:#d1fae5;cursor:pointer;' : 'background:transparent;color:#94a3b8;cursor:not-allowed;'),
+        pick: () => { if (real) set({ chapter: s.ch, tier: 'easy' }); }
+      };
+    });
+
+    /* ---------- sidebar ---------- */
+    const chapterDone = (id) => {
+      const c = CH[id];
+      let total = 0, ok = 0;
+      TIERS.forEach((t) => c.q[t.id].forEach((q) => { total += 1; if (S.answers[q.id] === IDS[q.ans]) ok += 1; }));
+      return total > 0 && ok === total;
+    };
+    const mkItem = (id, label, sub, chId, seedDone) => {
+      const real = !!chId;
+      const on = real && chId === S.chapter;
+      return {
+        label: one(label), sub: one(sub), disabled: !real, current: on ? 'page' : 'false',
+        done: real ? chapterDone(chId) : !!seedDone,
+        style: 'width:100%;min-height:52px;padding:6px 10px;border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;font:inherit;text-align:left;' + (on ? 'background:#ecfdf5;border:1px solid #6ee7b7;color:#064e3b;cursor:pointer;' : real ? 'background:transparent;border:1px solid transparent;color:#0f172a;cursor:pointer;' : 'background:transparent;border:1px solid transparent;color:#64748b;cursor:not-allowed;'),
+        pick: () => { if (real) set({ chapter: chId, tier: 'easy' }); }
+      };
+    };
+    const groups = [
+      { title: one(T('திறனறிவு & கணிதம்', 'Aptitude & Maths')), items: [
+        mkItem('ratio', T('விகிதமும் விகிதசமமும்', 'Ratio & Proportion'), T('8ஆம் வகுப்பு கணிதம்', '8th Maths · Ratio'), null, true),
+        mkItem('ci', CH.ci.title, CH.ci.sidebarSub, 'ci', false)
+      ] },
+      { title: one(T('வேதியியல்', 'Chemistry')), items: [
+        mkItem('periodic', T('தனிம வரிசை அட்டவணை', 'Periodic Table'), T('10ஆம் வகுப்பு அறிவியல்', '10th Science · Periodic Classification'), null, true),
+        mkItem('acid', CH.acid.title, CH.acid.sidebarSub, 'acid', false)
+      ] },
+      { title: one(T('அலகு 8: தமிழக வரலாறு', 'Unit 8: History of TN')), items: [
+        mkItem('sangam', CH.sangam.title, CH.sangam.sidebarSub, 'sangam', false),
+        mkItem('justice', T('நீதிக்கட்சி', 'Justice Party'), T('10ஆம் வகுப்பு சமூக அறிவியல்', '10th Social Science'), null, false)
+      ] }
+    ];
+
+    /* ---------- concept ---------- */
+    const points = ch.points.map((p, n) => bi(p, { n: n + 1 }));
+    const chips = ch.chips.map((c) => ({
+      name: both ? c.name.en + ' · ' + c.name.ta : one(c.name),
+      nameLang: S.lang === 'ta' ? 'ta' : 'en',
+      nameStyle: 'font-weight:700;font-size:17px;color:#0f172a',
+      land: one(c.land),
+      landLang: S.lang === 'ta' ? 'ta' : 'en'
+    }));
+    const boxItems = ch.box.map((t) => bi(t));
+    const shortItems = ch.shortcut.map((t) => bi(t));
+
+    /* ---------- tiers ---------- */
+    const tiers = TIERS.map((t) => {
+      const isLocked = !t.free && !S.pro;
+      const on = t.id === S.tier;
+      return {
+        label: j(T(t.ta, t.en)), active: on, pick: () => set({ tier: t.id }),
+        tag: t.free ? one(T('இலவசம்', 'Free')) : 'Pro', showLock: isLocked,
+        dotStyle: 'flex:none;width:12px;height:12px;border-radius:50%;background:' + t.color + ';' + (on ? 'box-shadow:0 0 0 2px #fff;' : ''),
+        tagStyle: 'font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;' + (on ? 'background:rgba(255,255,255,.25);color:#fff;' : 'background:#e2e8f0;color:#334155;'),
+        style: 'min-height:48px;padding:0 16px;display:flex;align-items:center;gap:10px;border-radius:12px;font-weight:700;cursor:pointer;' + (on ? 'background:' + t.color + ';color:#fff;border:2px solid ' + t.color + ';' : 'background:#fff;color:#0f172a;border:2px solid #cbd5e1;')
+      };
+    });
+    const lockedTier = tierDef;
+    const lockTitle = j(T(lockedTier.ta + ' நிலை — Pro Pass-ல் மட்டும்', lockedTier.en + ' tier is part of Pro Pass'));
+    const lockText = one(T('இந்தத் தலைப்பின் ' + lockedTier.ta + ' நிலைக் கேள்விகளும், படிப்படியான தீர்வும், 10 நொடி குறுக்கு வழியும் Pro-வில் திறக்கும்.', 'Unlock the ' + lockedTier.en + ' questions for this topic, with step-by-step solutions and 10-second shortcuts.'));
+
+    /* ---------- questions ---------- */
+    const mkQ = (q, i, chId, tierId) => {
+      const picked = S.answers[q.id];
+      const answered = picked !== undefined;
+      const right = answered && picked === IDS[q.ans];
+      const wrong = answered && !right;
+      const pickedOpt = answered ? q.opts[IDS.indexOf(picked)] : null;
+      const trap = wrong && pickedOpt && pickedOpt.trap ? pickedOpt.trap : ['', '', '', ''];
+      const lab = (k) => (S.lang === 'ta' ? TAMIL_LETTERS[k] : IDS[k]);
+      const solTab = S.sol[q.id] || 'step';
+      const marked = !!S.marks[q.id];
+      const tabBase = 'min-height:48px;padding:0 18px;border:0;display:inline-flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;';
+      const match = q.match || { rows: [], headL: T('', ''), headR: T('', ''), hint: T('', '') };
+      const ar = q.ar || { a: T('', ''), r: T('', '') };
+      const opts = q.opts.map((o, k) => {
+        const isC = k === q.ans;
+        const isP = picked === IDS[k];
+        const base = 'display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:10px 16px;border-radius:12px;font:inherit;text-align:left;color:#0f172a;';
+        let st = base + 'background:#fff;border:2px solid #cbd5e1;cursor:pointer;';
+        let bs = 'flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;background:#eef3f0;color:#0f172a;';
+        if (answered) {
+          if (isC) { st = base + 'background:#ecfdf5;border:2px solid #047857;cursor:default;'; bs = 'flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;background:#047857;color:#fff;'; }
+          else if (isP) { st = base + 'background:#fef2f2;border:2px solid #b91c1c;cursor:default;'; bs = 'flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;background:#b91c1c;color:#fff;'; }
+          else { st = base + 'background:#fff;border:2px solid #e2e8e5;color:#475569;cursor:default;'; }
+        }
+        return {
+          label: lab(k), style: st, badgeStyle: bs,
+          aria: '(' + lab(k) + ') ' + (o.plain ? o.ta : one(o)),
+          sP: o.plain, t: o.ta,
+          sT: !o.plain && showTa, sE: !o.plain && showEn, ta: o.ta, en: o.en, enStyle: enStyle,
+          showOk: answered && isC, showBad: answered && isP && !isC,
+          status: isC ? one(T('சரியான விடை', 'Correct answer')) : one(T('உங்கள் விடை', 'Your answer')),
+          pick: () => { if (S.answers[q.id] === undefined) set({ answers: Object.assign({}, S.answers, { [q.id]: IDS[k] }) }); }
+        };
+      });
+      return {
+        num: 'Q' + (i + 1), exam: q.exam, badge: one(q.badge),
+        sT: showTa, sE: showEn, enStyle: enStyle,
+        stemTa: q.stem.ta, stemEn: q.stem.en, stemEnStyle: both ? 'color:#334155' : 'font-weight:600;color:#0f172a',
+        vFormA: q.v === 'formA', vFormDiff: q.v === 'formDiff', vFormHalf: q.v === 'formHalf',
+        vEq: q.v === 'eq', vPH: q.v === 'ph', vAR: q.v === 'ar', vMatch: q.v === 'match', vStmts: q.v === 'stmts',
+        arALabel: one(T('கூற்று', 'Assertion')), arRLabel: one(T('காரணம்', 'Reason')),
+        arATa: ar.a.ta, arAEn: ar.a.en, arRTa: ar.r.ta, arREn: ar.r.en, arEnStyle: enStyle,
+        stmts: (q.stmts || []).map((s, n) => bi(s, { n: n + 1 })),
+        headL: one(match.headL), headR: one(match.headR), matchHint: one(match.hint),
+        rows: match.rows.map((r) => ({ k: r.k, n: r.n, lTa: r.l.ta, lEn: r.l.en, rTa: r.r.ta, rEn: r.r.en, sT: showTa, sE: showEn, enStyle: enStyle })),
+        opts: opts,
+        marked: marked, markFill: marked ? 'currentColor' : 'none',
+        markLabel: marked ? one(T('சேமிக்கப்பட்டது', 'Saved')) : one(T('திருப்புதலுக்குச் சேர்', 'Add to Revision')),
+        markStyle: 'margin-left:auto;min-height:44px;padding:0 14px;border-radius:10px;display:inline-flex;align-items:center;gap:8px;font-weight:600;cursor:pointer;' + (marked ? 'background:#047857;color:#fff;border:2px solid #047857;' : 'background:#fff;color:#0f172a;border:2px solid #cbd5e1;'),
+        toggleMark: () => { const m = Object.assign({}, S.marks); if (m[q.id]) delete m[q.id]; else m[q.id] = true; set({ marks: m }); },
+        answered: answered, isRight: right, isWrong: wrong,
+        rightMsg: j(T('அருமை! சரியான விடை.', 'Correct! Well done.')),
+        diagTitle: both ? 'AI Mistake Diagnosis (தவறு ஆய்வு)' : one(T('தவறு ஆய்வு', 'AI Mistake Diagnosis')),
+        diagTag: one(T(trap[2], trap[3])),
+        diagTa: trap[0], diagEn: trap[1], diagEnStyle: enStyle,
+        correctIs: one(T('சரியான விடை: (' + (S.lang === 'ta' ? TAMIL_LETTERS[q.ans] : IDS[q.ans]) + ')', 'Correct answer: (' + IDS[q.ans] + ')')),
+        solStep: solTab === 'step', solShort: solTab === 'short',
+        stepLabel: j(T('படிப்படியான முறை', 'Step-by-Step Method')),
+        shortLabel: j(T('10 நொடி குறுக்கு வழி', '10-Second Exam Shortcut')),
+        stepTabStyle: tabBase + (solTab === 'step' ? 'background:#fff;color:#047857;box-shadow:inset 0 -3px 0 #047857;' : 'background:transparent;color:#334155;'),
+        shortTabStyle: tabBase + (solTab === 'short' ? 'background:#fff;color:#047857;box-shadow:inset 0 -3px 0 #047857;' : 'background:transparent;color:#334155;'),
+        showStep: () => set({ sol: Object.assign({}, S.sol, { [q.id]: 'step' }) }),
+        showShort: () => set({ sol: Object.assign({}, S.sol, { [q.id]: 'short' }) }),
+        steps: q.steps.map((s, n) => bi(s, { n: n + 1 })),
+        shortTa: q.short.ta, shortEn: q.short.en, shortEnStyle: enStyleDark,
+        retryLabel: one(T('மீண்டும் முயல்க', 'Try again')),
+        retry: () => { const a = Object.assign({}, S.answers); delete a[q.id]; set({ answers: a }); }
+      };
+    };
+    const questions = locked ? [] : ch.q[S.tier].map((q, i) => mkQ(q, i, ch.id, S.tier));
+
+    /* ---------- mastery / weak / marks ---------- */
+    let total = 0, okCount = 0;
+    TIERS.forEach((t) => ch.q[t.id].forEach((q) => { total += 1; if (S.answers[q.id] === IDS[q.ans]) okCount += 1; }));
+    const pct = total ? Math.round((okCount / total) * 100) : 0;
+
+    const weak = [];
+    const marksList = [];
+    ORDER.forEach((cid) => {
+      const c = CH[cid];
+      TIERS.forEach((t) => c.q[t.id].forEach((q) => {
+        const pk = S.answers[q.id];
+        if (pk !== undefined && pk !== IDS[q.ans]) {
+          const o = q.opts[IDS.indexOf(pk)];
+          if (o && o.trap) weak.push({ tag: one(T(o.trap[2], o.trap[3])), where: one(c.title) + ' · ' + one(T(t.ta, t.en)), go: () => set({ chapter: cid, tier: t.id }) });
+        }
+        if (S.marks[q.id]) {
+          const s = one(q.stem);
+          marksList.push({ snippet: s.length > 78 ? s.slice(0, 76) + '…' : s, where: one(c.title) + ' · ' + one(T(t.ta, t.en)), go: () => set({ chapter: cid, tier: t.id }) });
+        }
+      }));
+    });
+
+    /* ---------- prev / next ---------- */
+    const idx = ORDER.indexOf(S.chapter);
+    const navStyle = (disabled, primary) => 'min-height:48px;padding:0 22px;border-radius:10px;font-weight:700;display:inline-flex;align-items:center;gap:8px;' + (disabled ? 'background:#e2e8e5;color:#64748b;border:2px solid #e2e8e5;cursor:not-allowed;' : primary ? 'background:#047857;color:#fff;border:2px solid #047857;cursor:pointer;' : 'background:#fff;color:#047857;border:2px solid #047857;cursor:pointer;');
+
+    /* ---------- modal ---------- */
+    const perks = [
+      T('ஒவ்வொரு தலைப்பிலும் சாதாரண, நடுத்தர, கடின நிலைக் கேள்விகள்', 'Normal, Medium and Hard questions on every topic'),
+      T('படிப்படியான தீர்வு + 10 நொடி குறுக்கு வழி', 'Step-by-step solutions plus 10-second shortcuts'),
+      T('தவறு ஆய்வும் பலவீனப் பகுதிப் பதிவும்', 'Mistake diagnosis and weak-area tracking')
+    ].map((t) => ({ text: one(t) }));
+
+    return {
+      langs: langs, subjects: subjects, streakLabel: one(T('12 நாட்கள்', '12 Days')),
+      proBtnLabel: S.pro ? one(T('Pro செயலில்', 'Pro Active')) : one(T('Pro Pass', 'Pro Pass')),
+      openModal: () => set({ modal: true }), closeModal: () => set({ modal: false }),
+      sideOpen: S.side, toggleSide: () => set({ side: !S.side }),
+      chevStyle: 'transition:transform .15s;transform:rotate(' + (S.side ? '180' : '0') + 'deg)',
+      lblSyllabus: j(T('பாடத்திட்டம்', 'Syllabus')), groups: groups,
+      crumb: one(ch.subject) + '  ›  ' + one(ch.title),
+      title: bi(ch.title, { enStyle: both ? 'font-size:22px;font-weight:600;color:#334155' : 'color:#0f172a' }),
+      chBadge: one(ch.badge), points: points,
+      fCI: ch.id === 'ci', fAcid: ch.id === 'acid', hasChips: chips.length > 0, chips: chips,
+      boxTitle: j(T('தகவல் பேழை — உங்களுக்குத் தெரியுமா?', 'Samacheer Box Note — Did you know?')), boxItems: boxItems,
+      shortTitle: j(T('குறுக்கு வழி', 'Shortcut Trick')), shortItems: shortItems,
+      lblTry: j(T('நீங்களே முயன்று பாருங்கள்', 'Try it Yourself')),
+      lblPractice: j(T('பயிற்சிக் களம்', 'Test Yourself · Practice Arena')),
+      pro: S.pro, togglePro: () => set({ pro: !S.pro }),
+      proTrack: 'position:relative;flex:none;width:46px;height:26px;border-radius:999px;background:' + (S.pro ? '#047857' : '#64748b') + ';',
+      proKnob: 'position:absolute;top:3px;left:' + (S.pro ? '23' : '3') + 'px;width:20px;height:20px;border-radius:50%;background:#fff;',
+      demoLabel: one(T('டெமோ முறை: Pro திறப்பை மாற்று', 'Demo Mode: Toggle Pro Unlock')) + (S.pro ? ' — ON' : ' — OFF'),
+      tiers: tiers, locked: locked, lockTitle: lockTitle, lockText: lockText,
+      lockBtn: one(T('UPI-ல் ₹99/மாதம் — Pro பெறுக', 'Upgrade for ₹99/month via UPI')),
+      questions: questions,
+      prevDisabled: idx <= 0, nextDisabled: idx >= ORDER.length - 1,
+      prevStyle: navStyle(idx <= 0, false), nextStyle: navStyle(idx >= ORDER.length - 1, true),
+      lblPrev: one(T('முந்தையது', 'Previous')), lblNext: one(T('அடுத்தது', 'Next')),
+      goPrev: () => { if (idx > 0) set({ chapter: ORDER[idx - 1], tier: 'easy' }); },
+      goNext: () => { if (idx < ORDER.length - 1) set({ chapter: ORDER[idx + 1], tier: 'easy' }); },
+      lblMastery: j(T('தலைப்புத் தேர்ச்சி', 'Topic Mastery')),
+      masteryText: one(T(okCount + ' / ' + total + ' கேள்விகள் சரி', okCount + ' of ' + total + ' questions correct')),
+      masteryPct: pct,
+      barStyle: 'height:100%;border-radius:999px;background:#047857;width:' + pct + '%;',
+      lblWeak: j(T('பலவீனப் பகுதிகள்', 'Weak Area Tracker')),
+      noWeak: weak.length === 0, weak: weak,
+      weakEmpty: one(T('தவறான விடைகள் இங்கே பதிவாகும் — எந்தப் பொறியில் சிக்கினீர்கள் என்பதுடன்.', 'Wrong answers are logged here with the trap that caught you.')),
+      lblRevision: j(T('திருப்புதல் பெட்டி', 'Bookmark to Revision Box')),
+      noMarks: marksList.length === 0, marks: marksList,
+      marksEmpty: one(T('ஒரு கேள்வியில் "திருப்புதலுக்குச் சேர்" அழுத்தினால் இங்கே தோன்றும்.', 'Tap "Add to Revision" on any question and it will appear here.')),
+      modal: S.modal,
+      modalSub: one(T('வெற்றிப் பாதை — முழுத் திறப்பு', 'Unlock the full practice arena')),
+      perMonth: one(T('/ மாதம்', '/ month')), perks: perks,
+      upiLabel: one(T('உங்கள் UPI ஐடி', 'Your UPI ID')), upi: S.upi,
+      onUpi: (e) => set({ upi: e.target.value }),
+      payLabel: one(T('UPI-ல் ₹99 செலுத்து', 'Pay ₹99 via UPI')),
+      payNow: () => set({ pro: true, modal: false, tier: S.tier }),
+      demoNote: one(T('டெமோ — எந்தப் பணமும் செலுத்தப்படாது.', 'Demo checkout — no payment is processed.'))
+    };
+  }
+}
+</script>
+</body>
+</html>

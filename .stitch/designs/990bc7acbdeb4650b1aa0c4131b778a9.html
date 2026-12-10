@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "primary-container": "#047857", "tertiary-fixed": "#ffdf9f", "secondary": "#466558", "primary-fixed-dim": "#7bd8b1", "background": "#ecfef2", "surface-tint": "#006c4e", "tertiary": "#694d00", "on-tertiary": "#ffffff", "surface-variant": "#d6e7dc", "tertiary-container": "#876400", "surface-container-low": "#e7f8ed", "surface-container-lowest": "#ffffff", "secondary-fixed": "#c8eada", "on-primary-container": "#9ffdd3", "on-secondary-fixed-variant": "#2f4d41", "surface-container-high": "#dbece1", "on-error-container": "#93000a", "surface": "#ecfef2", "on-surface-variant": "#3e4943", "outline-variant": "#bdc9c1", "on-background": "#101e18", "on-tertiary-fixed": "#261a00", "outline": "#6e7a73", "secondary-fixed-dim": "#adcebf", "on-primary-fixed-variant": "#00513a", "on-error": "#ffffff", "on-primary-fixed": "#002115", "on-secondary": "#ffffff", "tertiary-fixed-dim": "#f9bd22", "on-tertiary-fixed-variant": "#5c4300", "primary-fixed": "#97f5cc", "on-secondary-fixed": "#012017", "inverse-primary": "#7bd8b1", "on-surface": "#101e18", "on-secondary-container": "#4c6b5e", "surface-container-highest": "#d6e7dc", "inverse-on-surface": "#e4f5ea", "on-tertiary-container": "#ffe8be", "error-container": "#ffdad6", "error": "#ba1a1a", "surface-dim": "#cdded3", "inverse-surface": "#25342c", "primary": "#005d42", "surface-container": "#e1f2e7", "on-primary": "#ffffff", "secondary-container": "#c8eada", "surface-bright": "#ecfef2" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter": "1rem", "space-lg": "1.25rem", "gutter-lg": "1.5rem", "margin": "1rem", "space-sm": "0.5rem", "space-xs": "0.25rem", "space-md": "0.875rem", "margin-md": "1.5rem", "margin-lg": "2rem", "space-xl": "2rem" }, "fontFamily": { "label-md": ["\"Source Sans 3\""], "label-lg": ["\"Source Sans 3\""], "display-lg": ["\"Source Sans 3\""], "body-sm": ["\"Source Sans 3\""], "display-lg-mobile": ["\"Source Sans 3\""], "body-lg": ["\"Source Sans 3\""], "label-sm": ["\"Source Sans 3\""], "headline-sm": ["\"Source Sans 3\""], "headline-lg": ["\"Source Sans 3\""], "headline-md": ["\"Source Sans 3\""], "body-md": ["\"Source Sans 3\"" ] }, "fontSize": { "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }], "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }], "display-lg": ["36px", { "lineHeight": "44px", "fontWeight": "700" }], "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }], "display-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }], "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }], "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "600" }], "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }], "headline-lg": ["26px", { "lineHeight": "34px", "fontWeight": "600" }], "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }], "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-30 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-14 px-gutter flex items-center justify-between gap-gutter"><div class="flex items-center gap-space-md"><img alt="1% Aspirants Emblem" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCa_PRP5gBfoL3Vg1shLdM3W0rnHxgrDYjLhun-dpYnR0-B8S68Rk9gQZxDA-VFehOSSu38lWtLvPXL531kZAXKBeiDAJFBje-gDKe-cxTaCWZ0YMGTHsr0ZtI08gilv-qcan9KyMXVQHRqTAvXa5ga3UB1a43Muzguf413OQKnPWYpTAqCvUBIakzqpf3gJwhFABfqjyxLscD3rF-qdsEyokDKXPRUbYmEOQNXCQrv"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm tracking-tight text-primary leading-none">One Percent Aspirants</span><span class="font-label-sm text-label-sm text-on-surface-variant">TNPSC Civil Services Exam Portal</span></div></div><div class="hidden xl:flex items-center gap-space-md"><div class="flex items-center bg-surface-container-low p-space-xs rounded-lg"><span class="font-label-sm text-label-sm px-space-sm py-space-xs bg-primary text-on-primary rounded font-bold">EN (Default)</span><span class="font-label-sm text-label-sm px-space-sm py-space-xs text-on-surface-variant hover:text-on-surface cursor-pointer transition-colors">Both</span><span class="font-label-sm text-label-sm px-space-sm py-space-xs text-on-surface-variant hover:text-on-surface cursor-pointer transition-colors">தமிழ்</span></div><div class="flex items-center gap-space-xs bg-surface-container px-space-sm py-space-xs rounded-lg text-on-surface"><span class="material-symbols-outlined text-sm text-primary">bolt</span><span class="font-label-sm text-label-sm font-semibold">Offline Ready</span><span class="text-outline-variant font-body-sm">|</span><button class="font-label-sm text-label-sm text-primary hover:underline flex items-center gap-space-xs" type="button"><span class="material-symbols-outlined text-sm">install_mobile</span>Install App</button></div><div class="flex items-center gap-space-xs bg-tertiary-fixed text-on-tertiary-fixed px-space-md py-space-xs rounded-full font-label-md text-label-md"><span class="material-symbols-outlined text-base text-tertiary">local_fire_department</span><span class="font-bold">12 Days</span><span class="font-normal opacity-90">Streak</span></div><button class="flex items-center gap-space-xs bg-tertiary-fixed-dim hover:bg-tertiary-fixed text-on-tertiary-fixed px-space-md py-space-xs rounded-lg font-label-md text-label-md shadow-[0_1px_8px_rgba(0,0,0,0.04)] transition-colors" type="button"><span class="material-symbols-outlined text-base">stars</span><span class="font-bold">Pro Pass ₹99</span></button></div><div class="flex items-center gap-space-md"><nav class="hidden lg:flex items-center gap-space-xs" data-active-classes="bg-primary text-on-primary font-bold rounded-lg"><a class="font-label-md text-label-md px-space-sm py-space-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container rounded-lg transition-colors" data-path="study-and-practice-workspace" href="#">Study Workspace</a><a class="font-label-md text-label-md px-space-sm py-space-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container rounded-lg transition-colors" data-path="mock-exam-simulator" href="#">Mock Exam</a><a aria-current="page" class="px-space-sm py-space-xs transition-colors bg-primary text-on-primary font-bold rounded-lg" data-path="ai-mistake-telemetry" href="#">Mistake Telemetry</a><a class="font-label-md text-label-md px-space-sm py-space-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container rounded-lg transition-colors" data-path="admin-matrix-studio" href="#">Matrix Studio</a></nav><div class="relative flex items-center"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2tQUUu_fXGkWm-cR66SOwndOA053eo3uuFqEGk1ursY7iy2OB9nqqbVGayuhrRdDTH0XFW8P1amPcfyjrTW-rJ9FPimVT95Pp88hZHAzawnTvWyg3arqEUoEKWwGE2jY-LdCbn1pTlwUNeU0Rbzv_1I1ThrwWPjxBnpWSQ0TosjSY-jlTHIz9Z4TtggF4BDXl_xH7CdzbUtN8pyJFgw9nUEBPpQnf0P12X1RB52k"/><span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-primary-container rounded-full ring-2 ring-surface-container-lowest"></span></div></div></div><div class="h-10 bg-inverse-surface px-gutter flex items-center overflow-x-auto text-inverse-on-surface text-nowrap scrollbar-none"><div class="flex items-center gap-space-sm"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline-variant font-bold pr-space-xs">Syllabus:</span><button class="font-label-md text-label-md px-space-sm py-0.5 rounded bg-primary-container text-on-primary-container font-semibold transition-colors" type="button">Polity</button><button class="font-label-md text-label-md px-space-sm py-0.5 rounded text-surface-variant hover:text-on-primary hover:bg-secondary/40 transition-colors" type="button">Aptitude &amp; Maths</button><button class="font-label-md text-label-md px-space-sm py-0.5 rounded text-surface-variant hover:text-on-primary hover:bg-secondary/40 transition-colors" type="button">General Science</button><button class="font-label-md text-label-md px-space-sm py-0.5 rounded text-surface-variant hover:text-on-primary hover:bg-secondary/40 transition-colors" type="button">Geography</button><button class="font-label-md text-label-md px-space-sm py-0.5 rounded text-surface-variant hover:text-on-primary hover:bg-secondary/40 transition-colors" type="button">History &amp; INM</button><button class="font-label-md text-label-md px-space-sm py-0.5 rounded text-surface-variant hover:text-on-primary hover:bg-secondary/40 transition-colors" type="button">Economics</button><button class="font-label-md text-label-md px-space-sm py-0.5 rounded text-surface-variant hover:text-on-primary hover:bg-secondary/40 transition-colors" type="button">TN Admin</button><button class="font-label-md text-label-md px-space-sm py-0.5 rounded text-surface-variant hover:text-on-primary hover:bg-secondary/40 transition-colors" type="button">TN History &amp; Culture</button><button class="font-label-md text-label-md px-space-sm py-0.5 rounded text-surface-variant hover:text-on-primary hover:bg-secondary/40 transition-colors" type="button">Reasoning</button><button class="font-label-md text-label-md px-space-sm py-0.5 rounded text-surface-variant hover:text-on-primary hover:bg-secondary/40 transition-colors" type="button">General Tamil</button></div></div></header><aside class="fixed left-0 top-24 bottom-0 w-64 bg-surface-container-low z-20 flex flex-col justify-between py-space-md overflow-y-auto"><div class="px-space-md"><div class="font-label-sm text-label-sm uppercase tracking-wider text-outline px-space-sm mb-space-sm">Core Curriculum</div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary text-on-primary font-bold rounded-lg shadow-sm"><a class="flex items-center gap-space-md px-space-sm py-space-sm rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="study-and-practice-workspace" href="#"><span class="material-symbols-outlined text-lg">menu_book</span>Study Workspace</a><a class="flex items-center gap-space-md px-space-sm py-space-sm rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="mock-exam-simulator" href="#"><span class="material-symbols-outlined text-lg">timer</span>Exam Simulator</a><a aria-current="page" class="flex items-center gap-space-md px-space-sm py-space-sm transition-colors bg-primary text-on-primary font-bold rounded-lg shadow-sm" data-path="ai-mistake-telemetry" href="#"><span class="material-symbols-outlined text-lg">query_stats</span>Mistake Telemetry</a><a class="flex items-center gap-space-md px-space-sm py-space-sm rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="admin-matrix-studio" href="#"><span class="material-symbols-outlined text-lg">hub</span>Matrix Studio</a></nav></div><div class="px-space-md"><div class="bg-surface-container-lowest p-space-sm rounded-lg shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center justify-between mb-space-xs"><span class="font-label-sm text-label-sm text-on-surface-variant font-bold">Daily Rank Goal</span><span class="font-label-sm text-label-sm text-primary font-bold">Top 1%</span></div><div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden"><div class="bg-primary h-full w-[84%]"></div></div><div class="flex justify-between items-center mt-space-xs"><span class="font-label-sm text-label-sm text-on-surface-variant">84/100 PYQs Solved</span><span class="font-label-sm text-label-sm text-tertiary-container font-semibold">+420 pts</span></div></div></div></aside><div class="pl-64"><main class="relative pt-24 min-h-screen bg-surface w-full px-gutter"><div class="flex flex-col w-full pb-margin-lg">
+<!-- Breadcrumb & Precision Context Strip -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pt-space-md pb-space-lg">
+<div class="flex items-center gap-space-xs font-label-md text-label-md text-on-surface-variant">
+<span>AI Diagnostics</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-primary font-bold">Mistake Telemetry &amp; Spaced Retention Engine</span>
+<span class="ml-space-sm px-space-xs py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm font-semibold">TNPSC Gr. 1 &amp; 2A Profile</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary bg-surface-container-high px-space-sm py-1 rounded-lg">
+<span class="material-symbols-outlined text-sm text-primary">update</span>
+        Last synced: Today, 06:45 AM
+      </span>
+<button class="inline-flex items-center gap-space-xs px-space-sm py-1 rounded-lg bg-surface-container-lowest text-on-surface shadow-sm font-label-md text-label-md hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-sm text-tertiary">tune</span>
+        Calibration Rules
+      </button>
+</div>
+</div>
+<!-- Header Stats Overview Grid (4 Cards) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter mb-gutter-lg">
+<!-- Card 1: Overall Accuracy -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-bold">Overall Accuracy</span>
+<div class="font-display-lg text-display-lg text-on-surface mt-space-xs tracking-tight">68.4%</div>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-xl">analytics</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between">
+<span class="inline-flex items-center gap-0.5 font-label-md text-label-md text-primary font-semibold">
+<span class="material-symbols-outlined text-sm">trending_up</span> +4.2%
+        </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">vs. previous 7 days</span>
+</div>
+<div class="w-full bg-surface-container-high h-1 rounded-full mt-space-sm overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 68.4%"></div>
+</div>
+</div>
+<!-- Card 2: Questions Attempted -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-bold">Questions Attempted</span>
+<div class="font-display-lg text-display-lg text-on-surface mt-space-xs tracking-tight">1,420<span class="font-body-md text-body-md text-outline-variant font-normal"> / 4,500</span></div>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-xl">quiz</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant font-semibold">31.5% PYQ Pool Covered</span>
+<span class="font-body-sm text-body-sm text-secondary font-medium">3,080 remaining</span>
+</div>
+<div class="w-full bg-surface-container-high h-1 rounded-full mt-space-sm overflow-hidden">
+<div class="bg-primary-container h-full rounded-full" style="width: 31.5%"></div>
+</div>
+</div>
+<!-- Card 3: Trap Avoidance Rate -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-bold">Trap Avoidance Rate</span>
+<div class="font-display-lg text-display-lg text-primary mt-space-xs tracking-tight">79%</div>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-xl">verified</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface">Avoided <span class="font-bold text-primary">142</span> known traps</span>
+<span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded bg-surface-container text-secondary">High Immunity</span>
+</div>
+<div class="w-full bg-surface-container-high h-1 rounded-full mt-space-sm overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 79%"></div>
+</div>
+</div>
+<!-- Card 4: Rank Prediction -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-bold">Current Rank Prediction</span>
+<div class="font-headline-lg text-headline-lg text-on-surface mt-space-xs tracking-tight font-bold">Top 1.4% <span class="font-label-md text-label-md text-secondary">Circle</span></div>
+</div>
+<div class="w-10 h-10 rounded-lg bg-tertiary-fixed flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-xl">military_tech</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Benchmark Goal:</span>
+<span class="font-label-md text-label-md text-tertiary-container font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-sm">stars</span> Top 1.0% (Δ 0.4%)
+        </span>
+</div>
+<div class="w-full bg-surface-container-high h-1 rounded-full mt-space-sm overflow-hidden">
+<div class="bg-tertiary-fixed-dim h-full rounded-full" style="width: 86%"></div>
+</div>
+</div>
+</div>
+<!-- Main Section 1: Prominent Spaced Repetition Action Hero Card -->
+<div class="relative w-full rounded-xl bg-gradient-to-r from-primary via-primary to-inverse-surface text-on-primary p-space-lg lg:p-margin-lg mb-gutter-lg shadow-md overflow-hidden">
+<!-- Background atmospheric glow rings -->
+<div class="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-primary-fixed opacity-10 pointer-events-none blur-2xl"></div>
+<div class="absolute right-36 -bottom-16 w-56 h-56 rounded-full bg-tertiary-fixed-dim opacity-10 pointer-events-none blur-3xl"></div>
+<div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-space-lg">
+<div class="max-w-2xl">
+<div class="inline-flex items-center gap-space-xs bg-tertiary-fixed text-on-tertiary-fixed px-space-md py-1 rounded-full font-label-sm text-label-sm uppercase tracking-wider font-bold mb-space-sm shadow-sm">
+<span class="material-symbols-outlined text-base text-tertiary">psychology</span>
+          Ebbinghaus Decay Curve Scheduled
+        </div>
+<h2 class="font-headline-lg text-headline-lg text-on-primary tracking-tight font-bold">
+          Today's Spaced Repetition Queue — 14 Past Mistakes Due for Review
+        </h2>
+<p class="font-body-md text-body-md text-surface-container mt-space-xs leading-relaxed max-w-xl">
+          Algorithm scheduled these targeted questions based on the biological forgetting curve. Cement 100% long-term recall before memory half-life decays your grasp on high-yield traps.
+        </p>
+<!-- Quick queue metadata pill tags -->
+<div class="flex flex-wrap items-center gap-space-sm mt-space-md">
+<span class="px-space-sm py-1 rounded bg-inverse-surface/60 text-primary-fixed text-label-sm font-label-sm flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-fixed"></span> 5 Negative Stems
+          </span>
+<span class="px-space-sm py-1 rounded bg-inverse-surface/60 text-primary-fixed text-label-sm font-label-sm flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-fixed"></span> 4 Chronology Mix-ups
+          </span>
+<span class="px-space-sm py-1 rounded bg-inverse-surface/60 text-primary-fixed text-label-sm font-label-sm flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-fixed"></span> 5 Samacheer Data Gaps
+          </span>
+<span class="text-surface-variant font-label-sm text-label-sm">Est. duration: 18 mins</span>
+</div>
+</div>
+<!-- Action Button Area -->
+<div class="flex flex-col sm:flex-row lg:flex-col items-start lg:items-end gap-space-sm shrink-0">
+<button class="group flex items-center gap-space-sm bg-tertiary-fixed-dim hover:bg-tertiary-fixed text-on-tertiary-fixed px-margin py-space-md rounded-xl font-headline-sm text-headline-sm font-bold shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 cursor-pointer" type="button">
+<span>Start Smart Revision Session (14 Qs)</span>
+<span class="material-symbols-outlined text-lg transition-transform group-hover:translate-x-1">arrow_forward</span>
+</button>
+<span class="font-label-sm text-label-sm text-surface-container opacity-80 lg:text-right">
+          Reinforces +84 TNPSC Group-1 Percentile points
+        </span>
+</div>
+</div>
+</div>
+<!-- Main Section 2: Analytical Split (Mastery Progress vs Root-Cause Mistake Radar) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter mb-gutter-lg">
+<!-- Left Column (7 cols): Subject-Wise PYQ Mastery & Accuracy -->
+<div class="lg:col-span-7 bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-space-md">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Subject-Wise PYQ Mastery &amp; Accuracy</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Calculated across 9 standard TNPSC syllabus blocks</p>
+</div>
+<span class="font-label-sm text-label-sm px-space-sm py-1 rounded bg-surface-container-low text-secondary font-semibold">9 Units Tracked</span>
+</div>
+<!-- Subjects List with custom horizontal multi-stage bars -->
+<div class="space-y-space-md mt-space-sm">
+<!-- 1. Indian Polity -->
+<div>
+<div class="flex justify-between items-baseline mb-1">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary"></span> Indian Polity &amp; Constitution
+              </span>
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant">248/295 Qs</span>
+<span class="font-label-md text-label-md font-bold text-primary">84% Mastery</span>
+</div>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 84%"></div>
+</div>
+</div>
+<!-- 2. Aptitude & Mental Ability -->
+<div>
+<div class="flex justify-between items-baseline mb-1">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary"></span> Aptitude &amp; Mental Ability
+              </span>
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant">190/250 Qs</span>
+<span class="font-label-md text-label-md font-bold text-primary">76% Mastery</span>
+</div>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 76%"></div>
+</div>
+</div>
+<!-- 3. Modern Indian History & INM -->
+<div>
+<div class="flex justify-between items-baseline mb-1">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span> Modern Indian History &amp; INM
+              </span>
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant">142/200 Qs</span>
+<span class="font-label-md text-label-md font-bold text-primary-container">71% Mastery</span>
+</div>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-primary-container h-full rounded-full" style="width: 71%"></div>
+</div>
+</div>
+<!-- 4. General Science & Tech (Amber Alert) -->
+<div>
+<div class="flex justify-between items-baseline mb-1">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span> General Science &amp; Scientific Knowledge
+              </span>
+<div class="flex items-center gap-space-sm">
+<span class="px-1.5 py-0.2 rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-bold">Needs Attention</span>
+<span class="font-label-md text-label-md font-bold text-tertiary-container">52% Mastery</span>
+</div>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-tertiary-fixed-dim h-full rounded-full" style="width: 52%"></div>
+</div>
+</div>
+<!-- 5. Geography & Disaster Mgmt -->
+<div>
+<div class="flex justify-between items-baseline mb-1">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> Geography of India &amp; Tamil Nadu
+              </span>
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant">114/180 Qs</span>
+<span class="font-label-md text-label-md font-bold text-secondary">63% Mastery</span>
+</div>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 63%"></div>
+</div>
+</div>
+<!-- 6. Indian Economy (Amber) -->
+<div>
+<div class="flex justify-between items-baseline mb-1">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span> Indian Economy &amp; Planning
+              </span>
+<div class="flex items-center gap-space-sm">
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-tertiary-container font-label-sm text-label-sm font-semibold">Priority Gap</span>
+<span class="font-label-md text-label-md font-bold text-tertiary">58% Mastery</span>
+</div>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full rounded-full" style="width: 58%"></div>
+</div>
+</div>
+<!-- 7. TN Admin & Social Welfare -->
+<div>
+<div class="flex justify-between items-baseline mb-1">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary"></span> Tamil Nadu Administration (Unit 9)
+              </span>
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant">168/210 Qs</span>
+<span class="font-label-md text-label-md font-bold text-primary">80% Mastery</span>
+</div>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 80%"></div>
+</div>
+</div>
+<!-- 8. Tamil History, Culture & Heritage (Unit 8) -->
+<div>
+<div class="flex justify-between items-baseline mb-1">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span> History, Culture &amp; Thirukkural (Unit 8)
+              </span>
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant">222/300 Qs</span>
+<span class="font-label-md text-label-md font-bold text-primary-container">74% Mastery</span>
+</div>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-primary-container h-full rounded-full" style="width: 74%"></div>
+</div>
+</div>
+<!-- 9. Logical Reasoning -->
+<div>
+<div class="flex justify-between items-baseline mb-1">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary"></span> Logical Reasoning &amp; Data Interpretation
+              </span>
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant">98/120 Qs</span>
+<span class="font-label-md text-label-md font-bold text-primary">82% Mastery</span>
+</div>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 82%"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-space-lg pt-space-sm flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary"></span> &gt;75% High Rank Ready
+        </span>
+<span class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> 60-75% Moderate Zone
+        </span>
+<span class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span> &lt;60% Critical Revision Needed
+        </span>
+</div>
+</div>
+<!-- Right Column (5 cols): Root-Cause Mistake Radar & Trap Profiler -->
+<div class="lg:col-span-5 bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-space-md">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Root-Cause Mistake Radar</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Algorithmic categorization of student error patterns</p>
+</div>
+<span class="material-symbols-outlined text-outline">radar</span>
+</div>
+<!-- SVG Mini Radar / Polar Visualization representation -->
+<div class="bg-surface-container-low rounded-xl p-space-md my-space-xs flex items-center justify-center">
+<svg class="w-48 h-48 text-primary overflow-visible" viewbox="0 0 100 100">
+<!-- Concentric Guide Rings -->
+<circle cx="50" cy="50" fill="none" r="45" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"></circle>
+<circle cx="50" cy="50" fill="none" r="30" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"></circle>
+<circle cx="50" cy="50" fill="none" r="15" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"></circle>
+<!-- Radial Axis Lines -->
+<line stroke="currentColor" stroke-dasharray="2,2" stroke-opacity="0.15" x1="50" x2="50" y1="5" y2="95"></line>
+<line stroke="currentColor" stroke-dasharray="2,2" stroke-opacity="0.15" x1="5" x2="95" y1="50" y2="50"></line>
+<!-- Dynamic Mistake Polygon Area -->
+<polygon fill="currentColor" fill-opacity="0.22" points="50,14 82,38 74,78 30,82 22,42" stroke="currentColor" stroke-width="2"></polygon>
+<!-- Peak Markers -->
+<circle class="fill-error text-error" cx="50" cy="14" r="3.5"></circle>
+<circle class="fill-tertiary-container" cx="82" cy="38" r="3.5"></circle>
+<circle class="fill-primary" cx="74" cy="78" r="3"></circle>
+<circle class="fill-primary" cx="30" cy="82" r="3"></circle>
+<circle class="fill-secondary" cx="22" cy="42" r="3"></circle>
+</svg>
+</div>
+<!-- Trap Breakdown list -->
+<div class="space-y-space-sm mt-space-md">
+<!-- Trap Item 1 -->
+<div class="p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-7 h-7 rounded-full bg-error-container text-on-error-container flex items-center justify-center font-label-md text-label-md font-bold">18</span>
+<div>
+<div class="font-label-md text-label-lg text-on-surface font-semibold">Negative / "NOT" Question Trap</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Missed "Which is INCORRECT" negation phrasing</div>
+</div>
+</div>
+<button class="shrink-0 font-label-sm text-label-sm text-primary font-bold hover:underline" type="button">
+              Drill Down →
+            </button>
+</div>
+<!-- Trap Item 2 -->
+<div class="p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-7 h-7 rounded-full bg-surface-container text-tertiary flex items-center justify-center font-label-md text-label-md font-bold">14</span>
+<div>
+<div class="font-label-md text-label-lg text-on-surface font-semibold">Calculation Slips (CI &amp; Time-Work)</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Half-yearly compounding &amp; inverse work efficiency</div>
+</div>
+</div>
+<button class="shrink-0 font-label-sm text-label-sm text-primary font-bold hover:underline" type="button">
+              Drill Down →
+            </button>
+</div>
+<!-- Trap Item 3 -->
+<div class="p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-7 h-7 rounded-full bg-surface-container text-secondary flex items-center justify-center font-label-md text-label-md font-bold">11</span>
+<div>
+<div class="font-label-md text-label-lg text-on-surface font-semibold">Assertion-Reason False Explanations</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Both true but R is not the correct cause for A</div>
+</div>
+</div>
+<button class="shrink-0 font-label-sm text-label-sm text-primary font-bold hover:underline" type="button">
+              Drill Down →
+            </button>
+</div>
+<!-- Trap Item 4 -->
+<div class="p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-7 h-7 rounded-full bg-surface-container text-secondary flex items-center justify-center font-label-md text-label-md font-bold">9</span>
+<div>
+<div class="font-label-md text-label-lg text-on-surface font-semibold">Chronological Order Year Confusion</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Justice Party acts vs Self-Respect movements</div>
+</div>
+</div>
+<button class="shrink-0 font-label-sm text-label-sm text-primary font-bold hover:underline" type="button">
+              Drill Down →
+            </button>
+</div>
+<!-- Trap Item 5 -->
+<div class="p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-7 h-7 rounded-full bg-surface-container text-secondary flex items-center justify-center font-label-md text-label-md font-bold">8</span>
+<div>
+<div class="font-label-md text-label-lg text-on-surface font-semibold">Samacheer Table Memorization Gaps</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Enzyme names, 11th Std mineral production ranks</div>
+</div>
+</div>
+<button class="shrink-0 font-label-sm text-label-sm text-primary font-bold hover:underline" type="button">
+              Drill Down →
+            </button>
+</div>
+</div>
+</div>
+<!-- Action note -->
+<div class="mt-space-md p-space-sm rounded bg-surface-container text-secondary font-body-sm text-body-sm flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-base text-primary">psychology_alt</span>
+        AI diagnostic: 62% of your points loss is concentrated in the top 2 traps.
+      </div>
+</div>
+</div>
+<!-- Recent Mistake Log Table Section -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="p-space-lg pb-space-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-space-sm">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Recent Mistake Log &amp; Live Telemetry</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Real-time error records captured during practice &amp; mock sessions</p>
+</div>
+<div class="flex items-center gap-space-xs">
+<div class="flex items-center bg-surface-container-low px-space-sm py-1 rounded-lg text-on-surface font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-sm text-outline mr-1">filter_list</span>
+<span>Filter: All Traps</span>
+</div>
+<button class="px-space-sm py-1 rounded-lg bg-surface-container text-primary font-label-sm text-label-sm font-semibold hover:bg-surface-container-high transition-colors" type="button">
+          Export Log (.CSV)
+        </button>
+</div>
+</div>
+<!-- Data Table -->
+<div class="w-full overflow-x-auto">
+<table class="w-full text-left font-body-md text-body-md border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-space-sm px-space-lg font-bold">Timestamp</th>
+<th class="py-space-sm px-space-md font-bold">Subject</th>
+<th class="py-space-sm px-space-md font-bold">Question / Topic</th>
+<th class="py-space-sm px-space-md font-bold">Error Type</th>
+<th class="py-space-sm px-space-md font-bold">Diagnostic Trap Tag</th>
+<th class="py-space-sm px-space-lg font-bold text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-high">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-space-md px-space-lg text-on-surface-variant font-label-sm text-label-sm whitespace-nowrap">
+              Today, 06:14 AM
+            </td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded font-label-sm text-label-sm font-semibold bg-surface-container text-primary">
+                Aptitude
+              </span>
+</td>
+<td class="py-space-md px-space-md">
+<div class="font-label-md text-label-lg font-semibold text-on-surface">Annual vs Semi-Annual CI Yield</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate max-w-xs">Principal of ₹12,000 at 10% per annum compounded half-yearly</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-error font-semibold">
+<span class="material-symbols-outlined text-sm">cancel</span> Formula Misapplication
+              </span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-space-sm py-1 rounded-full font-label-sm text-label-sm bg-surface-container text-secondary font-medium whitespace-nowrap">
+                Simple vs Compound Interest
+              </span>
+</td>
+<td class="py-space-md px-space-lg text-right whitespace-nowrap">
+<button class="inline-flex items-center gap-1 px-space-md py-1 rounded bg-primary text-on-primary font-label-sm text-label-sm font-semibold hover:bg-surface-tint shadow-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-xs">replay</span> Re-attempt
+              </button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-space-md px-space-lg text-on-surface-variant font-label-sm text-label-sm whitespace-nowrap">
+              Yesterday, 09:40 PM
+            </td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded font-label-sm text-label-sm font-semibold bg-surface-container text-primary">
+                Indian Polity
+              </span>
+</td>
+<td class="py-space-md px-space-md">
+<div class="font-label-md text-label-lg font-semibold text-on-surface">Emergency Provisions Alterations</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate max-w-xs">Replacement of 'Internal Disturbance' by 'Armed Rebellion' in Art. 352</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-tertiary-container font-semibold">
+<span class="material-symbols-outlined text-sm">warning</span> Amendment Confusion
+              </span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-space-sm py-1 rounded-full font-label-sm text-label-sm bg-surface-container text-secondary font-medium whitespace-nowrap">
+                42nd vs 44th Amendment
+              </span>
+</td>
+<td class="py-space-md px-space-lg text-right whitespace-nowrap">
+<button class="inline-flex items-center gap-1 px-space-md py-1 rounded bg-primary text-on-primary font-label-sm text-label-sm font-semibold hover:bg-surface-tint shadow-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-xs">replay</span> Re-attempt
+              </button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-space-md px-space-lg text-on-surface-variant font-label-sm text-label-sm whitespace-nowrap">
+              Yesterday, 04:15 PM
+            </td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded font-label-sm text-label-sm font-semibold bg-surface-container text-secondary">
+                TN Admin (Unit 9)
+              </span>
+</td>
+<td class="py-space-md px-space-md">
+<div class="font-label-md text-label-lg font-semibold text-on-surface">Pudhumai Penn Scheme Criteria</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate max-w-xs">Monthly financial assistance conditions for government school girls</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-error font-semibold">
+<span class="material-symbols-outlined text-sm">cancel</span> Negative Question Stem
+              </span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-space-sm py-1 rounded-full font-label-sm text-label-sm bg-surface-container text-secondary font-medium whitespace-nowrap">
+                Eligibility Ineligibility Trap
+              </span>
+</td>
+<td class="py-space-md px-space-lg text-right whitespace-nowrap">
+<button class="inline-flex items-center gap-1 px-space-md py-1 rounded bg-primary text-on-primary font-label-sm text-label-sm font-semibold hover:bg-surface-tint shadow-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-xs">replay</span> Re-attempt
+              </button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-space-md px-space-lg text-on-surface-variant font-label-sm text-label-sm whitespace-nowrap">
+              May 12, 11:20 AM
+            </td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded font-label-sm text-label-sm font-semibold bg-surface-container text-tertiary">
+                General Science
+              </span>
+</td>
+<td class="py-space-md px-space-md">
+<div class="font-label-md text-label-lg font-semibold text-on-surface">Bile Juice Constituents &amp; Role</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate max-w-xs">Presence of digestive enzymes vs emulsifying bile salts (Std 10 Samacheer)</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-error font-semibold">
+<span class="material-symbols-outlined text-sm">cancel</span> Concept Fallacy
+              </span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-space-sm py-1 rounded-full font-label-sm text-label-sm bg-surface-container text-secondary font-medium whitespace-nowrap">
+                Enzyme Absent in Bile Trap
+              </span>
+</td>
+<td class="py-space-md px-space-lg text-right whitespace-nowrap">
+<button class="inline-flex items-center gap-1 px-space-md py-1 rounded bg-primary text-on-primary font-label-sm text-label-sm font-semibold hover:bg-surface-tint shadow-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-xs">replay</span> Re-attempt
+              </button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-space-md px-space-lg text-on-surface-variant font-label-sm text-label-sm whitespace-nowrap">
+              May 11, 08:05 PM
+            </td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded font-label-sm text-label-sm font-semibold bg-surface-container text-primary">
+                Modern History
+              </span>
+</td>
+<td class="py-space-md px-space-md">
+<div class="font-label-md text-label-lg font-semibold text-on-surface">Vaikom Satyagraha Chronology</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate max-w-xs">Periyar's entry date vs George Joseph participation sequence</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-tertiary-container font-semibold">
+<span class="material-symbols-outlined text-sm">schedule</span> Sequence Inversion
+              </span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-space-sm py-1 rounded-full font-label-sm text-label-sm bg-surface-container text-secondary font-medium whitespace-nowrap">
+                1924-1925 Timeline Shift
+              </span>
+</td>
+<td class="py-space-md px-space-lg text-right whitespace-nowrap">
+<button class="inline-flex items-center gap-1 px-space-md py-1 rounded bg-primary text-on-primary font-label-sm text-label-sm font-semibold hover:bg-surface-tint shadow-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-xs">replay</span> Re-attempt
+              </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer Navigation / Status -->
+<div class="p-space-md bg-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-space-sm">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Showing latest 5 of 184 logged mistakes from 2018-2024 PYQs</span>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-sm py-1 rounded bg-surface-container-lowest text-on-surface font-label-sm text-label-sm hover:bg-surface-container disabled:opacity-50" disabled="" type="button">Previous</button>
+<span class="px-space-sm py-1 font-label-sm text-label-sm font-bold text-primary">1</span>
+<button class="px-space-sm py-1 rounded bg-surface-container-lowest text-on-surface font-label-sm text-label-sm hover:bg-surface-container" type="button">2</button>
+<button class="px-space-sm py-1 rounded bg-surface-container-lowest text-on-surface font-label-sm text-label-sm hover:bg-surface-container" type="button">3</button>
+<span class="text-outline font-label-sm text-label-sm">... 37</span>
+<button class="px-space-sm py-1 rounded bg-surface-container-lowest text-on-surface font-label-sm text-label-sm hover:bg-surface-container" type="button">Next</button>
+</div>
+</div>
+</div>
+<!-- Pedagogical Retention & Distractor Elimination Banner -->
+<div class="mt-gutter-lg grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Pedagogical Box 1: Samacheer Mapping Rule -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-xl">menu_book</span>
+</div>
+<div>
+<h4 class="font-label-lg text-label-lg font-bold text-on-surface">Direct Samacheer Anchors</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 leading-snug">
+          Every missed question links straight to exact Standard, Term, &amp; page numbers in Tamil Nadu State Board textbooks.
+        </p>
+</div>
+</div>
+<!-- Pedagogical Box 2: Elimination Heuristics -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-xl">flaky</span>
+</div>
+<div>
+<h4 class="font-label-lg text-label-lg font-bold text-on-surface">Distractor Recognition</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 leading-snug">
+          Identifies the standard 4 traps used by TNPSC examiners: extreme qualifiers, chronological flips, and paired negatives.
+        </p>
+</div>
+</div>
+<!-- Pedagogical Box 3: Spaced Interval Intervals -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-tertiary shrink-0">
+<span class="material-symbols-outlined text-xl">event_repeat</span>
+</div>
+<div>
+<h4 class="font-label-lg text-label-lg font-bold text-on-surface">3-7-21 Day Cadence</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 leading-snug">
+          Items successfully re-attempted move into progressive reinforcement windows before permanently retiring as mastered.
+        </p>
+</div>
+</div>
+</div>
+</div></main><footer class="w-full bg-surface-container-lowest py-space-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="w-full px-gutter flex flex-col md:flex-row items-center justify-between gap-space-sm text-center md:text-left"><p class="font-body-sm text-body-sm text-on-surface-variant">1% Aspirants • Built for the top 1% TNPSC rank holders • Ultra-fast 4G optimized • ContentShield Protected</p><div class="flex items-center gap-space-md font-label-sm text-label-sm text-outline"><span class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-sm text-primary">verified_user</span>Samacheer 6-12th Mapped</span><span>TNPSC Group 1, 2, 4</span></div></div></footer></div></body></html>

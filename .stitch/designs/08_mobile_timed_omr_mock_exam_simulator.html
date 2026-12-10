@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#ecfef2;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-container-high": "#dbece1", "on-primary-fixed": "#002115", "primary-fixed-dim": "#7bd8b1", "outline": "#6e7a73", "primary": "#005d42", "on-secondary": "#ffffff", "on-background": "#101e18", "surface-container": "#e1f2e7", "tertiary-fixed": "#ffdf9f", "on-primary-container": "#9ffdd3", "primary-container": "#047857", "error-container": "#ffdad6", "tertiary-container": "#876400", "error": "#ba1a1a", "on-primary-fixed-variant": "#00513a", "tertiary": "#694d00", "primary-fixed": "#97f5cc", "background": "#ecfef2", "on-tertiary-fixed": "#261a00", "inverse-surface": "#25342c", "on-surface-variant": "#3e4943", "inverse-primary": "#7bd8b1", "secondary-fixed-dim": "#adcebf", "outline-variant": "#bdc9c1", "on-primary": "#ffffff", "surface-container-lowest": "#ffffff", "surface-dim": "#cdded3", "surface-variant": "#d6e7dc", "surface-bright": "#ecfef2", "surface-container-highest": "#d6e7dc", "on-tertiary": "#ffffff", "inverse-on-surface": "#e4f5ea", "surface-container-low": "#e7f8ed", "on-secondary-container": "#4c6b5e", "on-surface": "#101e18", "secondary-container": "#c8eada", "surface": "#ecfef2", "on-error-container": "#93000a", "secondary-fixed": "#c8eada", "on-error": "#ffffff", "tertiary-fixed-dim": "#f9bd22", "on-tertiary-container": "#ffe8be", "secondary": "#466558", "surface-tint": "#006c4e", "on-secondary-fixed-variant": "#2f4d41", "on-tertiary-fixed-variant": "#5c4300", "on-secondary-fixed": "#012017" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xl": "2rem", "margin": "1rem", "space-xs": "0.25rem", "margin-md": "1.5rem", "gutter-lg": "1.5rem", "space-lg": "1.25rem", "gutter": "1rem", "space-sm": "0.5rem", "margin-lg": "2rem", "space-md": "0.875rem" }, fontFamily: { "display-lg": ["\"Source Sans 3\""], "label-lg": ["\"Source Sans 3\""], "body-sm": ["\"Source Sans 3\""], "headline-md": ["\"Source Sans 3\""], "label-sm": ["\"Source Sans 3\""], "body-lg": ["\"Source Sans 3\""], "display-lg-mobile": ["\"Source Sans 3\""], "headline-sm": ["\"Source Sans 3\""], "headline-lg": ["\"Source Sans 3\""], "label-md": ["\"Source Sans 3\""], "body-md": ["\"Source Sans 3\""] }, fontSize: { "display-lg": ["36px", { lineHeight: "44px", fontWeight: "700" }], "label-lg": ["14px", { lineHeight: "20px", fontWeight: "600" }], "body-sm": ["13px", { lineHeight: "18px", fontWeight: "400" }], "headline-md": ["20px", { lineHeight: "28px", fontWeight: "600" }], "label-sm": ["11px", { lineHeight: "14px", fontWeight: "600" }], "body-lg": ["16px", { lineHeight: "26px", fontWeight: "400" }], "display-lg-mobile": ["28px", { lineHeight: "36px", fontWeight: "700" }], "headline-sm": ["18px", { lineHeight: "24px", fontWeight: "600" }], "headline-lg": ["26px", { lineHeight: "34px", fontWeight: "600" }], "label-md": ["12px", { lineHeight: "16px", fontWeight: "600" }], "body-md": ["15px", { lineHeight: "24px", fontWeight: "400" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body-md text-body-md flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-[#0b2a20] pt-safe shadow-[0_2px_8px_rgba(0,0,0,0.18)]"><div class="h-16 px-margin flex items-center justify-between gap-space-xs"><div class="flex items-center gap-space-xs"><div class="flex items-center justify-center bg-primary-container text-on-primary rounded-lg px-space-xs py-0.5 shadow-sm"><span class="font-label-md text-label-md tracking-tight font-bold text-primary-fixed">1%</span></div><div class="flex flex-col"><span class="text-surface font-headline-sm text-headline-sm leading-none font-bold tracking-tight">1% Aspirants</span><span class="text-primary-fixed-dim font-label-sm text-label-sm leading-none mt-0.5">TNPSC Scholar</span></div></div><div class="flex items-center gap-space-xs"><div class="flex items-center gap-1 bg-[#08201a] px-2 py-1 rounded-full text-tertiary-fixed"><span class="material-symbols-outlined text-[16px] text-tertiary-fixed-dim">local_fire_department</span><span class="font-label-sm text-label-sm font-bold text-tertiary-fixed">12d</span></div><div class="flex items-center bg-[#08201a] rounded-full p-0.5 text-surface-dim font-label-sm text-label-sm"><span class="px-1.5 py-0.5 rounded-full bg-primary text-on-primary font-bold">EN</span><span class="px-1 text-outline-variant">த</span></div><div class="hidden sm:flex items-center gap-0.5 bg-tertiary-container/40 text-tertiary-fixed px-2 py-1 rounded-full"><span class="material-symbols-outlined text-[14px]">workspace_premium</span><span class="font-label-sm text-label-sm uppercase font-bold tracking-wider">PRO</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full pb-32">
+<!-- Sticky Sub-Navigation & Live Simulation Bar -->
+<div class="sticky top-0 z-30 bg-[#08201a] text-surface px-margin py-space-sm shadow-md flex flex-col gap-2">
+<!-- Row 1: Timer Pill & Quick Jump Drawer Trigger -->
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-1.5 bg-[#17382c] px-2.5 py-1 rounded-full shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-tertiary-fixed animate-pulse">timer</span>
+<span class="font-label-md text-label-md font-bold tracking-wide text-tertiary-fixed" id="exam-timer">02:44:14</span>
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim animate-ping ml-0.5"></span>
+</div>
+<button class="flex items-center gap-1.5 bg-surface-container-high/15 hover:bg-surface-container-high/25 active:scale-95 text-primary-fixed text-label-sm font-label-sm px-2.5 py-1 rounded-full transition-all" id="btn-open-omr">
+<span class="material-symbols-outlined text-[16px]">grid_view</span>
+<span>OMR Grid (200 Qs)</span>
+</button>
+</div>
+<!-- Row 2: Breadcrumbs & Section Progress Metric -->
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<div class="flex items-center gap-2">
+<span class="font-bold text-surface text-headline-sm font-headline-sm">Q. 42<span class="text-surface-dim font-normal text-label-sm font-label-sm"> / 200</span></span>
+<span class="bg-primary/40 text-primary-fixed-dim text-label-sm font-label-sm px-2 py-0.5 rounded">Indian Polity</span>
+</div>
+<div class="flex items-center gap-2 text-label-sm font-label-sm">
+<span class="flex items-center gap-1 text-primary-fixed"><span class="w-2 h-2 rounded-full bg-primary-fixed"></span> 38 Done</span>
+<span class="text-outline-variant">•</span>
+<span class="flex items-center gap-1 text-tertiary-fixed"><span class="w-2 h-2 rounded-full bg-tertiary-fixed"></span> 4 Review</span>
+</div>
+</div>
+</div>
+<!-- Question Stem Area (Bilingual English + Tamil, Samacheer Pattern) -->
+<div class="px-margin pt-space-md flex flex-col gap-space-md">
+<!-- Metadata Chip Row -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm px-2 py-0.5 rounded font-bold uppercase tracking-wider">TNPSC Group 1 (2022 PYQ)</span>
+<span class="bg-surface-container text-on-surface-variant font-label-sm text-label-sm px-2 py-0.5 rounded">Unit 5 • Constitution</span>
+</div>
+<button class="text-secondary hover:text-primary flex items-center gap-0.5 active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[18px]">bookmark_border</span>
+</button>
+</div>
+<!-- The Prompt Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-3">
+<!-- English Stem -->
+<div class="flex flex-col gap-1.5">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold">English Version</span>
+<p class="font-body-md text-body-md font-semibold text-on-surface leading-snug">
+          Consider the following statements regarding the <strong class="text-primary font-bold">Attorney General of India</strong>:
+        </p>
+<ol class="list-decimal list-inside space-y-1 text-body-sm font-body-sm text-on-surface-variant pl-1">
+<li>He is appointed by the President under Article 76 of the Constitution.</li>
+<li>He has the right to speak in both Houses of Parliament without the right to vote.</li>
+<li>He holds office during the pleasure of the Prime Minister.</li>
+<li>He must possess the same qualifications as required to be a Judge of the Supreme Court.</li>
+</ol>
+<p class="font-body-sm text-body-sm text-on-surface italic mt-0.5">Which of the statements given above are correct?</p>
+</div>
+<!-- Tamil Translation Divider Box -->
+<div class="bg-surface-container-low rounded-lg p-space-sm flex flex-col gap-1 mt-1">
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[16px]">translate</span>
+<span class="font-label-sm text-label-sm font-bold">தமிழ் வடிவம்</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+          இந்தியாவின் அட்டர்னி ஜெனரல் (மத்திய அரசின் தலைமை வழக்கறிஞர்) குறித்த பின்வரும் கூற்றுகளைக் கவனியுங்கள்:
+        </p>
+<div class="space-y-0.5 text-body-sm font-body-sm text-on-surface-variant pl-2">
+<div>1. அரசியலமைப்பின் 76-வது பிரிவின் கீழ் குடியரசுத் தலைவரால் நியமிக்கப்படுகிறார்.</div>
+<div>2. வாக்களிக்கும் உரிமையின்றி நாடாளுமன்றத்தின் இரு அவைகளிலும் பேச அவருக்கு உரிமை உண்டு.</div>
+<div>3. அவர் பிரதமரின் விருப்பம் உள்ளவரை பதவியில் நீடிப்பார்.</div>
+<div>4. அவர் உச்ச நீதிமன்ற நீதிபதியாக நியமிக்கப்படுவதற்குத் தேவையான தகுதிகளைப் பெற்றிருக்க வேண்டும்.</div>
+</div>
+<span class="font-label-sm text-label-sm font-bold text-on-surface mt-1">மேலே கொடுக்கப்பட்டுள்ள கூற்றுகளில் எவை சரியானவை?</span>
+</div>
+</div>
+<!-- Tactile Mobile OMR Sheet Section -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-primary">radio_button_checked</span>
+<span class="font-label-md text-label-md font-bold text-on-surface uppercase tracking-wide">Interactive OMR Row</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline font-semibold">Ballpoint Fill Feel • Tap to Shade</span>
+</div>
+<!-- Option Stems Reference -->
+<div class="grid grid-cols-1 gap-2 text-body-sm font-body-sm">
+<div class="flex items-center gap-2 p-2 rounded-lg bg-surface-container-low text-on-surface-variant">
+<span class="font-bold text-primary px-1.5 py-0.5 rounded bg-surface-container-highest">A</span>
+<span>1, 2 and 3 only / 1, 2 மற்றும் 3 மட்டும்</span>
+</div>
+<div class="flex items-center gap-2 p-2 rounded-lg bg-primary-container/10 text-on-primary-container">
+<span class="font-bold text-on-primary px-1.5 py-0.5 rounded bg-primary-container">B</span>
+<span class="font-semibold text-on-surface">1, 2 and 4 only / 1, 2 மற்றும் 4 மட்டும்</span>
+<span class="material-symbols-outlined text-[16px] text-primary-container ml-auto">check_circle</span>
+</div>
+<div class="flex items-center gap-2 p-2 rounded-lg bg-surface-container-low text-on-surface-variant">
+<span class="font-bold text-primary px-1.5 py-0.5 rounded bg-surface-container-highest">C</span>
+<span>2, 3 and 4 only / 2, 3 மற்றும் 4 மட்டும்</span>
+</div>
+<div class="flex items-center gap-2 p-2 rounded-lg bg-surface-container-low text-on-surface-variant">
+<span class="font-bold text-primary px-1.5 py-0.5 rounded bg-surface-container-highest">D</span>
+<span>1, 2, 3 and 4 / அனைத்தும் சரியானவை</span>
+</div>
+<div class="flex items-center gap-2 p-2 rounded-lg bg-surface-container-low text-outline">
+<span class="font-bold text-outline px-1.5 py-0.5 rounded bg-surface-container-highest">E</span>
+<span class="italic text-body-sm">Answer not known / விடை தெரியவில்லை (Mandatory)</span>
+</div>
+</div>
+<!-- Large Ergonomic OMR Bubble Rail (50px circles) -->
+<div class="pt-2">
+<div class="text-center font-label-sm text-label-sm text-on-surface-variant mb-2">
+          TNPSC Official Barcode Standard • Optical Mark Simulation
+        </div>
+<div class="flex items-center justify-between gap-1.5 px-1 py-3 bg-surface-container rounded-xl shadow-inner">
+<!-- Bubble A -->
+<div class="flex flex-col items-center gap-1">
+<button class="omr-bubble w-12 h-12 rounded-full bg-surface-container-lowest text-on-surface flex items-center justify-center font-bold text-headline-sm font-headline-sm shadow-sm active:scale-90 transition-transform active:bg-surface-container-highest">
+              A
+            </button>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Opt A</span>
+</div>
+<!-- Bubble B (Selected/Filled State) -->
+<div class="flex flex-col items-center gap-1">
+<button class="omr-bubble selected w-12 h-12 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold text-headline-sm font-headline-sm shadow-md scale-105 transition-transform relative">
+<span class="z-10">B</span>
+<!-- Shading concentric rings simulation -->
+<span class="absolute inset-0 rounded-full bg-primary/40 animate-ping opacity-25"></span>
+</button>
+<span class="font-label-sm text-label-sm text-primary font-bold">Filled</span>
+</div>
+<!-- Bubble C -->
+<div class="flex flex-col items-center gap-1">
+<button class="omr-bubble w-12 h-12 rounded-full bg-surface-container-lowest text-on-surface flex items-center justify-center font-bold text-headline-sm font-headline-sm shadow-sm active:scale-90 transition-transform active:bg-surface-container-highest">
+              C
+            </button>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Opt C</span>
+</div>
+<!-- Bubble D -->
+<div class="flex flex-col items-center gap-1">
+<button class="omr-bubble w-12 h-12 rounded-full bg-surface-container-lowest text-on-surface flex items-center justify-center font-bold text-headline-sm font-headline-sm shadow-sm active:scale-90 transition-transform active:bg-surface-container-highest">
+              D
+            </button>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Opt D</span>
+</div>
+<!-- Bubble E (Mandatory) -->
+<div class="flex flex-col items-center gap-1">
+<button class="omr-bubble w-12 h-12 rounded-full bg-surface-container-lowest text-on-surface-variant flex items-center justify-center font-bold text-headline-sm font-headline-sm shadow-sm active:scale-90 transition-transform active:bg-surface-container-highest">
+              E
+            </button>
+<span class="font-label-sm text-label-sm text-outline">Unknown</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Pedagogical Samacheer Mapping Callout Preview -->
+<div class="bg-[#fffbeb] rounded-xl p-space-sm shadow-sm flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[20px] text-[#b45309] shrink-0 mt-0.5">menu_book</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm font-bold text-[#b45309]">Samacheer Kalvi Correlation</span>
+<p class="font-body-sm text-body-sm text-[#78350f] mt-0.5">
+          Class 10 Social Science - Civics Unit 1 (Central Government, Page 179) &amp; Class 12 Political Science - Chapter 3.
+        </p>
+</div>
+</div>
+</div>
+<!-- Floating Scratchpad Quick Action Trigger (Bottom Right Above Nav) -->
+<div class="fixed right-4 bottom-32 z-40">
+<button class="flex items-center gap-2 bg-[#064e3b] text-primary-fixed px-3 py-2 rounded-full shadow-lg hover:shadow-xl active:scale-95 transition-all" id="btn-open-scratchpad">
+<span class="material-symbols-outlined text-[18px]">gesture</span>
+<span class="font-label-sm text-label-sm font-bold">Quick Rough Pad</span>
+</button>
+</div>
+<!-- Mini Horizontal OMR Strip (Qs 40 to 46 Quick Context) -->
+<div class="fixed bottom-14 left-0 w-full z-40 bg-surface-container-lowest px-margin py-2 shadow-[0_-2px_8px_rgba(0,0,0,0.06)] flex flex-col gap-1">
+<div class="flex items-center justify-between px-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-bold">Mini OMR Strip (Section View)</span>
+<div class="flex items-center gap-3 text-label-sm font-label-sm">
+<span class="flex items-center gap-1 text-primary-container"><span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span> Done</span>
+<span class="flex items-center gap-1 text-tertiary-container"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span> Review</span>
+<span class="flex items-center gap-1 text-error"><span class="w-1.5 h-1.5 rounded-full bg-error"></span> Unattempted</span>
+</div>
+</div>
+<!-- Scroller Tokens -->
+<div class="flex items-center gap-2 overflow-x-auto py-1 px-1">
+<!-- 40: Answered -->
+<button class="shrink-0 w-8 h-8 rounded-full bg-primary-container text-on-primary font-bold text-label-sm font-label-sm flex items-center justify-center">40</button>
+<!-- 41: Answered -->
+<button class="shrink-0 w-8 h-8 rounded-full bg-primary-container text-on-primary font-bold text-label-sm font-label-sm flex items-center justify-center">41</button>
+<!-- 42: Current Active (Glowing Forest Ring) -->
+<button class="shrink-0 w-8 h-8 rounded-full bg-primary-container text-on-primary font-bold text-label-sm font-label-sm flex items-center justify-center scale-110 shadow-md">42</button>
+<!-- 43: Marked for Review -->
+<button class="shrink-0 w-8 h-8 rounded-full bg-tertiary-fixed-dim text-on-tertiary-fixed font-bold text-label-sm font-label-sm flex items-center justify-center">43</button>
+<!-- 44: Unattempted -->
+<button class="shrink-0 w-8 h-8 rounded-full bg-error-container text-error font-bold text-label-sm font-label-sm flex items-center justify-center">44</button>
+<!-- 45: Unattempted -->
+<button class="shrink-0 w-8 h-8 rounded-full bg-surface-container-high text-on-surface-variant font-bold text-label-sm font-label-sm flex items-center justify-center">45</button>
+<!-- 46: Unattempted -->
+<button class="shrink-0 w-8 h-8 rounded-full bg-surface-container-high text-on-surface-variant font-bold text-label-sm font-label-sm flex items-center justify-center">46</button>
+</div>
+</div>
+<!-- Primary Sticky Bottom Action Bar for One-Handed Examination -->
+<div class="fixed bottom-0 left-0 w-full z-40 bg-surface-container-lowest px-margin py-2 shadow-[0_-4px_12px_rgba(0,0,0,0.1)] flex items-center justify-between gap-2">
+<!-- Previous -->
+<button class="flex-1 py-2 px-3 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md font-bold flex items-center justify-center gap-1 active:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Prev</span>
+</button>
+<!-- Mark for Review -->
+<button class="flex-1 py-2 px-2 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md font-bold flex items-center justify-center gap-1 active:scale-95 transition-all" id="btn-review">
+<span class="material-symbols-outlined text-[18px]">flag</span>
+<span>Review</span>
+</button>
+<!-- Save & Next -->
+<button class="flex-[1.4] py-2 px-3 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md font-bold flex items-center justify-center gap-1 shadow-md hover:bg-primary active:scale-95 transition-all">
+<span>Save &amp; Next</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<!-- Full 200 Questions Jump Drawer Modal (Hidden by Default) -->
+<div class="fixed inset-0 z-50 bg-[#08201a]/70 backdrop-blur-sm hidden flex flex-col justify-end" id="omr-drawer">
+<div class="bg-surface rounded-t-2xl w-full max-h-[751px] flex flex-col shadow-2xl overflow-hidden">
+<!-- Drawer Header -->
+<div class="bg-surface-container-lowest px-margin py-space-sm flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">assignment</span>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">OMR Response Matrix</span>
+</div>
+<button class="p-1 rounded-full text-on-surface-variant hover:bg-surface-container active:scale-90" id="btn-close-omr">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Category Filter Pills -->
+<div class="flex items-center gap-2 px-margin py-2 overflow-x-auto bg-surface-container">
+<span class="shrink-0 px-2.5 py-1 rounded-full bg-primary text-on-primary text-label-sm font-label-sm font-bold">All (200)</span>
+<span class="shrink-0 px-2.5 py-1 rounded-full bg-surface-container-lowest text-primary text-label-sm font-label-sm">Answered (38)</span>
+<span class="shrink-0 px-2.5 py-1 rounded-full bg-surface-container-lowest text-tertiary text-label-sm font-label-sm">Review (4)</span>
+<span class="shrink-0 px-2.5 py-1 rounded-full bg-surface-container-lowest text-error text-label-sm font-label-sm">Left (158)</span>
+</div>
+<!-- Quick 200-Token Matrix Grid -->
+<div class="p-margin overflow-y-auto max-h-[442px] grid grid-cols-5 gap-2.5 text-center">
+<!-- Render 35 dummy representative tokens -->
+<button class="p-2 rounded-lg bg-primary-container text-on-primary font-bold text-label-sm font-label-sm">1 (A)</button>
+<button class="p-2 rounded-lg bg-primary-container text-on-primary font-bold text-label-sm font-label-sm">2 (C)</button>
+<button class="p-2 rounded-lg bg-primary-container text-on-primary font-bold text-label-sm font-label-sm">3 (B)</button>
+<button class="p-2 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed font-bold text-label-sm font-label-sm">4 (A)</button>
+<button class="p-2 rounded-lg bg-surface-container-high text-on-surface-variant font-bold text-label-sm font-label-sm">5</button>
+<button class="p-2 rounded-lg bg-primary-container text-on-primary font-bold text-label-sm font-label-sm">6 (D)</button>
+<button class="p-2 rounded-lg bg-primary-container text-on-primary font-bold text-label-sm font-label-sm">7 (A)</button>
+<button class="p-2 rounded-lg bg-surface-container-high text-on-surface-variant font-bold text-label-sm font-label-sm">8</button>
+<button class="p-2 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed font-bold text-label-sm font-label-sm">9 (B)</button>
+<button class="p-2 rounded-lg bg-primary-container text-on-primary font-bold text-label-sm font-label-sm">10 (C)</button>
+<button class="p-2 rounded-lg bg-primary-container text-on-primary font-bold text-label-sm font-label-sm">11 (A)</button>
+<button class="p-2 rounded-lg bg-surface-container-high text-on-surface-variant font-bold text-label-sm font-label-sm">12</button>
+<button class="p-2 rounded-lg bg-surface-container-high text-on-surface-variant font-bold text-label-sm font-label-sm">13</button>
+<button class="p-2 rounded-lg bg-primary-container text-on-primary font-bold text-label-sm font-label-sm">14 (B)</button>
+<button class="p-2 rounded-lg bg-primary-container text-on-primary font-bold text-label-sm font-label-sm">15 (D)</button>
+<button class="p-2 rounded-lg bg-surface-container-high text-on-surface-variant font-bold text-label-sm font-label-sm">16</button>
+<button class="p-2 rounded-lg bg-primary-container text-on-primary font-bold text-label-sm font-label-sm">17 (A)</button>
+<button class="p-2 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed font-bold text-label-sm font-label-sm">18 (C)</button>
+<button class="p-2 rounded-lg bg-surface-container-high text-on-surface-variant font-bold text-label-sm font-label-sm">19</button>
+<button class="p-2 rounded-lg bg-primary-container text-on-primary font-bold text-label-sm font-label-sm">20 (A)</button>
+<button class="p-2 rounded-lg bg-surface-container-high text-on-surface-variant font-bold text-label-sm font-label-sm">21</button>
+<button class="p-2 rounded-lg bg-surface-container-high text-on-surface-variant font-bold text-label-sm font-label-sm">22</button>
+<button class="p-2 rounded-lg bg-surface-container-high text-on-surface-variant font-bold text-label-sm font-label-sm">23</button>
+<button class="p-2 rounded-lg bg-surface-container-high text-on-surface-variant font-bold text-label-sm font-label-sm">24</button>
+<button class="p-2 rounded-lg bg-primary-container text-on-primary font-bold text-label-sm font-label-sm">25 (E)</button>
+<button class="p-2 rounded-lg bg-surface-container-high text-on-surface-variant font-bold text-label-sm font-label-sm">26</button>
+<button class="p-2 rounded-lg bg-surface-container-high text-on-surface-variant font-bold text-label-sm font-label-sm">27</button>
+<button class="p-2 rounded-lg bg-primary-container text-on-primary font-bold text-label-sm font-label-sm">28 (B)</button>
+<button class="p-2 rounded-lg bg-surface-container-high text-on-surface-variant font-bold text-label-sm font-label-sm">29</button>
+<button class="p-2 rounded-lg bg-surface-container-high text-on-surface-variant font-bold text-label-sm font-label-sm">30</button>
+<button class="p-2 rounded-lg bg-primary-container text-on-primary font-bold text-label-sm font-label-sm">40 (B)</button>
+<button class="p-2 rounded-lg bg-primary-container text-on-primary font-bold text-label-sm font-label-sm">41 (C)</button>
+<button class="p-2 rounded-lg bg-primary-container ring-2 ring-primary-fixed-dim text-on-primary font-bold text-label-sm font-label-sm">42 (B)</button>
+<button class="p-2 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed font-bold text-label-sm font-label-sm">43</button>
+<button class="p-2 rounded-lg bg-surface-container-high text-on-surface-variant font-bold text-label-sm font-label-sm">44</button>
+</div>
+<!-- Final Submit CTA inside Drawer -->
+<div class="p-margin bg-surface-container-lowest flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Unshaded OMR penalty: None</span>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">Total: 42 / 200</span>
+</div>
+<button class="bg-[#b91c1c] text-white px-4 py-2.5 rounded-lg font-label-md text-label-md font-bold shadow-md hover:bg-red-800 active:scale-95 transition-all">
+          Submit Exam
+        </button>
+</div>
+</div>
+</div>
+<!-- Interactive Rough Scratchpad Sheet Modal -->
+<div class="fixed inset-0 z-50 bg-[#08201a]/80 backdrop-blur-sm hidden flex flex-col justify-end" id="scratchpad-modal">
+<div class="bg-[#1b2f25] text-surface rounded-t-2xl w-full h-[574px] flex flex-col shadow-2xl p-space-md">
+<div class="flex items-center justify-between pb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed text-[20px]">draw</span>
+<span class="font-headline-sm text-headline-sm font-bold text-surface">Rough Work / கணிதக் குறிப்பு</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="text-label-sm font-label-sm px-2.5 py-1 rounded bg-[#274537] text-primary-fixed hover:bg-[#345c4a]" id="btn-clear-canvas">
+            Clear
+          </button>
+<button class="p-1 rounded-full text-surface hover:bg-[#274537]" id="btn-close-scratchpad">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+</div>
+<!-- Virtual Canvas Surface -->
+<canvas class="w-full flex-1 bg-[#10221a] rounded-xl shadow-inner touch-none cursor-crosshair" id="scratch-canvas"></canvas>
+<div class="pt-2 flex items-center justify-between text-label-sm font-label-sm text-primary-fixed-dim">
+<span>Draw formulas or elimination logic with finger</span>
+<span class="bg-[#274537] px-2 py-0.5 rounded text-surface font-bold">Group 1 Rough Sheet</span>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Simple Micro-Interactions for OMR Bubble Selection & Modals
+  (function initOmrSimulator() {
+    const bubbles = document.querySelectorAll('.omr-bubble');
+    bubbles.forEach(b => {
+      b.addEventListener('click', function() {
+        bubbles.forEach(el => {
+          el.classList.remove('bg-primary-container', 'text-on-primary', 'shadow-md', 'scale-105');
+          el.classList.add('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm');
+          const ping = el.querySelector('.animate-ping');
+          if (ping) ping.remove();
+        });
+        
+        this.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm');
+        this.classList.add('bg-primary-container', 'text-on-primary', 'shadow-md', 'scale-105');
+        
+        // Add sensory burst ripple
+        const ping = document.createElement('span');
+        ping.className = 'absolute inset-0 rounded-full bg-primary/40 animate-ping opacity-25';
+        this.appendChild(ping);
+      });
+    });
+
+    // Drawer Toggles
+    const omrDrawer = document.getElementById('omr-drawer');
+    const btnOpenOmr = document.getElementById('btn-open-omr');
+    const btnCloseOmr = document.getElementById('btn-close-omr');
+
+    if (btnOpenOmr && omrDrawer && btnCloseOmr) {
+      btnOpenOmr.addEventListener('click', () => omrDrawer.classList.remove('hidden'));
+      btnCloseOmr.addEventListener('click', () => omrDrawer.classList.add('hidden'));
+    }
+
+    // Scratchpad Modal & Canvas Logic
+    const scratchpadModal = document.getElementById('scratchpad-modal');
+    const btnOpenScratchpad = document.getElementById('btn-open-scratchpad');
+    const btnCloseScratchpad = document.getElementById('btn-close-scratchpad');
+    const btnClearCanvas = document.getElementById('btn-clear-canvas');
+    const canvas = document.getElementById('scratch-canvas');
+    let ctx = null;
+    let painting = false;
+
+    function resizeCanvas() {
+      if (!canvas) return;
+      canvas.width = canvas.parentElement.clientWidth;
+      canvas.height = canvas.parentElement.clientHeight - 80;
+      ctx = canvas.getContext('2d');
+      if (ctx) {
+        ctx.strokeStyle = '#97f5cc';
+        ctx.lineWidth = 2.5;
+        ctx.lineCap = 'round';
+      }
+    }
+
+    if (btnOpenScratchpad && scratchpadModal && btnCloseScratchpad) {
+      btnOpenScratchpad.addEventListener('click', () => {
+        scratchpadModal.classList.remove('hidden');
+        setTimeout(resizeCanvas, 50);
+      });
+      btnCloseScratchpad.addEventListener('click', () => scratchpadModal.classList.add('hidden'));
+    }
+
+    if (btnClearCanvas && canvas) {
+      btnClearCanvas.addEventListener('click', () => {
+        if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+      });
+    }
+
+    if (canvas) {
+      const startPosition = (e) => {
+        painting = true;
+        draw(e);
+      };
+      const endPosition = () => {
+        painting = false;
+        if (ctx) ctx.beginPath();
+      };
+      const draw = (e) => {
+        if (!painting || !ctx) return;
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+
+        ctx.lineTo(clientX - rect.left, clientY - rect.top);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(clientX - rect.left, clientY - rect.top);
+      };
+
+      canvas.addEventListener('mousedown', startPosition);
+      canvas.addEventListener('mouseup', endPosition);
+      canvas.addEventListener('mousemove', draw);
+
+      canvas.addEventListener('touchstart', startPosition, { passive: true });
+      canvas.addEventListener('touchend', endPosition, { passive: true });
+      canvas.addEventListener('touchmove', draw, { passive: true });
+    }
+
+    // Countdown Timer logic
+    const timerEl = document.getElementById('exam-timer');
+    if (timerEl) {
+      let seconds = 9854; // approx 2h 44m 14s
+      setInterval(() => {
+        if (seconds > 0) {
+          seconds--;
+          const h = String(Math.floor(seconds / 3600)).padStart(2, '0');
+          const m = String(Math.floor((seconds % 3600) / 60)).padStart(2, '0');
+          const s = String(seconds % 60).padStart(2, '0');
+          timerEl.textContent = `${h}:${m}:${s}`;
+        }
+      }, 1000);
+    }
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_-2px_12px_rgba(11,42,32,0.08)]" data-active-classes="text-primary font-bold"><div class="flex justify-around items-center h-16 px-space-xs"><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-0.5 text-on-surface-variant hover:text-primary transition-colors" data-path="practice" href="#"><span class="material-symbols-outlined text-[22px]">menu_book</span><span class="font-label-sm text-label-sm">Practice</span></a><a aria-current="page" class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-0.5 transition-colors text-primary font-bold" data-path="mock-exam" href="#"><span class="material-symbols-outlined text-[22px]">history_edu</span><span class="font-label-sm text-label-sm">OMR Mock</span></a><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-0.5 text-on-surface-variant hover:text-primary transition-colors" data-path="scratchpad" href="#"><span class="material-symbols-outlined text-[22px]">draw</span><span class="font-label-sm text-label-sm">Scratchpad</span></a><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-0.5 text-on-surface-variant hover:text-primary transition-colors" data-path="telemetry" href="#"><span class="material-symbols-outlined text-[22px]">troubleshoot</span><span class="font-label-sm text-label-sm">Telemetry</span></a><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-0.5 text-on-surface-variant hover:text-primary transition-colors" data-path="profile" href="#"><span class="material-symbols-outlined text-[22px]">account_circle</span><span class="font-label-sm text-label-sm">Profile</span></a></div></nav></body></html>
