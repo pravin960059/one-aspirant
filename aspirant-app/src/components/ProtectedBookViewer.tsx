@@ -7,7 +7,6 @@ import {
   ChevronRight,
   Lock,
   ShieldCheck,
-  FileText
   FileText,
   ZoomIn,
   ZoomOut,
