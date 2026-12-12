@@ -7,6 +7,7 @@ import {
   ChevronRight,
   Lock,
   ShieldCheck,
+  FileText
   FileText,
   ZoomIn,
   ZoomOut,
@@ -97,6 +98,7 @@ const SUBJECT_PDF_MAP: Record<string, { en: string; ta: string; label: string }>
 
 /**
  * Non-downloadable, page-by-page protected textbook & notes reader for Pillar 3 (Sources).
+ * Disables right-click context menu, text selection, drag, and browser PDF download toolbars.
  * Supports Zoom In/Out, Full-Screen + Exit, and Pen/Highlighter scribbling on pages.
  */
 export const ProtectedBookViewer: React.FC<ProtectedBookViewerProps> = ({
@@ -120,6 +122,7 @@ export const ProtectedBookViewer: React.FC<ProtectedBookViewerProps> = ({
   const resolvedPdfUrl = activeSource?.pdf_url
     || `/api/sources/pdf?file=${encodeURIComponent(langMode === 'ta' ? mappedPdf.ta : mappedPdf.en)}`;
 
+  // Build page-by-page book content from explicit pages, PDF, or split notes/citations
   const pages: { title: string; body: string }[] = React.useMemo(() => {
     if (!activeSource) {
       return [
@@ -138,6 +141,7 @@ export const ProtectedBookViewer: React.FC<ProtectedBookViewerProps> = ({
       }));
     }
 
+    // Split curated reference + topic notes into clean readable book pages
     const rawChunks = [
       `${activeSource.curated_reference}`,
       ...notesMd
@@ -180,8 +184,10 @@ export const ProtectedBookViewer: React.FC<ProtectedBookViewerProps> = ({
   const pageData = pages[Math.min(safePage - 1, pages.length - 1)];
   const pageOverlayKey = `book-${subjectSlug}-${viewMode}-p${safePage}`;
 
+  return (
   const renderBookContent = (fullscreenMode: boolean) => (
     <div
+      className="rounded-2xl border border-emerald-200/90 bg-white shadow-xs overflow-hidden select-none"
       className={`${
         fullscreenMode
           ? 'w-full h-full max-w-6xl mx-auto rounded-2xl border border-emerald-200 bg-white shadow-2xl flex flex-col overflow-hidden select-none'
@@ -189,8 +195,11 @@ export const ProtectedBookViewer: React.FC<ProtectedBookViewerProps> = ({
       }`}
       onContextMenu={(e) => e.preventDefault()}
       onDragStart={(e) => e.preventDefault()}
+      data-testid="protected-book-viewer"
       data-testid={fullscreenMode ? 'protected-book-viewer-fullscreen' : 'protected-book-viewer'}
     >
+      {/* Book Viewer Header */}
+      <div className="bg-[#ecfdf5] border-b border-emerald-200/80 px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2">
       {/* Book Viewer Header & Controls */}
       <div className="bg-[#ecfdf5] border-b border-emerald-200/80 px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2.5 shrink-0">
         <div className="flex items-center gap-2 min-w-0">
@@ -214,14 +223,17 @@ export const ProtectedBookViewer: React.FC<ProtectedBookViewerProps> = ({
           </div>
         </div>
 
+        {/* View Mode Switcher + Source Selector */}
         {/* Controls: View Mode, Zoom, Pen/Highlight, Full-Screen / Exit */}
         <div className="flex items-center gap-1.5 flex-wrap">
           {/* Mode Switch */}
           <div className="flex items-center p-0.5 bg-white border border-emerald-200 rounded-lg text-[11px]">
             <button
               type="button"
+              id="book-mode-pdf-btn"
               id={fullscreenMode ? undefined : 'book-mode-pdf-btn'}
               onClick={() => setViewMode('pdf')}
+              className={`px-2.5 py-1 rounded-md font-medium transition-all cursor-pointer ${
               className={`px-2 py-1 rounded-md font-medium transition-all cursor-pointer ${
                 viewMode === 'pdf'
                   ? 'bg-emerald-700 text-white shadow-2xs'
@@ -232,8 +244,10 @@ export const ProtectedBookViewer: React.FC<ProtectedBookViewerProps> = ({
             </button>
             <button
               type="button"
+              id="book-mode-pages-btn"
               id={fullscreenMode ? undefined : 'book-mode-pages-btn'}
               onClick={() => setViewMode('pages')}
+              className={`px-2.5 py-1 rounded-md font-medium transition-all cursor-pointer ${
               className={`px-2 py-1 rounded-md font-medium transition-all cursor-pointer ${
                 viewMode === 'pages'
                   ? 'bg-emerald-700 text-white shadow-2xs'
@@ -243,18 +257,28 @@ export const ProtectedBookViewer: React.FC<ProtectedBookViewerProps> = ({
               {langMode === 'ta' ? 'பக்கக் குறிப்புகள்' : 'Notes Pages'}
             </button>
           </div>
+          {sources.length > 1 && sources.map((src, idx) => (
 
           {/* Zoom Controls */}
           <div className="flex items-center bg-white border border-emerald-200 rounded-lg p-0.5 text-[11px]">
             <button
+              key={idx}
               type="button"
+              onClick={() => setSelectedSourceIdx(idx)}
+              className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all cursor-pointer ${
+                selectedSourceIdx === idx
+                  ? 'bg-emerald-700 text-white shadow-2xs'
+                  : 'bg-white border border-emerald-200 text-emerald-900 hover:bg-emerald-50'
+              }`}
               onClick={() => setZoomPercent(z => Math.max(75, z - 25))}
               disabled={zoomPercent <= 75}
               className="p-1 rounded hover:bg-emerald-50 text-emerald-900 disabled:opacity-40 cursor-pointer"
               title="Zoom Out"
             >
+              {src.standard}
               <ZoomOut className="w-3.5 h-3.5" />
             </button>
+          ))}
             <button
               type="button"
               onClick={() => setZoomPercent(100)}
@@ -317,6 +341,8 @@ export const ProtectedBookViewer: React.FC<ProtectedBookViewerProps> = ({
         </div>
       </div>
 
+      {/* Book Page Canvas (Protected, Watermarked, No Download) */}
+      <div className="relative bg-[#fcfdfb] p-5 sm:p-8 min-h-[280px] sm:min-h-[340px] flex flex-col justify-between overflow-hidden">
       {/* Book Page Canvas with Pen/Highlight Overlay */}
       <div className={`relative bg-[#fcfdfb] p-4 sm:p-6 flex-1 flex flex-col justify-between overflow-auto ${fullscreenMode ? 'min-h-0' : 'min-h-[340px]'}`}>
         {/* Subtle Anti-Screenshot Watermark */}
@@ -329,6 +355,16 @@ export const ProtectedBookViewer: React.FC<ProtectedBookViewerProps> = ({
           </span>
         </div>
 
+        {/* Protected Page-by-Page PDF Viewer (No Toolbar / No Download) */}
+        {viewMode === 'pdf' && resolvedPdfUrl ? (
+          <div className="relative z-10 w-full h-[460px] rounded-xl border border-slate-200 overflow-hidden bg-slate-100">
+            <iframe
+              key={`${resolvedPdfUrl}-${safePage}`}
+              src={`${resolvedPdfUrl}#page=${safePage}&toolbar=0&navpanes=0&scrollbar=0&view=FitH`}
+              title={activeSource?.unit_title || mappedPdf.label}
+              className="w-full h-full border-0 pointer-events-none"
+            />
+            {/* Transparent shield prevents right-click save-as or PDF toolbar interaction */}
         <QuestionPaperOverlay
           questionId={pageOverlayKey}
           langMode={langMode}
@@ -363,6 +399,20 @@ export const ProtectedBookViewer: React.FC<ProtectedBookViewerProps> = ({
             </div>
           ) : (
             <div
+              className="absolute inset-0 z-20 bg-transparent"
+              onContextMenu={(e) => e.preventDefault()}
+            />
+          </div>
+        ) : (
+          /* Structured Page-by-Page Samacheer Book Extract */
+          <div className="relative z-10 space-y-4 max-w-2xl mx-auto w-full">
+            <div className="flex items-center justify-between text-[11px] text-slate-400 border-b border-slate-200/80 pb-2">
+              <span className="flex items-center gap-1.5 font-medium text-emerald-800">
+                <FileText className="w-3.5 h-3.5" />
+                <span>{pageData?.title}</span>
+              </span>
+              <span>{activeSource?.page_numbers || `Ref Page ${safePage}`}</span>
+            </div>
               className="relative z-10 space-y-4 max-w-2xl mx-auto w-full origin-top transition-transform"
               style={{ fontSize: `${Math.round((zoomPercent / 100) * 15)}px` }}
             >
@@ -374,14 +424,19 @@ export const ProtectedBookViewer: React.FC<ProtectedBookViewerProps> = ({
                 <span>{activeSource?.page_numbers || `Ref Page ${safePage}`}</span>
               </div>
 
+            <div className="text-sm sm:text-[15px] leading-[1.85] text-slate-800 whitespace-pre-line font-normal">
+              <MathView content={pageData?.body || ''} />
               <div className="leading-[1.85] text-slate-800 whitespace-pre-line font-normal">
                 <MathView content={pageData?.body || ''} />
               </div>
             </div>
+          </div>
+        )}
           )}
         </QuestionPaperOverlay>
 
         {/* Bottom Book Footer */}
+        <div className="relative z-10 pt-5 mt-5 border-t border-slate-200/70 flex items-center justify-between text-[11px] text-slate-400">
         <div className="relative z-10 pt-4 mt-4 border-t border-slate-200/70 flex items-center justify-between text-[11px] text-slate-400 shrink-0">
           <span className="flex items-center gap-1">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
@@ -394,9 +449,11 @@ export const ProtectedBookViewer: React.FC<ProtectedBookViewerProps> = ({
       </div>
 
       {/* Page-by-Page Turning Bar */}
+      <div className="bg-slate-50 border-t border-slate-200/80 px-4 py-3 flex items-center justify-between gap-3">
       <div className="bg-slate-50 border-t border-slate-200/80 px-4 py-3 flex items-center justify-between gap-3 shrink-0">
         <button
           type="button"
+          id="book-prev-page-btn"
           id={fullscreenMode ? undefined : 'book-prev-page-btn'}
           onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
           disabled={safePage <= 1}
@@ -414,6 +471,7 @@ export const ProtectedBookViewer: React.FC<ProtectedBookViewerProps> = ({
 
         <button
           type="button"
+          id="book-next-page-btn"
           id={fullscreenMode ? undefined : 'book-next-page-btn'}
           onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
           disabled={safePage >= totalPages}
