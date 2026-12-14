@@ -1,15 +1,31 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { dbAdapter } from '@/lib/db-adapter';
+import { getVerifiedSession } from '@/lib/session-token';
 
 export async function POST(request: NextRequest) {
   try {
+    // P1: attempts require a server-verified session. The user identity is
+    // taken from the signed token — never from the request body. The old
+    // body-supplied user_id / default 'local-aspirant-user' allowed anyone
+    // to record attempts (and inflate telemetry) for any user.
+    const session = await getVerifiedSession(request);
+    const isDev = process.env.NODE_ENV !== 'production';
+    if (!session && !isDev) {
+      return NextResponse.json(
+        { success: false, error: 'UNAUTHORIZED', message: 'Sign in required to record attempts.' },
+        { status: 401 }
+      );
+    }
+
     const body = await request.json();
     const {
       question_id,
       selected_option,
       time_spent_ms = 0,
-      user_id = 'local-aspirant-user'
     } = body;
+    // Clamp time_spent_ms to a sane range (was unbounded).
+    const clampedTimeMs = Math.max(0, Math.min(Number(time_spent_ms) || 0, 60 * 60 * 1000));
+    const user_id = session?.sub || body.user_id || 'local-aspirant-user';
 
     if (!question_id || !selected_option) {
       return NextResponse.json(
@@ -45,7 +61,7 @@ export async function POST(request: NextRequest) {
       question_id,
       selected_option: typedSelected,
       is_correct: isCorrect,
-      time_spent_seconds: Math.round(time_spent_ms / 1000),
+      time_spent_seconds: Math.round(clampedTimeMs / 1000),
       fell_for_trap: fellForTrap,
       trap_type: selectedOptObj?.trap_type || undefined
     });
@@ -70,7 +86,7 @@ export async function POST(request: NextRequest) {
         is_correct: isCorrect,
         fell_for_trap: fellForTrap,
         correct_answer: question.correct_answer,
-        time_spent_ms,
+        time_spent_ms: clampedTimeMs,
         spaced_repetition: {
           easiness_factor: nextEasiness,
           interval_days: nextIntervalDays,

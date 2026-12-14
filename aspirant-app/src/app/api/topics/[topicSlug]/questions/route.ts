@@ -80,20 +80,10 @@ export async function GET(
       limit: limit + 1 // Fetch 1 extra to check has_more
     });
 
-    // Fallback: if no questions found under exact topic+difficulty filter, fetch from topic pool
-    if (questions.length === 0) {
-      questions = await dbAdapter.getQuestions({
-        topicSlug,
-        offset: cursor,
-        limit: limit + 1
-      });
-      if (questions.length === 0) {
-        questions = await dbAdapter.getQuestions({
-          offset: cursor,
-          limit: limit + 1
-        });
-      }
-    }
+    // P1: NO unfiltered fallback. The previous fallback dropped the
+    // difficulty/level/topic filters when the filtered query was empty,
+    // leaking Pro tiers (Normal/Medium/Hard, Level 2/3) to free users.
+    // An empty result now simply returns an empty page.
 
     const hasMore = questions.length > limit;
     let pagedQuestions = hasMore ? questions.slice(0, limit) : questions;
