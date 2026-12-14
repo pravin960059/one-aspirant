@@ -1,5 +1,6 @@
 import { ImageResponse } from 'next/og';
 import { getSeoTopicData } from '@/lib/seo-geo-data';
+import { SITE_URL } from '@/lib/site-config';
 
 export const alt = 'One Percent Aspirant — TNPSC Preparation';
 export const size = {
@@ -136,7 +137,7 @@ export default async function Image({ params }: Props) {
               fontWeight: '900'
             }}
           >
-            oneaspirant.in
+            {new URL(SITE_URL).host}
           </div>
         </div>
       </div>

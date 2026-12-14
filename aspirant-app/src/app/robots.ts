@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next';
+import { SITE_URL } from '@/lib/site-config';
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -10,7 +11,6 @@ export default function robots(): MetadataRoute.Robots {
           '/tnpsc',
           '/tnpsc/*',
           '/mock-exams',
-          '/analytics',
           '/llms.txt',
           '/diagrams/*',
           '/icons/*'
@@ -19,11 +19,33 @@ export default function robots(): MetadataRoute.Robots {
           '/api/',
           '/admin/',
           '/_next/',
+          '/login',
+          '/signup',
+          '/forgot-password',
+          '/onboarding',
+          '/profile',
+          '/analytics',
+          '/scratchpad',
+          '/offline',
           '/private/'
         ]
       },
       {
-        userAgent: ['GPTBot', 'ChatGPT-User', 'PerplexityBot', 'ClaudeBot', 'Google-Extended'],
+        // AI search + answer engines (AEO/GEO): welcome to index public content.
+        userAgent: [
+          'GPTBot',
+          'ChatGPT-User',
+          'OAI-SearchBot',
+          'PerplexityBot',
+          'Perplexity-User',
+          'ClaudeBot',
+          'Claude-SearchBot',
+          'Google-Extended',
+          'Applebot-Extended',
+          'Meta-ExternalAgent',
+          'YouBot',
+          'DuckAssistBot'
+        ],
         allow: [
           '/',
           '/tnpsc/*',
@@ -32,11 +54,18 @@ export default function robots(): MetadataRoute.Robots {
         ],
         disallow: [
           '/api/topics/*/questions',
-          '/admin/*'
+          '/api/attempts',
+          '/api/auth/',
+          '/admin/*',
+          '/login',
+          '/signup',
+          '/profile',
+          '/analytics',
+          '/scratchpad'
         ]
       }
     ],
-    sitemap: 'https://oneaspirant.in/sitemap.xml',
-    host: 'https://oneaspirant.in'
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL
   };
 }

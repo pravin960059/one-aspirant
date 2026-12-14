@@ -1,8 +1,9 @@
 import { MetadataRoute } from 'next';
 import { getAllSubjects, getAllTopics } from '@/lib/seo-geo-data';
+import { SITE_URL } from '@/lib/site-config';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://oneaspirant.in';
+  const baseUrl = SITE_URL;
   const subjects = getAllSubjects();
   const topics = getAllTopics();
   const subjectMap = new Map<string, string>();
@@ -26,13 +27,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.8
-    },
-    {
-      url: `${baseUrl}/analytics`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.7
     }
+    // NOTE: login-gated pages (/analytics, /profile) are intentionally
+    // excluded — sitemap entries must be publicly reachable (200).
   ];
 
   // Subject landing pages

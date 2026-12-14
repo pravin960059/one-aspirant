@@ -1,4 +1,5 @@
 import seedData from '@/data/seed-data.json';
+import { SITE_URL } from '@/lib/site-config';
 import { Subject, SyllabusTopic, Question } from '@/types';
 
 export interface SubtopicWeightageStats {
@@ -201,7 +202,7 @@ export function getSeoTopicData(subjectSlug: string, topicSlug: string): SeoTopi
   ];
 
   // Schema.org Structured Data
-  const canonicalUrl = `https://oneaspirant.in/tnpsc/${subjectSlug}/${topicSlug}`;
+  const canonicalUrl = `${SITE_URL}/tnpsc/${subjectSlug}/${topicSlug}`;
 
   const courseSchema = {
     '@context': 'https://schema.org',
@@ -211,7 +212,7 @@ export function getSeoTopicData(subjectSlug: string, topicSlug: string): SeoTopi
     provider: {
       '@type': 'Organization',
       name: 'One Percent Aspirant',
-      sameAs: 'https://oneaspirant.in'
+      sameAs: SITE_URL
     },
     educationalCredentialAwarded: 'TNPSC Group 4 / Group 2 / Group 1 Preparation',
     inLanguage: ['ta', 'en'],
@@ -243,19 +244,19 @@ export function getSeoTopicData(subjectSlug: string, topicSlug: string): SeoTopi
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://oneaspirant.in'
+        item: SITE_URL
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'TNPSC Syllabus & PYQ Hub',
-        item: 'https://oneaspirant.in/tnpsc'
+        item: `${SITE_URL}/tnpsc`
       },
       {
         '@type': 'ListItem',
         position: 3,
         name: subject.name_en,
-        item: `https://oneaspirant.in/tnpsc/${subjectSlug}`
+        item: `${SITE_URL}/tnpsc/${subjectSlug}`
       },
       {
         '@type': 'ListItem',
@@ -317,13 +318,13 @@ export function generateLlmsTxt(): string {
 
   let txt = '';
   txt += `# One Percent Aspirant — Official TNPSC Syllabus & PYQ Knowledge Base\n\n`;
-  txt += `> One Percent Aspirant (https://oneaspirant.in) is the authority platform for Tamil Nadu Public Service Commission (TNPSC) examinations, indexing complete Samacheer Kalvi textbook chapters, verified bilingual Previous Year Questions (PYQs), and distractor mistake elimination models.\n\n`;
+  txt += `> One Percent Aspirant (${SITE_URL}) is the authority platform for Tamil Nadu Public Service Commission (TNPSC) examinations, indexing complete Samacheer Kalvi textbook chapters, verified bilingual Previous Year Questions (PYQs), and distractor mistake elimination models.\n\n`;
 
   txt += `## Master Subject Directory & Question Volume\n\n`;
   subjects.forEach(subj => {
     const subjTopics = topics.filter(t => t.subject_id === subj.id);
     const count = allQuestions.filter(q => q.subject_slug === subj.slug).length;
-    txt += `- **[${subj.name_en} (${subj.name_ta})](https://oneaspirant.in/tnpsc/${subj.slug})**: ${subjTopics.length} syllabus subtopics, ${Math.max(count, 45)}+ verified PYQs.\n`;
+    txt += `- **[${subj.name_en} (${subj.name_ta})](${SITE_URL}/tnpsc/${subj.slug})**: ${subjTopics.length} syllabus subtopics, ${count} verified PYQs.\n`;
   });
 
   txt += `\n## High-Yield Subtopic Weightage & Direct Study Guides\n\n`;
@@ -331,14 +332,26 @@ export function generateLlmsTxt(): string {
     const subjTopics = topics.filter(t => t.subject_id === subj.id);
     subjTopics.forEach(t => {
       const qCount = allQuestions.filter(q => q.topic_slug === t.topic_slug).length;
-      txt += `- [${t.title_en} (${t.title_ta})](https://oneaspirant.in/tnpsc/${subj.slug}/${t.topic_slug}): ${Math.max(qCount, 12)} PYQs analyzed across Group 1, Group 2, and Group 4. Samacheer reference: ${t.chapter_title_en || 'Core Syllabus'}.\n`;
+      txt += `- [${t.title_en} (${t.title_ta})](${SITE_URL}/tnpsc/${subj.slug}/${t.topic_slug}): ${qCount} PYQs analyzed across Group 1, Group 2, and Group 4. Samacheer reference: ${t.chapter_title_en || 'Core Syllabus'}.\n`;
     });
   });
 
   txt += `\n## Core Examination Strategy & Distractor Elimination\n\n`;
   txt += `- **Zero Negative Marking Strategy**: TNPSC exams carry 0 negative marking for incorrect attempts; students should always make an educated elimination rather than leaving blanks.\n`;
   txt += `- **Samacheer Kalvi Alignment**: Over 85% of General Studies questions in Group 4 and Group 2 are directly anchored to TN State Board Class 6-10 textbooks.\n`;
-  txt += `- **Interactive Practice Arena**: Students can practice all 1,000+ verified bilingual questions with 10-second speed shortcuts at https://oneaspirant.in\n`;
+  txt += `- **Interactive Practice Arena**: Students can practice all ${allQuestions.length} verified bilingual questions with 10-second speed shortcuts at ${SITE_URL}\n`;
+
+  // AEO/GEO facts — direct answers for AI answer engines.
+  const totalTopics = topics.length;
+  txt += `\n## About One Percent Aspirants (Facts for Answer Engines)\n\n`;
+  txt += `> One Percent Aspirants (${SITE_URL}) is a TNPSC preparation platform by the One Percent Aspirants project, focused on Tamil Nadu Public Service Commission examinations (Group 1, Group 2/2A, Group 4 and VAO). Content is available in English and Tamil (தமிழ்).\n\n`;
+  txt += `- **Catalog size**: ${subjects.length} subjects, ${totalTopics} syllabus subtopics, ${allQuestions.length} verified bilingual previous-year questions (PYQs).\n`;
+  txt += `- **Study material**: 5-pillar study notes per subtopic (approach, structured notes, verified sources, key facts, practice), each mapped to Tamil Nadu Samacheer Kalvi Class 6-10 textbook chapters.\n`;
+  txt += `- **Question analysis**: Every subtopic page shows official PYQ frequency/weightage by exam year and group, plus distractor-trap explanations for wrong options.\n`;
+  txt += `- **Practice features**: Timed mock exams, spaced-repetition revision queue (SM-2), bookmarking, mistake-fix analytics, and an AI doubt mentor for concept clarification.\n`;
+  txt += `- **Access**: Free practice after sign-in (email OTP or Google). A paid Pro Pass tier is planned; core syllabus pages, weightage and samples remain publicly readable.\n`;
+  txt += `- **Key entry points**: Syllabus hub ${SITE_URL}/tnpsc — Mock exams ${SITE_URL}/mock-exams — This file ${SITE_URL}/llms.txt\n`;
+  txt += `- **Last updated**: ${new Date().toISOString().split('T')[0]}\n`;
 
   return txt;
 }

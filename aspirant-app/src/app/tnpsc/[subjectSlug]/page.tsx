@@ -1,4 +1,5 @@
 import React from 'react';
+import { SITE_URL } from '@/lib/site-config';
 import Link from 'next/link';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -23,12 +24,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: `${subject.name_ta} (${subject.name_en}) — TNPSC Syllabus, PYQs & Notes | One Percent Aspirant`,
     description: `Complete ${subject.name_en} syllabus breakdown for TNPSC Group 4, Group 2, and Group 1 with Samacheer Kalvi textbook chapters, PYQ weightage, and speed techniques.`,
     alternates: {
-      canonical: `https://oneaspirant.in/tnpsc/${subjectSlug}`
+      canonical: `${SITE_URL}/tnpsc/${subjectSlug}`
     },
     openGraph: {
       title: `${subject.name_ta} — TNPSC Exam Weightage & Syllabus Directory`,
       description: `Access verified questions, shortcut formulas, and textbook references for ${subject.name_en}.`,
-      url: `https://oneaspirant.in/tnpsc/${subjectSlug}`,
+      url: `${SITE_URL}/tnpsc/${subjectSlug}`,
       siteName: 'One Percent Aspirant',
       locale: 'ta_IN',
       type: 'article'

@@ -1,4 +1,5 @@
 import React from 'react';
+import { SITE_URL } from '@/lib/site-config';
 import Link from 'next/link';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -44,7 +45,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { subject, topic, stats } = data;
   const title = `${topic.title_ta} (${topic.title_en}) — TNPSC PYQ Weightage, Notes & Sample Questions | One Percent Aspirant`;
   const description = `Prepare ${topic.title_en} for TNPSC Group 4, Group 2, and Group 1. ${stats.totalQuestions} official questions analyzed with Samacheer Kalvi textbook chapters and speed elimination shortcuts.`;
-  const canonicalUrl = `https://oneaspirant.in/tnpsc/${subjectSlug}/${topicSlug}`;
+  const canonicalUrl = `${SITE_URL}/tnpsc/${subjectSlug}/${topicSlug}`;
 
   return {
     title,

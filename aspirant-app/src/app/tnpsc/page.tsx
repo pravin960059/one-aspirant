@@ -1,4 +1,5 @@
 import React from 'react';
+import { SITE_URL } from '@/lib/site-config';
 import Link from 'next/link';
 import { Metadata } from 'next';
 import { BookOpen, Scale, Calculator, Atom, Hourglass, Globe2, Flag, Landmark, TrendingUp, Sparkles, Brain, ArrowRight, ShieldCheck, Award, Zap } from 'lucide-react';
@@ -8,12 +9,12 @@ export const metadata: Metadata = {
   title: 'TNPSC Syllabus, Exam Weightage & Previous Year Questions Hub | One Percent Aspirant',
   description: 'Master all 10 TNPSC subjects with Samacheer Kalvi school textbook citations, official PYQ frequency weightage, and speed elimination techniques for Group 4, Group 2, and Group 1.',
   alternates: {
-    canonical: 'https://oneaspirant.in/tnpsc'
+    canonical: `${SITE_URL}/tnpsc`
   },
   openGraph: {
     title: 'TNPSC Master Syllabus & PYQ Weightage Directory — One Percent Aspirant',
     description: 'Explore all 10 subjects, 86 subtopics, and 1,000+ verified bilingual questions with official Samacheer textbook mappings.',
-    url: 'https://oneaspirant.in/tnpsc',
+    url: `${SITE_URL}/tnpsc`,
     siteName: 'One Percent Aspirant',
     locale: 'ta_IN',
     type: 'website'
