@@ -7,17 +7,26 @@ import { getAllSubjects, getAllTopics } from '@/lib/seo-geo-data';
 
 export const metadata: Metadata = {
   title: 'TNPSC Syllabus, Exam Weightage & Previous Year Questions Hub | One Percent Aspirant',
-  description: 'Master all 10 TNPSC subjects with Samacheer Kalvi school textbook citations, official PYQ frequency weightage, and speed elimination techniques for Group 4, Group 2, and Group 1.',
+  description: 'Master all TNPSC subjects with Samacheer Kalvi school textbook citations, official PYQ frequency weightage, and speed elimination techniques for Group 4, Group 2, and Group 1.',
+  keywords: [
+    'TNPSC syllabus', 'TNPSC subject weightage', 'TNPSC Group 4 syllabus', 'TNPSC Group 2 syllabus',
+    'Samacheer Kalvi notes', 'TNPSC PYQ weightage', 'TNPSC previous year questions', 'TNPSC study material',
+  ],
   alternates: {
     canonical: `${SITE_URL}/tnpsc`
   },
   openGraph: {
     title: 'TNPSC Master Syllabus & PYQ Weightage Directory — One Percent Aspirant',
-    description: 'Explore all 10 subjects, 86 subtopics, and 1,000+ verified bilingual questions with official Samacheer textbook mappings.',
+    description: 'Explore all TNPSC subjects and subtopics, hundreds of verified bilingual questions with official Samacheer textbook mappings.',
     url: `${SITE_URL}/tnpsc`,
     siteName: 'One Percent Aspirant',
     locale: 'ta_IN',
     type: 'website'
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'TNPSC Master Syllabus & PYQ Weightage Directory — One Percent Aspirant',
+    description: 'All TNPSC subjects and subtopics with Samacheer textbook mappings and PYQ weightage.'
   }
 };
 
@@ -39,8 +48,28 @@ export default function TnpscHubPage() {
   const subjects = getAllSubjects();
   const topics = getAllTopics();
 
+  const hubJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'TNPSC Syllabus & PYQ Weightage Directory',
+    description: 'All TNPSC subjects with subtopics, Samacheer Kalvi textbook mappings and PYQ weightage.',
+    url: `${SITE_URL}/tnpsc`,
+    numberOfItems: subjects.length,
+    itemListElement: subjects.map((s, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: `${s.name_en} (${s.name_ta})`,
+      url: `${SITE_URL}/tnpsc/${s.slug}`,
+    })),
+  };
+  const hubJsonLdHtml = JSON.stringify(hubJsonLd)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026');
+
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: hubJsonLdHtml }} />
       {/* Header */}
       <header className="border-b border-slate-800 bg-[#071f17]/90 backdrop-blur-md sticky top-0 z-40">
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">

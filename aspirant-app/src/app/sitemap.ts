@@ -22,14 +22,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'daily',
       priority: 0.9
     },
-    {
-      url: `${baseUrl}/mock-exams`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8
-    }
-    // NOTE: login-gated pages (/analytics, /profile) are intentionally
-    // excluded — sitemap entries must be publicly reachable (200).
+    // NOTE: login-gated pages (/mock-exams, /analytics, /profile) are
+    // intentionally excluded — sitemap entries must be publicly reachable (200).
   ];
 
   // Subject landing pages

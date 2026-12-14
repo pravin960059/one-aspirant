@@ -20,9 +20,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const subject = getSubjectBySlug(subjectSlug);
   if (!subject) return { title: 'Subject Not Found | One Percent Aspirant' };
 
+  const title = `${subject.name_ta} (${subject.name_en}) — TNPSC Syllabus, PYQs & Notes | One Percent Aspirant`;
+  const description = `Complete ${subject.name_en} syllabus breakdown for TNPSC Group 4, Group 2, and Group 1 with Samacheer Kalvi textbook chapters, PYQ weightage, and speed techniques.`;
   return {
-    title: `${subject.name_ta} (${subject.name_en}) — TNPSC Syllabus, PYQs & Notes | One Percent Aspirant`,
-    description: `Complete ${subject.name_en} syllabus breakdown for TNPSC Group 4, Group 2, and Group 1 with Samacheer Kalvi textbook chapters, PYQ weightage, and speed techniques.`,
+    title,
+    description,
+    keywords: [
+      subject.name_en, subject.name_ta, `TNPSC ${subject.name_en}`, `${subject.name_en} PYQ`,
+      `${subject.name_en} syllabus`, 'TNPSC Group 4', 'TNPSC Group 2', 'Samacheer Kalvi',
+    ],
     alternates: {
       canonical: `${SITE_URL}/tnpsc/${subjectSlug}`
     },
@@ -32,7 +38,20 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       url: `${SITE_URL}/tnpsc/${subjectSlug}`,
       siteName: 'One Percent Aspirant',
       locale: 'ta_IN',
-      type: 'article'
+      type: 'article',
+      images: [
+        {
+          url: `${SITE_URL}/tnpsc/${subjectSlug}/opengraph-image`,
+          width: 1200,
+          height: 630,
+          alt: `${subject.name_en} - TNPSC Syllabus & PYQ Weightage`,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
     }
   };
 }
@@ -47,8 +66,44 @@ export default async function SubjectLandingPage({ params }: PageProps) {
 
   const topics = getTopicsForSubject(subjectSlug);
 
+  const subjectJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        name: `${subject.name_en} — TNPSC Syllabus & PYQ Weightage`,
+        url: `${SITE_URL}/tnpsc/${subjectSlug}`,
+        inLanguage: ['ta', 'en'],
+        isPartOf: { '@type': 'WebSite', name: 'One Percent Aspirant', url: SITE_URL },
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: topics.length,
+          itemListElement: topics.map((t, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: `${t.title_en} (${t.title_ta})`,
+            url: `${SITE_URL}/tnpsc/${subjectSlug}/${t.topic_slug}`,
+          })),
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+          { '@type': 'ListItem', position: 2, name: 'TNPSC Syllabus Hub', item: `${SITE_URL}/tnpsc` },
+          { '@type': 'ListItem', position: 3, name: subject.name_en, item: `${SITE_URL}/tnpsc/${subjectSlug}` },
+        ],
+      },
+    ],
+  };
+  const subjectJsonLdHtml = JSON.stringify(subjectJsonLd)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026');
+
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: subjectJsonLdHtml }} />
       {/* Navbar */}
       <header className="border-b border-slate-800 bg-[#071f17]/90 backdrop-blur-md sticky top-0 z-40">
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">

@@ -54,6 +54,16 @@ export const metadata: Metadata = {
     },
   },
   category: "education",
+  // Search Console / Bing verification tokens (set env vars before submitting)
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_VERIFICATION
+      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION }
+      : undefined,
+  },
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,

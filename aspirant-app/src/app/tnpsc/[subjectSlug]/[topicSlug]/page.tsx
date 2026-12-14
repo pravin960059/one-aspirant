@@ -50,6 +50,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title,
     description,
+    keywords: [
+      topic.title_en, topic.title_ta, subject.name_en,
+      `${topic.title_en} TNPSC PYQ`, `${topic.title_en} TNPSC Group 4`,
+      'TNPSC Group 4', 'TNPSC Group 2', 'Samacheer Kalvi', 'TNPSC previous year questions',
+    ],
     alternates: {
       canonical: canonicalUrl
     },
