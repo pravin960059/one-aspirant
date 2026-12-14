@@ -52,7 +52,15 @@ function LiveMockExamSimulatorContent() {
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [answers, setAnswers] = useState<Record<number, 'A' | 'B' | 'C' | 'D' | 'E' | null>>({});
   const [statuses, setStatuses] = useState<Record<number, OMRQuestionStatus>>({});
-  const [langMode, setLangMode] = useState<'ta' | 'en' | 'both'>('ta');
+  const [langMode, setLangMode] = useState<'ta' | 'en' | 'both'>('en');
+
+  // P3b: adopt the persisted language choice after mount.
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem('aspirant_default_lang');
+      if (stored === 'ta' || stored === 'en' || stored === 'both') setLangMode(stored);
+    } catch {}
+  }, []);
   const [timeRemaining, setTimeRemaining] = useState<number>(180 * 60);
   const [isExamSubmitted, setIsExamSubmitted] = useState<boolean>(false);
   const [examResult, setExamResult] = useState<ExamResultSummary | null>(null);

@@ -175,6 +175,11 @@ export default function W3PrepMainPage({ initialTopicSlug }: { initialTopicSlug?
   // Questions load via /api/topics/[slug]/questions + IndexedDB cache (P1b)
   const [questions, setQuestions] = useState<Question[]>([]);
   const [activeQuestionIdx, setActiveQuestionIdx] = useState<number>(0);
+  // P3b: real time-on-question (was hard-coded 18500ms for every answer)
+  const questionShownAtRef = useRef<number>(Date.now());
+  useEffect(() => {
+    questionShownAtRef.current = Date.now();
+  }, [activeQuestionIdx, selectedTopic]);
   const [pendingOption, setPendingOption] = useState<'A' | 'B' | 'C' | 'D' | 'E' | null>(null);
   const [selectedOption, setSelectedOption] = useState<'A' | 'B' | 'C' | 'D' | 'E' | null>(null);
   const [showExplanation, setShowExplanation] = useState<boolean>(false);
@@ -189,13 +194,14 @@ export default function W3PrepMainPage({ initialTopicSlug }: { initialTopicSlug?
   const [isPaperPenActive, setIsPaperPenActive] = useState<boolean>(false);
   const [paperStrokesMap, setPaperStrokesMap] = useState<Record<string, PaperStroke[]>>({});
 
-  // User Telemetry
+  // User Telemetry (P3b: starts at real zeros; filled from the signed-in
+  // user's server profile — guests never see fake numbers)
   const [telemetry, setTelemetry] = useState({
-    solved: 38,
-    accuracy: 84.2,
-    streak: 14,
-    trapsAvoided: 29,
-    trapsFallen: 9
+    solved: 0,
+    accuracy: 0,
+    streak: 0,
+    trapsAvoided: 0,
+    trapsFallen: 0
   });
 
   // 1. Initial Load: Auth Session, Preferred Language, Subjects & Bookmarks
@@ -210,10 +216,13 @@ export default function W3PrepMainPage({ initialTopicSlug }: { initialTopicSlug?
         session.user.subscription_tier === 'pro')
     ));
 
-    const savedLang =
-      session?.user?.preferred_language ||
-      (typeof window !== 'undefined' ? (localStorage.getItem('aspirant_default_lang') as 'en' | 'ta' | null) : null);
-    if (savedLang === 'ta' || savedLang === 'en') {
+    // P3b: explicit in-app language choice wins; then profile preference.
+    const storedLang =
+      typeof window !== 'undefined'
+        ? (localStorage.getItem('aspirant_default_lang') as 'en' | 'ta' | 'both' | null)
+        : null;
+    const savedLang = storedLang || session?.user?.preferred_language || null;
+    if (savedLang === 'ta' || savedLang === 'en' || savedLang === 'both') {
       setLangMode(savedLang);
     }
 
@@ -228,12 +237,12 @@ export default function W3PrepMainPage({ initialTopicSlug }: { initialTopicSlug?
         if (json.success && json.data) {
           const phase1Subjects = (json.data as Subject[]).filter(s => PHASE_1_SUBJECT_SLUGS.includes(s.slug));
           if (phase1Subjects.length > 0) setSubjects(phase1Subjects);
-          if (json.user_streak) {
+          if (json.user_streak !== undefined && json.user_solved !== undefined) {
             setTelemetry(prev => ({
               ...prev,
-              streak: json.user_streak,
-              solved: json.user_solved,
-              accuracy: json.user_accuracy
+              streak: json.user_streak ?? 0,
+              solved: json.user_solved ?? 0,
+              accuracy: json.user_accuracy ?? 0
             }));
           }
         } else {
@@ -455,19 +464,22 @@ export default function W3PrepMainPage({ initialTopicSlug }: { initialTopicSlug?
           question_id: currentQ.id,
           selected_option: letter,
           user_id: currentUserId,
-          time_spent_ms: 18500
+          time_spent_ms: Math.max(0, Date.now() - questionShownAtRef.current)
         })
       });
       const json = await res.json();
       if (json.success) {
         setAttemptDiagnosis(json.data.mistake_diagnosis);
         if (json.data.user_telemetry) {
+          const ut = json.data.user_telemetry;
           setTelemetry(prev => ({
             ...prev,
-            solved: json.data.user_telemetry.questions_solved,
-            accuracy: json.data.user_telemetry.accuracy_percentage,
-            trapsAvoided: json.data.is_correct ? prev.trapsAvoided + 1 : prev.trapsAvoided,
-            trapsFallen: !json.data.is_correct ? prev.trapsFallen + 1 : prev.trapsFallen
+            solved: ut.questions_solved,
+            accuracy: ut.accuracy_percentage,
+            streak: ut.streak_days ?? prev.streak,
+            // P3b: server trap totals when available, else local increment.
+            trapsAvoided: ut.traps_avoided > 0 ? ut.traps_avoided : (json.data.is_correct ? prev.trapsAvoided + 1 : prev.trapsAvoided),
+            trapsFallen: ut.traps_fallen > 0 ? ut.traps_fallen : (!json.data.is_correct && json.data.fell_for_trap ? prev.trapsFallen + 1 : prev.trapsFallen)
           }));
         }
         if (!json.data.is_correct && currentQ) {
@@ -602,7 +614,11 @@ export default function W3PrepMainPage({ initialTopicSlug }: { initialTopicSlug?
           bookmarksCount: bookmarks.length
         }}
         langMode={langMode}
-        onSelectLangMode={(mode) => setLangMode(mode)}
+        onSelectLangMode={(mode) => {
+          setLangMode(mode);
+          // P3b: persist the choice so reloads keep it (incl. 'both')
+          try { localStorage.setItem('aspirant_default_lang', mode); } catch {}
+        }}
         sidebarOpen={false}
         onOpenSearch={() => setIsSearchModalOpen(true)}
         onOpenProModal={() => setIsProModalOpen(true)}

@@ -589,6 +589,8 @@ export class AuthService {
 
     if (updates.preferred_language !== undefined) {
       session.user.preferred_language = updates.preferred_language;
+      // P3b: keep the global default-language key in sync.
+      try { localStorage.setItem('aspirant_default_lang', updates.preferred_language); } catch {}
     }
 
     this.setClientSession(session);

@@ -43,6 +43,8 @@ export default function ProfilePage() {
   const [activeTab, setActiveTab] = useState<'overview' | 'bookmarks' | 'subscription'>('overview');
   const [bookmarkedQuestions, setBookmarkedQuestions] = useState<Question[]>([]);
   const [loading, setLoading] = useState(true);
+  // P3b: real per-day activity from /api/activity (was a fake formula)
+  const [activity, setActivity] = useState<Record<string, number>>({});
 
   // Edit Profile Modal State
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
@@ -65,6 +67,15 @@ export default function ProfilePage() {
         return;
       }
       setUser(session.user);
+
+      // Real activity heatmap data
+      try {
+        const actRes = await fetch('/api/activity?days=84');
+        const actJson = await actRes.json();
+        if (actJson.success && actJson.data) setActivity(actJson.data);
+      } catch {
+        // zeros stand
+      }
 
       // Load bookmarked questions
       const bookmarkIds = await dbAdapter.getUserBookmarks();
@@ -160,13 +171,14 @@ export default function ProfilePage() {
     setBookmarkedQuestions(prev => prev.filter(q => q.id !== qId));
   };
 
-  // Deterministic 12-week heatmap array for study streak (avoids prerender hydration mismatch)
+  // Real 12-week heatmap from /api/activity (attempts per day, last 84 days)
   const heatmapDays = Array.from({ length: 84 }, (_, i) => {
-    const seed = (i * 37 + 19) % 100;
-    const active = seed > 35 || i >= 70;
-    const count = active ? (seed % 40) + 10 : 0;
-    return { day: i, active, count };
+    const d = new Date(Date.now() - (83 - i) * 86400000);
+    const key = d.toISOString().slice(0, 10);
+    const count = activity[key] || 0;
+    return { day: i, date: key, active: count > 0, count };
   });
+  const solvedToday = activity[new Date().toISOString().slice(0, 10)] || 0;
 
   return (
     <div className="min-h-screen bg-[#f3f6f4] text-slate-900 flex flex-col font-sans">
@@ -251,18 +263,18 @@ export default function ProfilePage() {
               <span className="text-[10px] font-black uppercase text-slate-400">Daily Streak</span>
               <p className="text-lg font-black text-amber-600 flex items-center justify-center gap-1">
                 <Flame className="w-4 h-4 fill-amber-500 text-amber-500" />
-                {user?.current_streak_days || 14} Days
+                {user?.current_streak_days ?? 0} Days
               </p>
             </div>
             <div className="h-8 w-px bg-slate-200" />
             <div className="text-center px-3">
               <span className="text-[10px] font-black uppercase text-slate-400">Solved Qs</span>
-              <p className="text-lg font-black text-slate-900">{user?.questions_solved_count || 38}</p>
+              <p className="text-lg font-black text-slate-900">{user?.questions_solved_count ?? 0}</p>
             </div>
             <div className="h-8 w-px bg-slate-200" />
             <div className="text-center px-3">
               <span className="text-[10px] font-black uppercase text-slate-400">Accuracy</span>
-              <p className="text-lg font-black text-emerald-700">{user?.accuracy_percentage || 84.2}%</p>
+              <p className="text-lg font-black text-emerald-700">{user?.accuracy_percentage ?? 0}%</p>
             </div>
           </div>
         </div>
@@ -348,8 +360,8 @@ export default function ProfilePage() {
                 </p>
               </div>
               <div className="text-right">
-                <p className="text-3xl font-black text-amber-600">114 Days</p>
-                <p className="text-xs text-slate-500">Remaining to Prepare</p>
+                <p className="text-3xl font-black text-amber-600">{solvedToday} Qs</p>
+                <p className="text-xs text-slate-500">Solved today • Goal {user?.daily_goal_questions ?? 50}/day</p>
               </div>
             </div>
           </div>
@@ -418,7 +430,7 @@ export default function ProfilePage() {
               <div>
                 <h4 className="font-black text-slate-900 text-base">Aspirant Monthly Pro Pass</h4>
                 <p className="text-xs text-slate-600 mt-0.5">
-                  ₹99 / month • Next billing: 01 March 2026 via UPI
+                  ₹99 / month • via UPI (activates instantly)
                 </p>
                 <div className="flex items-center gap-1.5 text-xs text-emerald-800 font-bold mt-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600" />
@@ -450,29 +462,10 @@ export default function ProfilePage() {
                 Payment & Invoice History
               </h4>
               <div className="space-y-2 text-xs">
-                {[
-                  { id: 'INV-2026-001', date: '01 Jan 2026', amount: '₹99.00', method: 'UPI (GPay)', status: 'Paid' },
-                  { id: 'INV-2025-012', date: '01 Dec 2025', amount: '₹99.00', method: 'UPI (PhonePe)', status: 'Paid' }
-                ].map((inv) => (
-                  <div key={inv.id} className="p-3 rounded-xl border border-slate-100 bg-slate-50 flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <CreditCard className="w-4 h-4 text-slate-400" />
-                      <div>
-                        <p className="font-bold text-slate-900">{inv.id}</p>
-                        <p className="text-[10px] text-slate-500">{inv.date} • {inv.method}</p>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <span className="font-black text-slate-900">{inv.amount}</span>
-                      <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
-                        {inv.status}
-                      </span>
-                      <button className="p-1 text-slate-400 hover:text-slate-800">
-                        <Download className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </div>
-                ))}
+                {/* P3b: no fake invoices — Razorpay billing is not implemented yet */}
+                <div className="p-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 text-slate-500">
+                  No payments yet. Invoices will appear here once Pro Pass payments launch.
+                </div>
               </div>
             </div>
           </div>

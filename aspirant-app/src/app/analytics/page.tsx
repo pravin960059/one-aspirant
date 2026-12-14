@@ -61,46 +61,11 @@ export default function AnalyticsDashboardPage() {
   const [deckSelectedOpt, setDeckSelectedOpt] = useState<string | null>(null);
   const [deckFeedback, setDeckFeedback] = useState<{ isCorrect: boolean; msg: string } | null>(null);
   const [questionsMap, setQuestionsMap] = useState<Map<string, Question>>(new Map());
+  // P3b: real stats (session profile + subjects API), zero-initialized
+  const [stats, setStats] = useState({ solved: 0, accuracy: 0, streak: 0, traps: 0 });
 
-  // Mistake Radar Category Telemetry
-  const [mistakeCategories, setMistakeCategories] = useState([
-    {
-      id: 'calc',
-      title_ta: 'கணக்கீட்டுப் பிழைகள்',
-      title_en: 'Calculation Slips',
-      count: 6,
-      pct: 35,
-      description: 'Arithmetic slips, decimal placements, and compounding rate oversights in Aptitude.',
-      color: 'bg-teal-500'
-    },
-    {
-      id: 'formula',
-      title_ta: 'சூத்திரக் குழப்பம்',
-      title_en: 'Formula Confusion',
-      count: 4,
-      pct: 25,
-      description: 'Mixing Simple Interest vs Compound Interest or 2-year vs 3-year delta formulas.',
-      color: 'bg-indigo-500'
-    },
-    {
-      id: 'negative',
-      title_ta: 'எதிர்மறை வினாப் பொறிகள்',
-      title_en: 'Negative Wording Traps',
-      count: 4,
-      pct: 25,
-      description: 'Overlooking "தவறானது எது? / Which is NOT correct?" or "பொருந்தாதது".',
-      color: 'bg-rose-500'
-    },
-    {
-      id: 'ar',
-      title_ta: 'கூற்று - காரணப் பிழைகள்',
-      title_en: 'Assertion & Reason Traps',
-      count: 3,
-      pct: 15,
-      description: 'Recognizing both statements are true, but Reason is not the correct explanation.',
-      color: 'bg-amber-500'
-    }
-  ]);
+  // Mistake Radar categories — computed from real revision items (P3b)
+  const [mistakeCategories, setMistakeCategories] = useState<any[]>([]);
 
   useEffect(() => {
     const session = AuthService.getClientSession();
@@ -109,64 +74,87 @@ export default function AnalyticsDashboardPage() {
       return;
     }
     setAuthChecked(true);
+    // P3b: real stats from the signed-in profile (zeros until loaded)
+    setStats({
+      solved: session.user.questions_solved_count ?? 0,
+      accuracy: session.user.accuracy_percentage ?? 0,
+      streak: session.user.current_streak_days ?? 0,
+      traps: 0,
+    });
+
     async function loadData() {
-      // 1. Load subjects
-      const subjs = await dbAdapter.getSubjects();
-      setSubjects(subjs);
-
-      // 2. Load all revision items from IndexedDB
-      let items = await getAllRevisionItems();
-
-      // If empty in fresh browser, seed initial high-yield mistake items so the UI is immediately interactive
-      if (items.length === 0) {
-        const seedItems: RevisionQueueItem[] = [
-          {
-            question_id: 'sample-mistake-1',
-            question_number: 142,
-            exam_name: 'TNPSC Group 4 (2024)',
-            question_stem_ta: '₹2,000 அசலுக்கு ஆண்டுக்கு 5% வட்டி வீதத்தில், 2 ஆண்டுகளுக்கான கூட்டு வட்டி எவ்வளவு?',
-            question_stem_en: 'Find the compound interest on ₹2,000 for 2 years at 5% per annum, compounded annually.',
-            correct_answer: 'B',
-            selected_wrong_option: 'A',
-            trap_type: 'Simple vs Compound',
-            mistake_explanation_ta: 'எச்சரிக்கை: நீங்கள் தனி வட்டியை (₹200) கணக்கிட்டீர்கள். கூட்டு வட்டியில் 2ஆம் ஆண்டில் வட்டி ₹2,100-க்குக் கணக்கிடப்பட வேண்டும்.',
-            mistake_explanation_en: 'Trap Alert: You calculated Simple Interest (₹200). In CI, interest in year 2 applies to ₹2,100.',
-            times_mistaken: 2,
-            last_attempted_at: new Date().toISOString(),
-            mastered: false
-          },
-          {
-            question_id: 'sample-mistake-2',
-            question_number: 89,
-            exam_name: 'TNPSC Group 4 (2024)',
-            question_stem_ta: 'அரசியலமைப்பின் முகப்புரையில் 42-வது திருத்தச் சட்டம், 1976-ன் மூலம் சேர்க்கப்படாத சொல் எது?',
-            question_stem_en: 'Which of the following words was NOT added to the Preamble by the 42nd Amendment Act, 1976?',
-            correct_answer: 'D',
-            selected_wrong_option: 'B',
-            trap_type: 'Negative Wording Trap',
-            mistake_explanation_ta: 'எச்சரிக்கை: வினா "சேர்க்கப்படாத சொல் எது?" என்று கேட்கிறது. சமதர்மம், மதச்சார்பின்மை, ஒருமைப்பாடு ஆகியவை சேர்க்கப்பட்டவை; மக்களாட்சி ஏற்கெனவே இருந்தது.',
-            mistake_explanation_en: 'Trap Alert: The question asks which word was NOT added. Democratic was already present.',
-            times_mistaken: 1,
-            last_attempted_at: new Date().toISOString(),
-            mastered: false
+      // 1. Subjects + real mastery/telemetry via API
+      try {
+        const res = await fetch('/api/subjects');
+        const json = await res.json();
+        if (json.success && json.data) {
+          setSubjects(json.data);
+          if (json.user_solved !== undefined) {
+            setStats(prev => ({
+              ...prev,
+              solved: json.user_solved ?? prev.solved,
+              accuracy: json.user_accuracy ?? prev.accuracy,
+              streak: json.user_streak ?? prev.streak,
+            }));
           }
-        ];
-        items = seedItems;
+        } else {
+          setSubjects(await dbAdapter.getSubjects());
+        }
+      } catch {
+        setSubjects(await dbAdapter.getSubjects());
       }
 
+      // 2. Revision items: server SM-2 due queue merged with device-local queue.
+      //    (P3b: no more invented sample mistakes.)
+      let serverItems: RevisionQueueItem[] = [];
+      try {
+        const rRes = await fetch('/api/revision');
+        const rJson = await rRes.json();
+        if (rJson.success && Array.isArray(rJson.data)) serverItems = rJson.data;
+      } catch {
+        // offline: local only
+      }
+      const localItems = await getAllRevisionItems();
+      const serverIds = new Set(serverItems.map(i => i.question_id));
+      const items = [...serverItems, ...localItems.filter(i => !serverIds.has(i.question_id))];
       setRevisionItems(items);
 
-      // 3. Load question objects for option choices (Lookup all revision items)
+      // Trap total from real mistake history
+      setStats(prev => ({
+        ...prev,
+        traps: items.reduce((sum, i) => sum + (i.times_mistaken || 0), 0),
+      }));
+
+      // Mistake radar from real trap_type counts
+      const trapCounts = new Map<string, number>();
+      items.forEach(i => {
+        const key = i.trap_type || 'General';
+        trapCounts.set(key, (trapCounts.get(key) || 0) + (i.times_mistaken || 1));
+      });
+      const totalTraps = Array.from(trapCounts.values()).reduce((a, b) => a + b, 0);
+      const colors = ['bg-teal-500', 'bg-indigo-500', 'bg-rose-500', 'bg-amber-500', 'bg-emerald-500'];
+      setMistakeCategories(
+        Array.from(trapCounts.entries())
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 5)
+          .map(([trap, count], idx) => ({
+            id: trap,
+            title_ta: trap,
+            title_en: trap,
+            count,
+            pct: totalTraps > 0 ? Math.round((count / totalTraps) * 100) : 0,
+            description: `${count} mistake(s) recorded for this trap type.`,
+            color: colors[idx % colors.length],
+          }))
+      );
+
+      // 3. Load question objects for option choices (best effort; items already carry stems)
       const qm = new Map<string, Question>();
       const qPromises = items.map(async (item) => {
         const q = await dbAdapter.getQuestionById(item.question_id);
         if (q) qm.set(q.id, q);
       });
       await Promise.all(qPromises);
-      if (qm.size === 0) {
-        const allQ = await dbAdapter.getQuestions({ limit: 100 });
-        allQ.forEach(q => qm.set(q.id, q));
-      }
       setQuestionsMap(qm);
     }
     loadData();
@@ -185,6 +173,12 @@ export default function AnalyticsDashboardPage() {
         msg: 'மிக நன்று! சரியான விடை. தவறு திருத்தப்பட்டது (Mastered).'
       });
       markQuestionMastered(currentDeckItem.question_id);
+      // P3b: also persist mastery server-side (SM-2 queue)
+      fetch('/api/revision', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'mastered', question_id: currentDeckItem.question_id }),
+      }).catch(() => {});
       setRevisionItems(prev =>
         prev.map(i => (i.question_id === currentDeckItem.question_id ? { ...i, mastered: true } : i))
       );
@@ -238,7 +232,7 @@ export default function AnalyticsDashboardPage() {
           <div className="flex items-center gap-2">
             <div className="flex items-center gap-1.5 bg-white border border-emerald-200 px-2 py-1 rounded-lg text-xs font-bold text-amber-700 shadow-2xs">
               <Flame className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
-              <span>14</span>
+              <span>{stats.streak}</span>
             </div>
           </div>
         </div>
@@ -250,17 +244,17 @@ export default function AnalyticsDashboardPage() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
           <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
             <span className="text-[11px] font-black uppercase tracking-wider text-slate-400">Total Solved</span>
-            <p className="text-2xl font-black text-slate-900 mt-1">38 Qs</p>
-            <p className="text-xs text-emerald-600 font-semibold mt-1">Group 4 / 2024</p>
+            <p className="text-2xl font-black text-slate-900 mt-1">{stats.solved} Qs</p>
+            <p className="text-xs text-emerald-600 font-semibold mt-1">Your recorded attempts</p>
           </div>
           <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
             <span className="text-[11px] font-black uppercase tracking-wider text-slate-400">Overall Accuracy</span>
-            <p className="text-2xl font-black text-emerald-700 mt-1">84.2%</p>
-            <p className="text-xs text-slate-500 font-semibold mt-1">Top 3% Aspirant Benchmark</p>
+            <p className="text-2xl font-black text-emerald-700 mt-1">{stats.accuracy}%</p>
+            <p className="text-xs text-slate-500 font-semibold mt-1">From your attempts</p>
           </div>
           <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
             <span className="text-[11px] font-black uppercase tracking-wider text-slate-400">Traps Overcome</span>
-            <p className="text-2xl font-black text-amber-600 mt-1">29</p>
+            <p className="text-2xl font-black text-amber-600 mt-1">{stats.traps}</p>
             <p className="text-xs text-slate-500 font-semibold mt-1">Identified Distractors</p>
           </div>
           <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
@@ -449,7 +443,7 @@ export default function AnalyticsDashboardPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
             {subjects.map((s, idx) => {
-              const mockMastery = Math.min(95, 60 + ((idx * 7) % 35));
+              const subjectMastery = Math.min(100, Math.max(0, Number((s as any).mastery_percentage ?? 0)));
               if (!authChecked) {
     return (
       <div className="min-h-screen bg-[#f3f6f4] flex items-center justify-center text-xs font-medium text-slate-500">
@@ -467,12 +461,12 @@ export default function AnalyticsDashboardPage() {
                         {s.name_ta}
                       </span>
                     </div>
-                    <span className="text-xs font-black text-emerald-700">{mockMastery}%</span>
+                    <span className="text-xs font-black text-emerald-700">{subjectMastery}%</span>
                   </div>
                   <div className="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
                     <div
                       className="h-full bg-emerald-600 rounded-full transition-all duration-500"
-                      style={{ width: `${mockMastery}%` }}
+                      style={{ width: `${subjectMastery}%` }}
                     />
                   </div>
                   <div className="flex justify-between text-[10px] text-slate-400 font-medium">
