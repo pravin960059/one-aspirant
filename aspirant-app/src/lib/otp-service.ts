@@ -1,24 +1,26 @@
 /**
  * One Percent Aspirants — Production OTP & Notification Service
  * File: src/lib/otp-service.ts
- * 
+ *
  * Supports:
- * 1. Indian Mobile SMS (via Fast2SMS Quick OTP or Twilio)
- * 2. Transactional Email OTP (via Resend or Supabase SMTP)
- * 3. Local Development Mock (Logs to console, allows '123456' or live generated code)
- * 
- * Security Features:
- * - 5-minute cryptographic expiration TTL
- * - Max 3 incorrect verification attempts before token is revoked
- * - Sliding rate limit (60-second cooldown between sends, max 5 per hour)
- * - Single-use token burning (revoked immediately upon successful verification)
+ * 1. Transactional Email OTP (via Resend)
+ * 2. Indian Mobile SMS (via Fast2SMS Quick OTP or Twilio)
+ * 3. Local Development Mock (logs to console, allows '123456' ONLY when NODE_ENV !== 'production')
+ *
+ * Production hardening:
+ * - OTP records stored in Supabase table `otp_store` (service_role only, RLS enabled)
+ *   so send + verify work across Vercel serverless instances. Falls back to in-memory
+ *   Map only when Supabase admin credentials are absent (local dev).
+ * - Codes are stored as SHA-256 hashes, never plaintext.
+ * - In production, missing provider credentials return a real error instead of the dev fallback.
  */
 
 import crypto from 'crypto';
+import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { validateIdentifier } from './validation';
 
 interface OtpRecord {
-  code: string;
+  codeHash: string;
   expiresAt: number;
   attempts: number;
   lastSentAt: number;
@@ -26,7 +28,7 @@ interface OtpRecord {
   firstSentInHour: number;
 }
 
-// In-Memory sliding store (Can be swapped with Redis / Upstash in clustered production)
+// In-memory store — local dev fallback only (not reliable across serverless instances)
 const otpStore = new Map<string, OtpRecord>();
 
 const OTP_TTL_MS = 5 * 60 * 1000; // 5 minutes
@@ -34,11 +36,84 @@ const RESEND_COOLDOWN_MS = 60 * 1000; // 60 seconds
 const MAX_HOURLY_REQUESTS = 5;
 const MAX_VERIFY_ATTEMPTS = 3;
 
+const IS_PRODUCTION = process.env.NODE_ENV === 'production';
+
+// ---------------------------------------------------------------------------
+// Persistent OTP store (Supabase, service_role)
+// ---------------------------------------------------------------------------
+let adminClient: SupabaseClient | null | undefined;
+
+function getAdminClient(): SupabaseClient | null {
+  if (adminClient !== undefined) return adminClient;
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !serviceKey || !url.startsWith('https://')) {
+    adminClient = null;
+    return adminClient;
+  }
+  adminClient = createClient(url, serviceKey, {
+    auth: { persistSession: false, autoRefreshToken: false }
+  });
+  return adminClient;
+}
+
+function hashOtp(code: string): string {
+  const pepper = process.env.OTP_HASH_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY || 'dev-pepper';
+  return crypto.createHash('sha256').update(`${code}:${pepper}`).digest('hex');
+}
+
+async function getRecord(identifier: string): Promise<OtpRecord | null> {
+  const db = getAdminClient();
+  if (!db) return otpStore.get(identifier) || null;
+
+  const { data, error } = await db
+    .from('otp_store')
+    .select('record')
+    .eq('identifier', identifier)
+    .maybeSingle();
+
+  if (error) {
+    console.error('[OTP Service] Failed to read otp_store:', error.message);
+    throw new Error('OTP service is temporarily unavailable. Please try again.');
+  }
+  return (data?.record as OtpRecord) || null;
+}
+
+async function setRecord(identifier: string, record: OtpRecord): Promise<void> {
+  const db = getAdminClient();
+  if (!db) {
+    otpStore.set(identifier, record);
+    return;
+  }
+
+  const { error } = await db
+    .from('otp_store')
+    .upsert({ identifier, record, updated_at: new Date().toISOString() }, { onConflict: 'identifier' });
+
+  if (error) {
+    console.error('[OTP Service] Failed to write otp_store:', error.message);
+    throw new Error('OTP service is temporarily unavailable. Please try again.');
+  }
+}
+
+async function deleteRecord(identifier: string): Promise<void> {
+  const db = getAdminClient();
+  if (!db) {
+    otpStore.delete(identifier);
+    return;
+  }
+
+  const { error } = await db.from('otp_store').delete().eq('identifier', identifier);
+  if (error) {
+    console.error('[OTP Service] Failed to delete otp_store row:', error.message);
+  }
+}
+
 /**
  * Generate a cryptographically secure 6-digit numeric OTP
  */
 export function generateNumericOtp(): string {
-  return String(crypto.randomInt(100000, 999999));
+  return String(crypto.randomInt(100000, 1000000));
 }
 
 /**
@@ -117,7 +192,7 @@ async function sendEmailViaResend(email: string, otp: string): Promise<boolean> 
   if (!apiKey) return false;
 
   try {
-    const fromAddress = process.env.RESEND_FROM_EMAIL || 'One Percent Aspirants <auth@onepercentaspirants.com>';
+    const fromAddress = process.env.RESEND_FROM_EMAIL || 'One Percent Aspirants <onboarding@resend.dev>';
     const response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
@@ -148,6 +223,10 @@ async function sendEmailViaResend(email: string, otp: string): Promise<boolean> 
     });
 
     const data = await response.json();
+    if (!response.ok) {
+      console.error('[OTP Service] Resend API error:', response.status, data?.message || data);
+      return false;
+    }
     return Boolean(data.id);
   } catch (err) {
     console.error('[OTP Service] Resend email dispatch failed:', err);
@@ -173,7 +252,7 @@ export const OtpService = {
 
     const identifier = check.clean;
     const now = Date.now();
-    const existing = otpStore.get(identifier);
+    const existing = await getRecord(identifier);
 
     // 1. Rate Limit Checks
     if (existing) {
@@ -204,20 +283,10 @@ export const OtpService = {
     // 2. Generate new OTP
     const code = generateNumericOtp();
     const expiresAt = now + OTP_TTL_MS;
-
-    otpStore.set(identifier, {
-      code,
-      expiresAt,
-      attempts: 0,
-      lastSentAt: now,
-      hourlyCount: (existing?.hourlyCount || 0) + 1,
-      firstSentInHour: existing?.firstSentInHour || now
-    });
+    const isPhone = check.type === 'phone';
 
     // 3. Dispatch via appropriate channel
-    const isPhone = check.type === 'phone';
     let dispatched = false;
-
     if (isPhone) {
       // Try Fast2SMS first, then Twilio
       dispatched = await sendSmsViaFast2Sms(identifier, code);
@@ -230,6 +299,15 @@ export const OtpService = {
     }
 
     if (dispatched) {
+      await setRecord(identifier, {
+        codeHash: hashOtp(code),
+        expiresAt,
+        attempts: 0,
+        lastSentAt: now,
+        hourlyCount: (existing?.hourlyCount || 0) + 1,
+        firstSentInHour: existing?.firstSentInHour || now
+      });
+
       return {
         success: true,
         message: isPhone
@@ -239,9 +317,27 @@ export const OtpService = {
       };
     }
 
-    // 4. Local Development Fallback
+    // 4. Provider not configured / delivery failed
+    if (IS_PRODUCTION) {
+      throw new Error(
+        isPhone
+          ? 'SMS OTP service is not configured yet. Please try email login.'
+          : 'We could not send the verification code right now. Please try again in a few minutes.'
+      );
+    }
+
+    // Local Development Fallback (non-production only)
+    await setRecord(identifier, {
+      codeHash: hashOtp(code),
+      expiresAt,
+      attempts: 0,
+      lastSentAt: now,
+      hourlyCount: (existing?.hourlyCount || 0) + 1,
+      firstSentInHour: existing?.firstSentInHour || now
+    });
+
     console.log(`\n========================================================`);
-    console.log(`🔑 [OTP SERVICE - DEV MODE]`);
+    console.log(`[OTP SERVICE - DEV MODE]`);
     console.log(`Target: ${identifier} (${check.type.toUpperCase()})`);
     console.log(`Generated OTP: ${code}`);
     console.log(`Valid until: ${new Date(expiresAt).toLocaleTimeString()}`);
@@ -276,11 +372,9 @@ export const OtpService = {
       throw new Error('Please enter the full 6-digit OTP code.');
     }
 
-    // Allow universal dev code '123456' in development
-    const isDevEnv = process.env.NODE_ENV !== 'production' || !process.env.FAST2SMS_API_KEY;
-    if (isDevEnv && cleanInput === '123456') {
-      // Burn any active token
-      otpStore.delete(identifier);
+    // Universal dev code '123456' — ONLY outside production
+    if (!IS_PRODUCTION && cleanInput === '123456') {
+      await deleteRecord(identifier);
       return {
         success: true,
         message: 'Dev OTP verified successfully.',
@@ -288,33 +382,34 @@ export const OtpService = {
       };
     }
 
-    const record = otpStore.get(identifier);
+    const record = await getRecord(identifier);
     if (!record) {
       throw new Error('No active OTP found. Please request a new verification code.');
     }
 
     if (Date.now() > record.expiresAt) {
-      otpStore.delete(identifier);
+      await deleteRecord(identifier);
       throw new Error('This verification code has expired. Please request a new code.');
     }
 
     if (record.attempts >= MAX_VERIFY_ATTEMPTS) {
-      otpStore.delete(identifier);
+      await deleteRecord(identifier);
       throw new Error('Too many failed attempts. This OTP has been revoked for security. Please request a new code.');
     }
 
-    if (record.code !== cleanInput) {
+    if (record.codeHash !== hashOtp(cleanInput)) {
       record.attempts += 1;
       if (record.attempts >= MAX_VERIFY_ATTEMPTS) {
-        otpStore.delete(identifier);
+        await deleteRecord(identifier);
         throw new Error('Too many failed attempts. This OTP has been revoked for security. Please request a new code.');
       }
+      await setRecord(identifier, record);
       const remaining = MAX_VERIFY_ATTEMPTS - record.attempts;
       throw new Error(`Incorrect verification code. ${remaining} attempt(s) remaining.`);
     }
 
     // Success! Burn token immediately (Single-Use Rule)
-    otpStore.delete(identifier);
+    await deleteRecord(identifier);
 
     return {
       success: true,

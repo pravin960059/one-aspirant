@@ -232,8 +232,10 @@ export class AuthService {
             message: json.message,
             isDev: Boolean(json.isDev)
           };
-        } else if (json.error) {
-          throw new Error(json.error);
+        } else if (json.error || json.cooldownSeconds || json.message) {
+          // Do NOT fall through to Supabase Auth when the OTP API has already
+          // answered (cooldown, rate limit, missing provider, etc.)
+          throw new Error(json.error || json.message);
         }
       } catch (err: any) {
         if (err.message && !err.message.includes('fetch')) {
