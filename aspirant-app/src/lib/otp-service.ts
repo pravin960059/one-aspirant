@@ -202,7 +202,7 @@ async function sendEmailViaResend(email: string, otp: string): Promise<boolean> 
       body: JSON.stringify({
         from: fromAddress,
         to: [email],
-        subject: `Your Login Verification Code: ${otp} — One Percent Aspirants`,
+        subject: 'Your One Percent Aspirants verification code',
         html: `
           <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 520px; margin: 0 auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
             <div style="background: #0b2a20; padding: 16px 20px; border-radius: 8px; margin-bottom: 20px;">
