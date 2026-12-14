@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
 import { exec } from 'child_process';
+import { timingSafeEqual } from 'crypto';
 import util from 'util';
 import { syncDiagrams } from '../../../../../scripts/sync_diagrams';
 import { ingestAllPapers } from '../../../../../scripts/ingest_all_papers';
@@ -13,19 +14,23 @@ const PROJECT_ROOT = fs.existsSync(path.join(process.cwd(), 'aspirant-data'))
   : path.resolve(process.cwd(), '..');
 const SUMMARY_JSON_PATH = path.join(PROJECT_ROOT, 'aspirant-data', 'tracker', 'sync_state_summary.json');
 const DAEMON_SCRIPT_PATH = path.join(PROJECT_ROOT, 'aspirant-data-pipeline', 'drive_sync_daemon.py');
-const WEBHOOK_SECRET =
-  process.env.WEBHOOK_SECRET ||
-  (process.env.NODE_ENV === 'production' ? '' : 'aspirant_sheet_sync_secret_2026');
+// P2: no hard-coded fallback secret (the old literal was published in the
+// admin UI and git history — it MUST be rotated in Vercel env at deploy).
+// If WEBHOOK_SECRET is unset the endpoint fails closed.
+const WEBHOOK_SECRET = process.env.WEBHOOK_SECRET || '';
 
 function verifySecret(request: NextRequest): boolean {
   if (!WEBHOOK_SECRET) return false;
   const headerSecret = request.headers.get('x-webhook-secret');
   const authHeader = request.headers.get('authorization');
   const bearerSecret = authHeader?.startsWith('Bearer ') ? authHeader.substring(7).trim() : null;
-  const querySecret = request.nextUrl.searchParams.get('secret');
 
-  const provided = headerSecret || bearerSecret || querySecret;
-  return provided === WEBHOOK_SECRET;
+  const provided = headerSecret || bearerSecret;
+  if (!provided) return false;
+  // Constant-time comparison.
+  const a = Buffer.from(provided);
+  const b = Buffer.from(WEBHOOK_SECRET);
+  return a.length === b.length && timingSafeEqual(a, b);
 }
 
 /**
@@ -34,6 +39,16 @@ function verifySecret(request: NextRequest): boolean {
  */
 export async function GET(request: NextRequest) {
   let isAuthed = verifySecret(request);
+  // P2: sync state/summary is only exposed to authenticated callers.
+  if (!isAuthed) {
+    return NextResponse.json({
+      success: true,
+      endpoint: '/api/webhooks/sheet-sync',
+      status: 'ready',
+      authenticated: false,
+      auth_header_required: 'x-webhook-secret',
+    });
+  }
   let summary = null;
   if (fs.existsSync(SUMMARY_JSON_PATH)) {
     try {
@@ -88,7 +103,7 @@ export async function POST(request: NextRequest) {
       {
         success: false,
         error: 'UNAUTHORIZED_WEBHOOK',
-        message: 'Invalid or missing webhook secret. Provide x-webhook-secret header or ?secret= query parameter.'
+        message: 'Invalid or missing webhook secret. Provide the x-webhook-secret header.'
       },
       { status: 401 }
     );
@@ -159,7 +174,7 @@ export async function POST(request: NextRequest) {
       {
         success: false,
         error: 'WEBHOOK_SYNC_FAILED',
-        message: error?.message || 'Failed processing sheet sync webhook'
+        message: 'Failed processing sheet sync webhook'
       },
       { status: 500 }
     );

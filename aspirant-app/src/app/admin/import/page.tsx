@@ -725,7 +725,7 @@ export default function AdminBulkImporterPage() {
     if (String(e.value).toLowerCase() === "completed") {
       UrlFetchApp.fetch("https://your-domain.in/api/webhooks/sheet-sync", {
         method: "post",
-        headers: { "x-webhook-secret": "aspirant_sheet_sync_secret_2026" },
+        headers: { "x-webhook-secret": "<PASTE_WEBHOOK_SECRET_FROM_VERCEL_ENV>" },
         contentType: "application/json",
         payload: JSON.stringify({
           event: "row_completed",
