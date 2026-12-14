@@ -131,7 +131,8 @@ export async function POST(request: NextRequest) {
         });
         daemonOutput = res.stdout;
       } catch (execErr: any) {
-        daemonOutput = `Daemon pass notice: ${execErr.message}`;
+        console.error('[sheet-sync] daemon pass failed:', execErr?.message);
+        daemonOutput = 'Daemon pass notice: see server logs.';
       }
     }
 

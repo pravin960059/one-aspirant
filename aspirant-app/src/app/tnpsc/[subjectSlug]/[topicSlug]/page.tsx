@@ -86,25 +86,29 @@ export default async function SubtopicSeoLandingPage({ params }: PageProps) {
 
   const { subject, topic, stats, jsonLd } = seoData;
   const arenaPracticeUrl = `/?subject=${subjectSlug}&topic=${topicSlug}&tab=practice`;
+  // Escape `<`/`>`/`&` so topic/subject text can never break out of the
+  // <script> tag via a literal "</script>" sequence (stored-XSS hardening).
+  const safeJsonLd = (obj: unknown) =>
+    JSON.stringify(obj).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans">
       {/* 1. Structured JSON-LD Data for Google Rich Results & AEO */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd.course) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd.course) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd.faqPage) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd.faqPage) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd.breadcrumbs) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd.breadcrumbs) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd.qaPage) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd.qaPage) }}
       />
 
       {/* 2. Top Header Navigation */}

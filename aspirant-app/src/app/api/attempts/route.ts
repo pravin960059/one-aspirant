@@ -242,8 +242,9 @@ export async function POST(request: NextRequest) {
       }
     });
   } catch (err: any) {
+    console.error('[attempts] POST failed:', err?.message);
     return NextResponse.json(
-      { success: false, error: err.message || 'Failed to record question attempt' },
+      { success: false, error: 'Failed to record question attempt' },
       { status: 500 }
     );
   }

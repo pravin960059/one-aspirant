@@ -45,8 +45,9 @@ export async function GET(request: NextRequest) {
       }
     });
   } catch (err: any) {
+    console.error('[sources/pdf] failed:', err?.message);
     return NextResponse.json(
-      { error: err?.message || 'Failed to stream reference PDF' },
+      { error: 'Failed to stream reference PDF' },
       { status: 500 }
     );
   }

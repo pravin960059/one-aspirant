@@ -99,8 +99,9 @@ export async function POST(req: NextRequest) {
     });
     return response;
   } catch (err: any) {
+    console.error('[auth/session] failed:', err?.message);
     return NextResponse.json(
-      { success: false, error: err.message || 'Failed to establish session.' },
+      { success: false, error: 'Failed to establish session.' },
       { status: 500 }
     );
   }

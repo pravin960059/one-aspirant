@@ -186,11 +186,12 @@ export async function GET(request: NextRequest) {
       }
     });
   } catch (error: any) {
+    console.error('[search] failed:', error?.message);
     return NextResponse.json(
       {
         success: false,
         error: 'SEARCH_FAILED',
-        message: error?.message || 'Search execution failed'
+        message: 'Search execution failed'
       },
       { status: 500 }
     );

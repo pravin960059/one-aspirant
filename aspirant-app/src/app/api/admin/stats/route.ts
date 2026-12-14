@@ -19,8 +19,9 @@ export async function GET(request: NextRequest) {
       }
     });
   } catch (err: any) {
+    console.error('[admin/stats] failed:', err?.message);
     return NextResponse.json(
-      { success: false, error: err.message || 'Failed to fetch admin stats' },
+      { success: false, error: 'Failed to fetch admin stats' },
       { status: 500 }
     );
   }

@@ -3,6 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import { exec } from 'child_process';
 import util from 'util';
+import { timingSafeEqual } from 'crypto';
 
 const execPromise = util.promisify(exec);
 
@@ -13,12 +14,36 @@ const PROJECT_ROOT = fs.existsSync(path.join(process.cwd(), 'aspirant-data'))
 const SUMMARY_JSON_PATH = path.join(PROJECT_ROOT, 'aspirant-data', 'tracker', 'sync_state_summary.json');
 const DAEMON_SCRIPT_PATH = path.join(PROJECT_ROOT, 'aspirant-data-pipeline', 'drive_sync_daemon.py');
 
+async function isSyncAuthorized(request: NextRequest): Promise<boolean> {
+  const { getVerifiedSession } = await import('@/lib/session-token');
+  const session = await getVerifiedSession(request);
+  if (session?.role === 'admin') return true;
+
+  const webhookSecret = process.env.WEBHOOK_SECRET;
+  const provided = request.headers.get('x-webhook-secret');
+  if (webhookSecret && provided) {
+    const a = Buffer.from(provided);
+    const b = Buffer.from(webhookSecret);
+    if (a.length === b.length && timingSafeEqual(a, b)) return true;
+  }
+
+  // Dev-only test hook (never in production)
+  if (process.env.NODE_ENV !== 'production' && request.headers.get('x-internal-test') === 'true') return true;
+  return false;
+}
+
 /**
  * GET /api/sync/drive
- * Returns the current Google Drive & Sheet Matrix synchronization state,
- * total queued/synced exam papers, and PYQ matrix subject coverage.
+ * Returns the current Google Drive & Sheet Matrix synchronization state.
+ * Requires admin session or webhook secret (was unauthenticated).
  */
 export async function GET(request: NextRequest) {
+  if (!(await isSyncAuthorized(request))) {
+    return NextResponse.json(
+      { success: false, error: 'UNAUTHORIZED', message: 'Admin or webhook authorization required.' },
+      { status: 401 }
+    );
+  }
   try {
     if (fs.existsSync(SUMMARY_JSON_PATH)) {
       const data = fs.readFileSync(SUMMARY_JSON_PATH, 'utf-8');
@@ -40,11 +65,12 @@ export async function GET(request: NextRequest) {
       message: 'Daemon summary not yet generated. Run POST /api/sync/drive to trigger initial sync.'
     });
   } catch (error: any) {
+    console.error('[sync/drive] GET failed:', error?.message);
     return NextResponse.json(
       {
         success: false,
         error: 'FAILED_READING_SYNC_STATE',
-        message: error?.message || 'Failed reading sync state summary'
+        message: 'Failed reading sync state summary'
       },
       { status: 500 }
     );
@@ -57,18 +83,7 @@ export async function GET(request: NextRequest) {
  * or handles inbound webhooks from Google Drive file changes.
  */
 export async function POST(request: NextRequest) {
-  const webhookSecret = process.env.WEBHOOK_SECRET;
-  const providedSecret = request.headers.get('x-webhook-secret');
-  const { getVerifiedSession } = await import('@/lib/session-token');
-  const session = await getVerifiedSession(request);
-  // P0: x-internal-test header is honoured ONLY outside production.
-  const isInternalTest =
-    process.env.NODE_ENV !== 'production' && request.headers.get('x-internal-test') === 'true';
-
-  const isAuthorized =
-    isInternalTest ||
-    (Boolean(webhookSecret) && providedSecret === webhookSecret) ||
-    session?.role === 'admin';
+  const isAuthorized = await isSyncAuthorized(request);
 
   if (!isAuthorized) {
     return NextResponse.json(
@@ -120,12 +135,12 @@ export async function POST(request: NextRequest) {
       summary: updatedSummary
     });
   } catch (error: any) {
+    console.error('[sync/drive] POST failed:', error?.message, error?.stderr || '');
     return NextResponse.json(
       {
         success: false,
         error: 'DRIVE_SYNC_EXECUTION_FAILED',
-        message: error?.message || 'Failed executing drive sync daemon pass',
-        details: error?.stderr || ''
+        message: 'Failed executing drive sync daemon pass'
       },
       { status: 500 }
     );
