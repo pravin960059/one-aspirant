@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { checkBotFingerprint, checkQuestionRateLimit } from '@/lib/security/anti-scraping';
 import { verifySessionToken } from '@/lib/session-token';
+import { checkUpstashRateLimit } from '@/lib/rate-limit';
 
 const IS_DEV = process.env.NODE_ENV !== 'production';
 
@@ -94,7 +95,10 @@ export async function proxy(request: NextRequest) {
     }
 
     // 1c. Baseline Global Rate Limit (40 req/min)
-    if (!isBypass && !checkGlobalRateLimit(clientIp)) {
+    // P2: Upstash-backed when configured, in-memory fallback otherwise.
+    const upstashAllowed = isBypass ? null : await checkUpstashRateLimit(`api:${clientIp}`, 40, RATE_LIMIT_WINDOW_MS);
+    const withinLimit = isBypass || (upstashAllowed ?? checkGlobalRateLimit(clientIp));
+    if (!withinLimit) {
       return new NextResponse(
         JSON.stringify({
           success: false,
@@ -174,9 +178,11 @@ export async function proxy(request: NextRequest) {
   response.headers.set('X-XSS-Protection', '1; mode=block');
   response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   response.headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  // P2 hardening: no unsafe-eval, connect/img restricted to own origin +
+  // Supabase (REST/auth/realtime) + optional R2 diagram host.
   response.headers.set(
     'Content-Security-Policy',
-    "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https: ws: wss:; frame-ancestors 'self';"
+    "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co https://*.r2.dev; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self';"
   );
 
   return response;

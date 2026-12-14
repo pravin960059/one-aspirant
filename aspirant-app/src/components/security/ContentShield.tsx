@@ -172,9 +172,7 @@ export const ContentShield: React.FC<ContentShieldProps> = ({
       }}
     >
       {/* Print Shield: completely hides content when attempting Print to PDF */}
-      <style
-        dangerouslySetInnerHTML={{
-          __html: `
+      <style>{`
             @media print {
               body {
                 display: none !important;
@@ -184,9 +182,7 @@ export const ContentShield: React.FC<ContentShieldProps> = ({
                 display: none !important;
               }
             }
-          `
-        }}
-      />
+          `}</style>
 
       {/* Invisible Zero-Width Honeypot Trace Element */}
       {watermarkMode === 'inline-honeypot' && (

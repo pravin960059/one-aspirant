@@ -5,6 +5,7 @@ import crypto from 'crypto';
 import seedData from '@/data/seed-data.json';
 import { Question } from '@/types';
 import { getVerifiedSession } from '@/lib/session-token';
+import { checkUpstashRateLimit } from '@/lib/rate-limit';
 
 // P2: per-user rate limiting (in-memory per instance — Upstash migration is
 // tracked separately). 20 requests/minute per signed-in user.
@@ -12,7 +13,10 @@ const doubtRateMap = new Map<string, number[]>();
 const DOUBT_RATE_WINDOW_MS = 60 * 1000;
 const DOUBT_RATE_MAX = 20;
 
-function checkDoubtRateLimit(userKey: string): boolean {
+async function checkDoubtRateLimit(userKey: string): Promise<boolean> {
+  // P2: Upstash when configured, in-memory fallback otherwise.
+  const upstash = await checkUpstashRateLimit(`doubt:${userKey}`, DOUBT_RATE_MAX, DOUBT_RATE_WINDOW_MS);
+  if (upstash !== null) return upstash;
   const now = Date.now();
   const recent = (doubtRateMap.get(userKey) || []).filter(t => now - t < DOUBT_RATE_WINDOW_MS);
   if (recent.length >= DOUBT_RATE_MAX) return false;
@@ -154,7 +158,7 @@ export async function POST(request: NextRequest) {
         { status: 401 }
       );
     }
-    if (!checkDoubtRateLimit(session?.sub || 'dev-user')) {
+    if (!(await checkDoubtRateLimit(session?.sub || 'dev-user'))) {
       return NextResponse.json(
         { success: false, error: 'RATE_LIMITED', message: 'Too many AI Mentor requests. Please wait a minute.' },
         { status: 429 }
