@@ -98,7 +98,7 @@ export default function W3PrepMainPage({ initialTopicSlug }: { initialTopicSlug?
   // Global & Layout States
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
   const [langMode, setLangMode] = useState<DisplayLangMode>('en'); // English-First Default
-  const [isProUnlocked, setIsProUnlocked] = useState<boolean>(true);
+  const [isProUnlocked, setIsProUnlocked] = useState<boolean>(false);
   const [isProModalOpen, setIsProModalOpen] = useState<boolean>(false);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState<boolean>(false);
   const [authModalTab, setAuthModalTab] = useState<'signin' | 'signup'>('signin');
@@ -193,6 +193,13 @@ export default function W3PrepMainPage({ initialTopicSlug }: { initialTopicSlug?
   useEffect(() => {
     const session = AuthService.getClientSession();
     setIsAuthenticated(Boolean(session && session.user));
+    // P0: Pro state derives from the signed-in user's real entitlement only.
+    setIsProUnlocked(Boolean(
+      session?.user &&
+      (session.user.role === 'admin' ||
+        session.user.role === 'student_pro' ||
+        session.user.subscription_tier === 'pro')
+    ));
 
     const savedLang =
       session?.user?.preferred_language ||
@@ -320,7 +327,6 @@ export default function W3PrepMainPage({ initialTopicSlug }: { initialTopicSlug?
       // Fetch questions with level filter
       const qParams = new URLSearchParams();
       if (testLevelFilter !== 'all') qParams.set('level', String(testLevelFilter));
-      if (isProUnlocked) qParams.set('pro_token', 'demo_pro_active');
 
       const qCacheKey = `${selectedTopic}:level_${testLevelFilter}:${isProUnlocked ? 'pro' : 'free'}`;
       const cachedQ = await getCachedQuestions(qCacheKey);
@@ -334,9 +340,7 @@ export default function W3PrepMainPage({ initialTopicSlug }: { initialTopicSlug?
         const headers: Record<string, string> = {
           'X-Aspirant-Sig': sig
         };
-        if (isProUnlocked) {
-          headers['x-pro-token'] = 'demo_pro_active';
-        }
+        // Entitlement is carried by the httpOnly signed session cookie (P0).
 
         const qRes = await fetch(`/api/topics/${selectedTopic}/questions?${qParams.toString()}`, {
           headers

@@ -59,16 +59,16 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   const webhookSecret = process.env.WEBHOOK_SECRET;
   const providedSecret = request.headers.get('x-webhook-secret');
-  const cookieRole = request.cookies.get('aspirant_user_role')?.value;
-  const sessionToken = request.cookies.get('aspirant_session_token')?.value;
+  const { getVerifiedSession } = await import('@/lib/session-token');
+  const session = await getVerifiedSession(request);
+  // P0: x-internal-test header is honoured ONLY outside production.
   const isInternalTest =
-    process.env.NODE_ENV !== 'production' ||
-    request.headers.get('x-internal-test') === 'true';
+    process.env.NODE_ENV !== 'production' && request.headers.get('x-internal-test') === 'true';
 
   const isAuthorized =
     isInternalTest ||
     (Boolean(webhookSecret) && providedSecret === webhookSecret) ||
-    (Boolean(sessionToken) && cookieRole === 'admin');
+    session?.role === 'admin';
 
   if (!isAuthorized) {
     return NextResponse.json(

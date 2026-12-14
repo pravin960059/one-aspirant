@@ -16,8 +16,6 @@ import {
 } from './validation';
 
 const LOCAL_STORAGE_SESSION_KEY = 'aspirant_auth_session';
-const COOKIE_SESSION_NAME = 'aspirant_session_token';
-const COOKIE_ROLE_NAME = 'aspirant_user_role';
 
 // Default mock profiles for quick dev switching & offline mode
 export const MOCK_PROFILES: Record<UserRole, UserProfile> = {
@@ -98,8 +96,8 @@ export class AuthService {
         return parsed;
       }
 
-      // 2. Check cookie override only as fallback for test harnesses (e.g. Playwright context.addCookies)
-      if (typeof document !== 'undefined') {
+      // 2. Cookie-role override for local test harnesses ONLY (never in production — P0)
+      if (process.env.NODE_ENV !== 'production' && typeof document !== 'undefined') {
         const match = document.cookie.match(/aspirant_user_role=([^;]+)/);
         if (match) {
           const cookieRole = match[1].trim() as UserRole | 'guest';
@@ -124,26 +122,36 @@ export class AuthService {
   // 2. Set Session & Sync with Cookies for Middleware RBAC
   static setClientSession(session: AuthSession | null) {
     if (typeof window === 'undefined') return;
-    const isHttps = typeof window !== 'undefined' && window.location.protocol === 'https:';
-    const secureFlag = isHttps ? '; Secure' : '';
 
+    // P0: JS NEVER writes auth cookies. The signed session cookie is
+    // httpOnly and set only by server routes (/api/auth/otp/verify,
+    // /api/auth/session); it is cleared by /api/auth/logout.
     if (!session) {
       localStorage.setItem(LOCAL_STORAGE_SESSION_KEY, 'guest');
-      document.cookie = `${COOKIE_SESSION_NAME}=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT; SameSite=Lax${secureFlag}`;
-      document.cookie = `${COOKIE_ROLE_NAME}=guest; Path=/; Max-Age=3600; SameSite=Lax${secureFlag}`;
-      document.cookie = `pro_status=free; Path=/; Max-Age=3600; SameSite=Lax${secureFlag}`;
       return;
     }
 
     localStorage.setItem(LOCAL_STORAGE_SESSION_KEY, JSON.stringify(session));
-    const maxAge = 7 * 24 * 60 * 60; // 7 days
-    document.cookie = `${COOKIE_SESSION_NAME}=${session.session_token}; Path=/; Max-Age=${maxAge}; SameSite=Lax${secureFlag}`;
-    document.cookie = `${COOKIE_ROLE_NAME}=${session.user.role}; Path=/; Max-Age=${maxAge}; SameSite=Lax${secureFlag}`;
-    if (session.user.role === 'student_pro' || session.user.role === 'admin') {
-      document.cookie = `pro_status=active; Path=/; Max-Age=${maxAge}; SameSite=Lax${secureFlag}`;
-    } else {
-      document.cookie = `pro_status=free; Path=/; Max-Age=${maxAge}; SameSite=Lax${secureFlag}`;
+  }
+
+  /** Exchange a Supabase access token for a server-signed session (best effort). */
+  static async exchangeSupabaseToken(accessToken: string): Promise<AuthSession | null> {
+    if (typeof window === 'undefined') return null;
+    try {
+      const res = await fetch('/api/auth/session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ accessToken }),
+      });
+      const json = await res.json();
+      if (json.success && json.session) {
+        localStorage.setItem(LOCAL_STORAGE_SESSION_KEY, JSON.stringify(json.session));
+        return json.session as AuthSession;
+      }
+    } catch {
+      // Fall through to caller handling.
     }
+    return null;
   }
 
   // 3. Email + Password Login
@@ -168,16 +176,18 @@ export class AuthService {
         throw new Error(error.message);
       }
       if (data.user) {
+        // Exchange the Supabase access token for a server-signed session.
+        const exchanged = data.session?.access_token
+          ? await this.exchangeSupabaseToken(data.session.access_token)
+          : null;
+        if (exchanged) return exchanged;
+        if (process.env.NODE_ENV === 'production') {
+          throw new Error('Could not establish a secure session. Please try again.');
+        }
         const profile = await dbAdapter.getUserProfile(data.user.id);
         const sessionToken = `sess_${crypto.randomUUID()}`;
-        // Single-device binding update in Supabase
-        await supabase
-          .from('user_profiles')
-          .update({ active_session_token: sessionToken })
-          .eq('id', data.user.id);
-
         const session: AuthSession = {
-          user: { ...profile, active_session_token: sessionToken },
+          user: { ...profile, id: data.user.id, role: 'student_free', subscription_tier: 'free', active_session_token: sessionToken },
           session_token: sessionToken,
           expires_at: Date.now() + 7 * 24 * 60 * 60 * 1000
         };
@@ -186,11 +196,12 @@ export class AuthService {
       }
     }
 
-    // Local / Offline fallback authentication
-    let role: UserRole = 'student_free';
-    if (cleanEmail.includes('admin')) role = 'admin';
-    else if (cleanEmail.includes('pro')) role = 'student_pro';
-
+    // Local / Offline fallback — development only (P0: no substring role
+    // escalation, no unauthenticated sessions in production).
+    if (process.env.NODE_ENV === 'production') {
+      throw new Error('Password sign-in is unavailable right now. Please use email OTP.');
+    }
+    const role: UserRole = 'student_free';
     const base = MOCK_PROFILES[role];
     const sessionToken = `sess_${Math.random().toString(36).substring(2, 12)}_${Date.now()}`;
     const user: UserProfile = {
@@ -259,12 +270,15 @@ export class AuthService {
       };
     }
 
-    // Local Dev fallback
-    return {
-      success: true,
-      message: 'Dev Mode: Use OTP "123456" to log in instantly.',
-      isDev: true
-    };
+    // Local Dev fallback — development only (P0)
+    if (process.env.NODE_ENV !== 'production') {
+      return {
+        success: true,
+        message: 'Dev Mode: Use OTP "123456" to log in instantly.',
+        isDev: true
+      };
+    }
+    throw new Error('OTP service is unavailable right now. Please try again later.');
   }
 
   // 5. Verify OTP
@@ -296,7 +310,7 @@ export class AuthService {
       }
     }
 
-    if (isSupabaseConfigured && supabase && cleanToken !== '123456') {
+    if (isSupabaseConfigured && supabase) {
       const isPhone = /^[0-9+ -]{10,14}$/.test(identifier.trim());
       const { data, error } = isPhone
         ? await supabase.auth.verifyOtp({ phone: identifier.trim(), token: cleanToken, type: 'sms' })
@@ -304,21 +318,17 @@ export class AuthService {
 
       if (error) throw new Error(error.message);
       if (data.user) {
-        const profile = await dbAdapter.getUserProfile(data.user.id);
-        const sessionToken = `sess_${crypto.randomUUID()}`;
-        const session: AuthSession = {
-          user: { ...profile, active_session_token: sessionToken },
-          session_token: sessionToken,
-          expires_at: Date.now() + 7 * 24 * 60 * 60 * 1000
-        };
-        this.setClientSession(session);
-        return session;
+        const exchanged = data.session?.access_token
+          ? await this.exchangeSupabaseToken(data.session.access_token)
+          : null;
+        if (exchanged) return exchanged;
+        throw new Error('Could not establish a secure session. Please try again.');
       }
     }
 
-    // Local OTP Check: Accept '123456'
-    if (cleanToken !== '123456') {
-      throw new Error('Invalid OTP code. Please enter 123456 in local development mode.');
+    // P0: '123456' universal code is accepted ONLY outside production (dev).
+    if (process.env.NODE_ENV === 'production' || cleanToken !== '123456') {
+      throw new Error('Invalid verification code. Please request a new code and try again.');
     }
 
     const sessionToken = `sess_otp_${Date.now()}`;
@@ -376,6 +386,14 @@ export class AuthService {
       });
       if (error) throw new Error(error.message);
       if (data.user) {
+        // Exchange for a server-signed session when Supabase returned one.
+        const exchanged = data.session?.access_token
+          ? await this.exchangeSupabaseToken(data.session.access_token)
+          : null;
+        if (exchanged) return exchanged;
+        if (process.env.NODE_ENV === 'production') {
+          throw new Error('Please confirm your email, then sign in with OTP.');
+        }
         const sessionToken = `sess_${crypto.randomUUID()}`;
         const goal = payload.daily_goal_questions || 50;
         const newUser: UserProfile = {
@@ -405,7 +423,10 @@ export class AuthService {
       }
     }
 
-    // Local Registration
+    // Local Registration — development only (P0)
+    if (process.env.NODE_ENV === 'production') {
+      throw new Error('Registration is unavailable right now. Please use email OTP sign-in.');
+    }
     const sessionToken = `sess_reg_${Date.now()}`;
     const goal = payload.daily_goal_questions || 50;
     const newUser: UserProfile = {
@@ -479,7 +500,10 @@ export class AuthService {
       return null;
     }
 
-    // Local / Dev fallback when Supabase OAuth is not configured
+    // Local / Dev fallback when Supabase OAuth is not configured — dev only (P0)
+    if (process.env.NODE_ENV === 'production') {
+      throw new Error('Google sign-in is not available yet.');
+    }
     const sessionToken = `sess_google_${Date.now()}`;
     const googleUser: UserProfile = {
       ...MOCK_PROFILES.student_free,
@@ -497,8 +521,11 @@ export class AuthService {
     return session;
   }
 
-  // 10. Instant Dev Role Switcher
+  // 10. Instant Dev Role Switcher — hard-disabled in production (P0)
   static switchDevRole(role: UserRole | 'guest'): AuthSession | null {
+    if (process.env.NODE_ENV === 'production') {
+      return role === 'guest' ? null : this.getClientSession();
+    }
     if (role === 'guest') {
       this.setClientSession(null);
       return null;
@@ -519,6 +546,10 @@ export class AuthService {
   static logout() {
     if (isSupabaseConfigured && supabase) {
       supabase.auth.signOut().catch(() => {});
+    }
+    // Clear the httpOnly signed-session cookie server-side (P0)
+    if (typeof window !== 'undefined') {
+      fetch('/api/auth/logout', { method: 'POST', keepalive: true }).catch(() => {});
     }
     this.setClientSession(null);
   }

@@ -6,11 +6,11 @@ const TEXTBOOKS_ROOT = path.resolve(process.cwd(), '..', 'aspirant-data', 'sourc
 
 export async function GET(request: NextRequest) {
   try {
-    // Require authenticated session in production so textbook PDFs cannot be scraped anonymously
+    // Require a server-verified session in production (P0: signed token, not cookies)
     if (process.env.NODE_ENV === 'production') {
-      const sessionToken = request.cookies.get('aspirant_session_token')?.value;
-      const cookieRole = request.cookies.get('aspirant_user_role')?.value;
-      if (!sessionToken || cookieRole === 'guest') {
+      const { getVerifiedSession } = await import('@/lib/session-token');
+      const session = await getVerifiedSession(request);
+      if (!session) {
         return NextResponse.json({ error: 'Sign in required to view reference PDFs' }, { status: 401 });
       }
     }

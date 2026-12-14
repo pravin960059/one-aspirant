@@ -426,10 +426,21 @@ export default function ProfilePage() {
                 </div>
               </div>
               <button
-                onClick={() => AuthService.switchDevRole(user?.role === 'student_pro' ? 'student_free' : 'student_pro')}
-                className="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 transition-all shadow-xs shrink-0"
+                // P0: role switching is a dev-only tool; in production this
+                // button is inert until Razorpay payments are implemented.
+                onClick={() => {
+                  if (process.env.NODE_ENV !== 'production') {
+                    AuthService.switchDevRole(user?.role === 'student_pro' ? 'student_free' : 'student_pro');
+                  }
+                }}
+                disabled={process.env.NODE_ENV === 'production' && user?.role !== 'student_pro'}
+                className="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 transition-all shadow-xs shrink-0 disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                {user?.role === 'student_pro' ? 'Switch to Free Tier' : 'Upgrade to Pro (₹99)'}
+                {user?.role === 'student_pro'
+                  ? 'Pro Pass Active'
+                  : process.env.NODE_ENV === 'production'
+                    ? 'Pro Pass — Activating Soon'
+                    : 'Upgrade to Pro (₹99)'}
               </button>
             </div>
 

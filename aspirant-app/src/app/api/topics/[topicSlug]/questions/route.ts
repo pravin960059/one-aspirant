@@ -15,20 +15,25 @@ export async function GET(
     // Server-Side Freemium Paywall Gate
     // --------------------------------------------------------------------------
     const isDevOrTest = process.env.NODE_ENV !== 'production';
-    const sessionToken = request.cookies.get('aspirant_session_token')?.value;
-    const userRole = request.cookies.get('aspirant_user_role')?.value || (isDevOrTest ? request.headers.get('x-aspirant-role') : null);
+    // P0: entitlement comes ONLY from the server-verified signed session.
+    // Role/pro_status cookies and demo tokens are never trusted in production.
+    const { getVerifiedSession, isProClaims } = await import('@/lib/session-token');
+    const session = await getVerifiedSession(request);
+    const devRole = isDevOrTest ? request.headers.get('x-aspirant-role') : null;
     const isInternalTest = isDevOrTest && request.headers.get('x-internal-test') === 'true';
 
     const isLoggedIn =
+      Boolean(session) ||
       isInternalTest ||
-      (Boolean(sessionToken) && userRole !== 'guest') ||
-      (isDevOrTest && Boolean(userRole) && userRole !== 'guest');
+      (isDevOrTest && Boolean(devRole) && devRole !== 'guest');
 
     const isProUser =
-      userRole === 'student_pro' ||
-      userRole === 'admin' ||
-      request.cookies.get('pro_status')?.value === 'active' ||
-      (isDevOrTest && (request.headers.get('x-pro-token') === 'demo_pro_active' || searchParams.get('pro_token') === 'demo_pro_active'));
+      isProClaims(session) ||
+      (isDevOrTest &&
+        (devRole === 'student_pro' ||
+          devRole === 'admin' ||
+          request.headers.get('x-pro-token') === 'demo_pro_active' ||
+          searchParams.get('pro_token') === 'demo_pro_active'));
 
     const requestedDifficulty = (searchParams.get('difficulty') || undefined) as DifficultyTier | undefined;
     const levelParam = searchParams.get('level');

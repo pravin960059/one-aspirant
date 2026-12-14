@@ -73,7 +73,7 @@ class LocalJsonAdapter implements IDatabaseAdapter {
   private userProfile: UserProfile = {
     id: 'local-aspirant-user',
     display_name: 'Civil Service Aspirant',
-    role: 'student_pro',
+    role: 'student_free',
     target_exam: 'TNPSC Group 4 / Group 2',
     preferred_language: 'ta',
     district: 'Chennai',
@@ -81,7 +81,7 @@ class LocalJsonAdapter implements IDatabaseAdapter {
     current_streak_days: 14,
     questions_solved_count: 38,
     accuracy_percentage: 84.2,
-    subscription_tier: 'pro',
+    subscription_tier: 'free',
     active_session_token: 'sess_local_adapter_token',
     weak_topics: ['polity-preamble', 'aptitude-compound-interest'],
     revision_due_count: 5

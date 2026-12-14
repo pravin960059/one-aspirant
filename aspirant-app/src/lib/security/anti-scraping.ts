@@ -56,12 +56,13 @@ export interface AntiScrapeValidationResult {
  * Checks for known scraper bot user-agents and headless browser indicators
  */
 export function checkBotFingerprint(request: NextRequest): AntiScrapeValidationResult {
-  // Test and internal development bypass via header, cookie, or test environment
+  // Test bypass via header/cookie/env — honoured ONLY outside production (P0).
   const isInternalBypass =
-    request.headers.get('x-internal-test') === 'true' ||
-    request.headers.get('x-bypass-bot-check') === 'true' ||
-    request.cookies.get('aspirant_internal_test')?.value === 'true' ||
-    process.env.INTERNAL_TEST_RUNNER === 'true';
+    process.env.NODE_ENV !== 'production' &&
+    (request.headers.get('x-internal-test') === 'true' ||
+      request.headers.get('x-bypass-bot-check') === 'true' ||
+      request.cookies.get('aspirant_internal_test')?.value === 'true' ||
+      process.env.INTERNAL_TEST_RUNNER === 'true');
 
   if (isInternalBypass) {
     return { allowed: true };

@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { OtpService } from '@/lib/otp-service';
 import { dbAdapter } from '@/lib/db-adapter';
+import { signSessionToken } from '@/lib/session-token';
 import { UserProfile, AuthSession } from '@/types';
-import crypto from 'crypto';
 
 export async function POST(req: NextRequest) {
   try {
@@ -20,17 +20,31 @@ export async function POST(req: NextRequest) {
     const cleanId = verification.identifier;
     const isEmail = cleanId.includes('@');
 
-    // Create or retrieve user profile
+    // P0: every OTP login starts as a FREE student. The local mock profile
+    // (previously role student_pro) must never silently grant Pro.
+    // Stable per-identifier identity + persisted profiles arrive in the
+    // identity/telemetry fix (next step).
     const existingProfile = await dbAdapter.getUserProfile();
-    const sessionToken = `sess_otp_${crypto.randomUUID()}`;
-
     const user: UserProfile = {
       ...existingProfile,
-      id: `usr_${crypto.randomBytes(8).toString('hex')}`,
+      id: existingProfile.id && existingProfile.id !== 'local-aspirant-user'
+        ? existingProfile.id
+        : `usr_${Buffer.from(cleanId).toString('hex').slice(0, 16)}`,
       email: isEmail ? cleanId : existingProfile.email,
       phone: !isEmail ? cleanId : existingProfile.phone,
-      active_session_token: sessionToken
+      role: 'student_free',
+      subscription_tier: 'free',
     };
+
+    // Server-signed session token (HMAC). This is the ONLY credential the
+    // middleware and API routes trust.
+    const sessionToken = await signSessionToken({
+      sub: user.id,
+      email: user.email,
+      role: 'student_free',
+      tier: 'free',
+    });
+    user.active_session_token = sessionToken;
 
     const session: AuthSession = {
       user,
@@ -43,15 +57,6 @@ export async function POST(req: NextRequest) {
       message: 'Authentication successful.',
       session,
       user
-    });
-
-    // Set secure HTTP cookie
-    response.cookies.set('aspirant_user_role', user.role || 'student_free', {
-      path: '/',
-      maxAge: 7 * 24 * 60 * 60,
-      httpOnly: false,
-      sameSite: 'lax',
-      secure: process.env.NODE_ENV === 'production'
     });
 
     response.cookies.set('aspirant_session_token', sessionToken, {

@@ -1,6 +1,9 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { checkBotFingerprint, checkQuestionRateLimit } from '@/lib/security/anti-scraping';
+import { verifySessionToken } from '@/lib/session-token';
+
+const IS_DEV = process.env.NODE_ENV !== 'production';
 
 // ------------------------------------------------------------------------------
 // In-Memory Global API Rate Limiter (Fallback baseline)
@@ -32,15 +35,17 @@ function checkGlobalRateLimit(ip: string): boolean {
   return true;
 }
 
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const isBypass =
-    request.headers.get('x-internal-test') === 'true' ||
-    request.cookies.get('aspirant_internal_test')?.value === 'true' ||
-    Boolean(request.headers.get('x-webhook-secret')) ||
-    pathname.startsWith('/api/webhooks/') ||
-    pathname.startsWith('/api/sync/') ||
-    process.env.INTERNAL_TEST_RUNNER === 'true';
+  // P0: bypass headers/cookies/env are honoured ONLY outside production.
+  // In production, the only exemptions are the webhook path (bot check only;
+  // the endpoint itself authenticates with its secret).
+  const isDevBypass =
+    IS_DEV &&
+    (request.headers.get('x-internal-test') === 'true' ||
+      request.cookies.get('aspirant_internal_test')?.value === 'true' ||
+      process.env.INTERNAL_TEST_RUNNER === 'true');
+  const isBypass = isDevBypass || pathname.startsWith('/api/webhooks/');
 
   const clientIp =
     request.headers.get('x-forwarded-for')?.split(',')[0].trim() ||
@@ -107,17 +112,17 @@ export function proxy(request: NextRequest) {
     }
   }
 
+  // Server-verified session (signed token). Role cookies are never trusted.
+  const verifiedSession = await verifySessionToken(request.cookies.get('aspirant_session_token')?.value);
+
   // 2. Protected Authenticated Student Routes (/mock-exams, /analytics, /profile, /scratchpad)
   const PROTECTED_STUDENT_ROUTES = ['/mock-exams', '/analytics', '/profile', '/scratchpad'];
   if (PROTECTED_STUDENT_ROUTES.some(route => pathname === route || pathname.startsWith(`${route}/`))) {
-    const sessionToken = request.cookies.get('aspirant_session_token')?.value;
     const cookieRole = request.cookies.get('aspirant_user_role')?.value;
-    const isDevOrTest = process.env.NODE_ENV !== 'production';
-    const isTestHeader = request.headers.get('x-internal-test') === 'true' && process.env.INTERNAL_TEST_RUNNER === 'true';
-    const isAuthenticated =
-      isTestHeader ||
-      (Boolean(sessionToken) && cookieRole !== 'guest') ||
-      (isDevOrTest && Boolean(cookieRole) && cookieRole !== 'guest');
+    // Dev-only legacy fallback for local test harnesses; never in production.
+    const devFallback =
+      IS_DEV && Boolean(cookieRole) && cookieRole !== 'guest' && request.headers.get('x-internal-test') === 'true';
+    const isAuthenticated = Boolean(verifiedSession) || devFallback;
 
     if (!isAuthenticated) {
       const loginUrl = new URL('/login', request.url);
@@ -129,11 +134,10 @@ export function proxy(request: NextRequest) {
 
   // 3. Role-Based Access Control (RBAC): Admin API Route Protection
   if (pathname.startsWith('/api/admin')) {
-    const sessionToken = request.cookies.get('aspirant_session_token')?.value;
-    const cookieRole = request.cookies.get('aspirant_user_role')?.value;
-    const isDevOrTest = process.env.NODE_ENV !== 'production' || isBypass;
-    const testHeaderRole = isDevOrTest ? request.headers.get('x-aspirant-role') : null;
-    const userRole = testHeaderRole || (sessionToken ? cookieRole : null);
+    // Production: role comes ONLY from the verified signed session.
+    // Dev-only: x-aspirant-role header may impersonate for local testing.
+    const devHeaderRole = IS_DEV ? request.headers.get('x-aspirant-role') : null;
+    const userRole = verifiedSession?.role || devHeaderRole || null;
 
     if (!userRole || userRole === 'guest') {
       return NextResponse.json(
@@ -151,11 +155,8 @@ export function proxy(request: NextRequest) {
 
   // 3. Role-Based Access Control (RBAC): Admin Frontend Route Protection
   if (pathname.startsWith('/admin')) {
-    const sessionToken = request.cookies.get('aspirant_session_token')?.value;
-    const cookieRole = request.cookies.get('aspirant_user_role')?.value;
-    const isDevOrTest = process.env.NODE_ENV !== 'production' || isBypass;
-    const testHeaderRole = isDevOrTest ? request.headers.get('x-aspirant-role') : null;
-    const userRole = testHeaderRole || (sessionToken || isDevOrTest ? cookieRole : null);
+    const devHeaderRole = IS_DEV ? request.headers.get('x-aspirant-role') : null;
+    const userRole = verifiedSession?.role || devHeaderRole || null;
 
     if (userRole !== 'admin') {
       const loginUrl = new URL('/login', request.url);
