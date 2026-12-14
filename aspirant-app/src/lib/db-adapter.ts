@@ -217,7 +217,19 @@ class LocalJsonAdapter implements IDatabaseAdapter {
   }
 
   async getQuestionById(id: string): Promise<Question | null> {
-    return this.questions.find(q => q.id === id) || null;
+    const local = this.questions.find(q => q.id === id);
+    if (local) return local;
+    // P3a: seed no longer ships to clients — resolve via API.
+    if (typeof window !== 'undefined') {
+      try {
+        const res = await fetch(`/api/questions/${encodeURIComponent(id)}`);
+        const json = await res.json();
+        if (json.success && json.data) return json.data as Question;
+      } catch {
+        // fall through
+      }
+    }
+    return null;
   }
 
   async saveQuestion(question: Question): Promise<Question> {
@@ -389,18 +401,7 @@ class LocalJsonAdapter implements IDatabaseAdapter {
     return this.userProfile;
   }
 
-  async getUserBookmarks(userId?: string): Promise<string[]> {
-    return Array.from(this.bookmarks);
-  }
-
-  async toggleBookmark(questionId: string, userId?: string): Promise<boolean> {
-    const isBookmarked = this.bookmarks.has(questionId);
-    if (isBookmarked) {
-      this.bookmarks.delete(questionId);
-    } else {
-      this.bookmarks.add(questionId);
-    }
-
+  private persistBookmarksLocally() {
     if (typeof window !== 'undefined') {
       try {
         localStorage.setItem('aspirant_bookmarks', JSON.stringify(Array.from(this.bookmarks)));
@@ -408,6 +409,51 @@ class LocalJsonAdapter implements IDatabaseAdapter {
         // ignore
       }
     }
+  }
+
+  async getUserBookmarks(userId?: string): Promise<string[]> {
+    // P3a: server-synced per user when signed in; localStorage fallback otherwise.
+    if (typeof window !== 'undefined') {
+      try {
+        const res = await fetch('/api/bookmarks');
+        const json = await res.json();
+        if (json.success && Array.isArray(json.bookmarks)) {
+          this.bookmarks = new Set(json.bookmarks);
+          this.persistBookmarksLocally();
+          return json.bookmarks;
+        }
+      } catch {
+        // fall through to local
+      }
+    }
+    return Array.from(this.bookmarks);
+  }
+
+  async toggleBookmark(questionId: string, userId?: string): Promise<boolean> {
+    if (typeof window !== 'undefined') {
+      try {
+        const res = await fetch('/api/bookmarks', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question_id: questionId }),
+        });
+        const json = await res.json();
+        if (json.success && Array.isArray(json.bookmarks)) {
+          this.bookmarks = new Set(json.bookmarks);
+          this.persistBookmarksLocally();
+          return Boolean(json.bookmarked);
+        }
+      } catch {
+        // fall through to local toggle
+      }
+    }
+    const isBookmarked = this.bookmarks.has(questionId);
+    if (isBookmarked) {
+      this.bookmarks.delete(questionId);
+    } else {
+      this.bookmarks.add(questionId);
+    }
+    this.persistBookmarksLocally();
     return !isBookmarked;
   }
 }

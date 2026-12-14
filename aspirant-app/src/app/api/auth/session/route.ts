@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { signSessionToken } from '@/lib/session-token';
+import { getOrCreateUserBySupabaseAuth } from '@/lib/user-identity';
 import { UserProfile, AuthSession } from '@/types';
 
 /**
@@ -32,37 +33,55 @@ export async function POST(req: NextRequest) {
     const userId: string = sbUser.id;
     const email: string | undefined = sbUser.email;
 
-    // Best-effort profile read (RLS: own row with the user's own token).
-    let role: UserProfile['role'] = 'student_free';
-    let tier: 'free' | 'pro' = 'free';
-    let displayName: string | undefined;
+    // P3a: stable identity — find/create the ONE profile for this person
+    // (by auth id or email) instead of minting a throwaway session.
+    let profile: UserProfile | null = null;
     try {
-      const profRes = await fetch(`${supabaseUrl}/rest/v1/user_profiles?id=eq.${userId}&select=role,subscription_tier,display_name`, {
-        headers: { apikey: anonKey, Authorization: `Bearer ${accessToken}` },
-      });
-      if (profRes.ok) {
-        const rows = await profRes.json();
-        const p = Array.isArray(rows) ? rows[0] : undefined;
-        if (p) {
-          if (p.role === 'admin' || p.role === 'student_pro' || p.role === 'student_free') role = p.role;
-          if (p.subscription_tier === 'pro' || role === 'admin' || role === 'student_pro') tier = 'pro';
-          displayName = p.display_name;
-        }
-      }
+      profile = await getOrCreateUserBySupabaseAuth(userId, email);
     } catch {
-      // Defaults above stand.
+      profile = null;
     }
 
-    const sessionToken = await signSessionToken({ sub: userId, email, role, tier });
+    let role: UserProfile['role'] = profile?.role ?? 'student_free';
+    let tier: 'free' | 'pro' = profile?.subscription_tier ?? 'free';
+    if (!profile) {
+      // Service client unavailable (dev): own-row REST read with user token.
+      try {
+        const profRes = await fetch(`${supabaseUrl}/rest/v1/user_profiles?id=eq.${userId}&select=role,subscription_tier,display_name`, {
+          headers: { apikey: anonKey, Authorization: `Bearer ${accessToken}` },
+        });
+        if (profRes.ok) {
+          const rows = await profRes.json();
+          const p = Array.isArray(rows) ? rows[0] : undefined;
+          if (p) {
+            if (p.role === 'admin' || p.role === 'student_pro' || p.role === 'student_free') role = p.role;
+            if (p.subscription_tier === 'pro' || role === 'admin' || role === 'student_pro') tier = 'pro';
+          }
+        }
+      } catch {
+        // Defaults above stand.
+      }
+    }
 
-    const user: UserProfile = {
-      id: userId,
-      email,
-      display_name: displayName ?? email?.split('@')[0],
-      role,
-      subscription_tier: tier,
-      active_session_token: sessionToken,
-    } as UserProfile;
+    const subjectId = profile?.id ?? userId;
+    const sessionToken = await signSessionToken({ sub: subjectId, email, role, tier });
+
+    const user: UserProfile = profile
+      ? { ...profile, active_session_token: sessionToken }
+      : ({
+          id: subjectId,
+          email,
+          display_name: email?.split('@')[0] || 'Aspirant',
+          role,
+          subscription_tier: tier,
+          target_exam: 'TNPSC Group 4',
+          preferred_language: 'en',
+          daily_goal_questions: 50,
+          current_streak_days: 0,
+          questions_solved_count: 0,
+          accuracy_percentage: 0,
+          active_session_token: sessionToken,
+        } as UserProfile);
 
     const session: AuthSession = {
       user,

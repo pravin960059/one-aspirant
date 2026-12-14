@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { OtpService } from '@/lib/otp-service';
-import { dbAdapter } from '@/lib/db-adapter.server';
+import { getOrCreateUserByIdentifier } from '@/lib/user-identity';
 import { signSessionToken } from '@/lib/session-token';
 import { UserProfile, AuthSession } from '@/types';
 
@@ -20,29 +20,52 @@ export async function POST(req: NextRequest) {
     const cleanId = verification.identifier;
     const isEmail = cleanId.includes('@');
 
-    // P0: every OTP login starts as a FREE student. The local mock profile
-    // (previously role student_pro) must never silently grant Pro.
-    // Stable per-identifier identity + persisted profiles arrive in the
-    // identity/telemetry fix (next step).
-    const existingProfile = await dbAdapter.getUserProfile();
-    const user: UserProfile = {
-      ...existingProfile,
-      id: existingProfile.id && existingProfile.id !== 'local-aspirant-user'
-        ? existingProfile.id
-        : `usr_${Buffer.from(cleanId).toString('hex').slice(0, 16)}`,
-      email: isEmail ? cleanId : existingProfile.email,
-      phone: !isEmail ? cleanId : existingProfile.phone,
-      role: 'student_free',
-      subscription_tier: 'free',
-    };
+    // P3a: stable identity — one persisted profile per email/phone, so
+    // progress/bookmarks accumulate across logins and devices. New users
+    // start FREE (never the old mock Pro profile). If the database is not
+    // configured (local dev only), fall back to a deterministic dev id.
+    let user: UserProfile | null = null;
+    try {
+      user = await getOrCreateUserByIdentifier(cleanId, isEmail);
+    } catch (dbErr: any) {
+      if (process.env.NODE_ENV === 'production') {
+        return NextResponse.json(
+          { success: false, error: 'Could not establish your account. Please try again.' },
+          { status: 503 }
+        );
+      }
+      console.warn('[OTP verify] DB identity unavailable, dev fallback:', dbErr?.message);
+    }
+    if (!user) {
+      if (process.env.NODE_ENV === 'production') {
+        return NextResponse.json(
+          { success: false, error: 'Sign-in service is unavailable right now.' },
+          { status: 503 }
+        );
+      }
+      user = {
+        id: `usr_${Buffer.from(cleanId).toString('hex').slice(0, 16)}`,
+        email: isEmail ? cleanId : undefined,
+        phone: !isEmail ? cleanId : undefined,
+        display_name: isEmail ? cleanId.split('@')[0] : 'Aspirant',
+        role: 'student_free',
+        subscription_tier: 'free',
+        target_exam: 'TNPSC Group 4',
+        preferred_language: 'en',
+        daily_goal_questions: 50,
+        current_streak_days: 0,
+        questions_solved_count: 0,
+        accuracy_percentage: 0,
+      };
+    }
 
     // Server-signed session token (HMAC). This is the ONLY credential the
     // middleware and API routes trust.
     const sessionToken = await signSessionToken({
       sub: user.id,
       email: user.email,
-      role: 'student_free',
-      tier: 'free',
+      role: user.role,
+      tier: user.subscription_tier,
     });
     user.active_session_token = sessionToken;
 
