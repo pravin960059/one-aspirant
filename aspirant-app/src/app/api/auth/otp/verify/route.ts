@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { OtpService } from '@/lib/otp-service';
-import { dbAdapter } from '@/lib/db-adapter';
+import { dbAdapter } from '@/lib/db-adapter.server';
 import { signSessionToken } from '@/lib/session-token';
 import { UserProfile, AuthSession } from '@/types';
 

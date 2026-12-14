@@ -49,7 +49,6 @@ import {
   Question,
   TestHubLevel
 } from '@/types';
-import seedData from '@/data/seed-data.json';
 import { MathView } from '@/components/MathView';
 import { MatchQuestionView } from '@/components/MatchQuestionView';
 import { DiagramLightbox } from '@/components/DiagramLightbox';
@@ -116,55 +115,65 @@ export default function W3PrepMainPage({ initialTopicSlug }: { initialTopicSlug?
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  // Data States (Phase 1: Indian Polity only)
-  const [subjects, setSubjects] = useState<Subject[]>(
-    ((seedData.subjects || []) as Subject[]).filter(s => PHASE_1_SUBJECT_SLUGS.includes(s.slug))
-  );
+  // Data States (Phase 1: Indian Polity only) — loaded via API (P1b: no client seed)
+  const [subjects, setSubjects] = useState<Subject[]>([]);
   const [selectedSubject, setSelectedSubject] = useState<string>('polity');
-  const [topics, setTopics] = useState<SyllabusTopic[]>(
-    ((seedData.topics || []) as SyllabusTopic[]).filter(t => t.subject_id === 'a236603c-9b0b-5cd9-a958-0463231e4a88')
-  );
+  const [topics, setTopics] = useState<SyllabusTopic[]>([]);
   const [selectedTopic, setSelectedTopic] = useState<string>(initialTopicSlug || 'polity-preamble');
   const [pillarsTa, setPillarsTa] = useState<TopicStudyPillars | null>(null);
   const [pillarsEn, setPillarsEn] = useState<TopicStudyPillars | null>(null);
 
-  // Sync topics when selectedSubject changes
+  // Sync topics when selectedSubject changes (via API, P1b)
   useEffect(() => {
-    const subj = subjects.find(s => s.slug === selectedSubject);
-    if (subj) {
-      const allT = (seedData.topics || []) as SyllabusTopic[];
-      const filtered = allT.filter(t => t.subject_id === subj.id);
-      setTopics(filtered);
-      if (filtered.length > 0 && !filtered.some(t => t.topic_slug === selectedTopic)) {
-        setSelectedTopic(filtered[0].topic_slug);
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch(`/api/subjects/${selectedSubject}/topics`);
+        const json = await res.json();
+        if (cancelled || !json.success || !json.data) return;
+        const filtered = json.data as SyllabusTopic[];
+        setTopics(filtered);
+        if (filtered.length > 0 && !filtered.some(t => t.topic_slug === selectedTopic)) {
+          setSelectedTopic(filtered[0].topic_slug);
+        }
+      } catch {
+        // Keep previous topics on failure.
       }
-    }
-  }, [selectedSubject, subjects]);
+    })();
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedSubject]);
 
-  // Support initialTopicSlug from dynamic route
+  // Support initialTopicSlug from dynamic route (via API, P1b)
   useEffect(() => {
-    if (initialTopicSlug) {
-      const allTopics = (seedData.topics || []) as SyllabusTopic[];
-      const matched = allTopics.find(t => t.topic_slug === initialTopicSlug);
-      if (matched) {
-        const subj = seedData.subjects?.find(s => s.id === matched.subject_id);
-        if (subj) setSelectedSubject(subj.slug);
+    if (!initialTopicSlug) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch(`/api/topics/${initialTopicSlug}`);
+        const json = await res.json();
+        if (cancelled || !json.success) return;
+        const topic = json.data?.topic as SyllabusTopic | undefined;
+        if (topic) {
+          const subj = subjects.find(s => s.id === topic.subject_id);
+          if (subj) setSelectedSubject(subj.slug);
+        }
         setSelectedTopic(initialTopicSlug);
+      } catch {
+        // ignore
       }
-    }
-  }, [initialTopicSlug]);
+    })();
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialTopicSlug, subjects]);
 
   // 5 Pillars active section state (Default to 'approach' or 'notes')
   const [activePillarTab, setActivePillarTab] = useState<'notes' | 'approach' | 'sources' | 'concepts' | 'practice'>('approach');
   const [testLevelFilter, setTestLevelFilter] = useState<TestHubLevel | 'all'>('all');
 
   // Question & Attempt States
-  const [questions, setQuestions] = useState<Question[]>(() => {
-    const allQ = (seedData.questions || []) as Question[];
-    const targetSlug = initialTopicSlug || 'polity-preamble';
-    const filtered = allQ.filter(q => q.topic_slug === targetSlug);
-    return filtered.length > 0 ? filtered : allQ.slice(0, 5);
-  });
+  // Questions load via /api/topics/[slug]/questions + IndexedDB cache (P1b)
+  const [questions, setQuestions] = useState<Question[]>([]);
   const [activeQuestionIdx, setActiveQuestionIdx] = useState<number>(0);
   const [pendingOption, setPendingOption] = useState<'A' | 'B' | 'C' | 'D' | 'E' | null>(null);
   const [selectedOption, setSelectedOption] = useState<'A' | 'B' | 'C' | 'D' | 'E' | null>(null);
@@ -541,6 +550,19 @@ export default function W3PrepMainPage({ initialTopicSlug }: { initialTopicSlug?
     );
     return !hasNotes;
   }, [pillarsTa, pillarsEn]);
+
+  // Resolve a topic's subject via API (P1b: no client seed lookup)
+  const resolveTopicSubject = async (slug: string) => {
+    try {
+      const res = await fetch(`/api/topics/${slug}`);
+      const json = await res.json();
+      const topic = json?.data?.topic;
+      const subj = topic ? subjects.find(s => s.id === topic.subject_id) : undefined;
+      if (subj) setSelectedSubject(subj.slug);
+    } catch {
+      // ignore
+    }
+  };
 
   // Helper to handle pillar tab selection
   const handleTabClick = (tabId: 'notes' | 'approach' | 'sources' | 'concepts' | 'practice') => {
@@ -1612,20 +1634,12 @@ export default function W3PrepMainPage({ initialTopicSlug }: { initialTopicSlug?
         onClose={() => setIsSearchModalOpen(false)}
         langMode={langMode}
         onSelectTopic={(slug) => {
-          const match = seedData.topics.find((t: any) => t.topic_slug === slug);
-          if (match) {
-            const subj = seedData.subjects.find((s: any) => s.id === match.subject_id);
-            if (subj) setSelectedSubject(subj.slug);
-          }
+          void resolveTopicSubject(slug);
           setSelectedTopic(slug);
           setActivePillarTab('approach');
         }}
         onSelectQuestion={(slug, qId) => {
-          const match = seedData.topics.find((t: any) => t.topic_slug === slug);
-          if (match) {
-            const subj = seedData.subjects.find((s: any) => s.id === match.subject_id);
-            if (subj) setSelectedSubject(subj.slug);
-          }
+          void resolveTopicSubject(slug);
           setSelectedTopic(slug);
           setActivePillarTab('practice');
           const idx = questions.findIndex(q => q.id === qId);
@@ -1634,11 +1648,7 @@ export default function W3PrepMainPage({ initialTopicSlug }: { initialTopicSlug?
           }
         }}
         onSelectConcept={(slug) => {
-          const match = seedData.topics.find((t: any) => t.topic_slug === slug);
-          if (match) {
-            const subj = seedData.subjects.find((s: any) => s.id === match.subject_id);
-            if (subj) setSelectedSubject(subj.slug);
-          }
+          void resolveTopicSubject(slug);
           setSelectedTopic(slug);
           setActivePillarTab('concepts');
         }}

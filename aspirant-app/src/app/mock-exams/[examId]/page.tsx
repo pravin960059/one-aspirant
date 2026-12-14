@@ -71,10 +71,25 @@ function LiveMockExamSimulatorContent() {
   useEffect(() => {
     async function loadExam() {
       setLoading(true);
-      const [meta, qList] = await Promise.all([
-        dbAdapter.getMockExamById(examId),
-        dbAdapter.getMockExamQuestions(examId)
-      ]);
+      // P1b: papers are served by the server API (seed no longer ships to clients)
+      let meta = null;
+      let qList: any[] = [];
+      try {
+        const res = await fetch(`/api/mock-exams/${examId}/questions`);
+        const json = await res.json();
+        if (json.success && json.data) {
+          meta = json.data.meta;
+          qList = json.data.questions || [];
+        }
+      } catch {
+        // fall through to local adapter below
+      }
+      if (!meta) {
+        [meta, qList] = await Promise.all([
+          dbAdapter.getMockExamById(examId),
+          dbAdapter.getMockExamQuestions(examId)
+        ]);
+      }
 
       if (meta) {
         setExam(meta);

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { dbAdapter } from '@/lib/db-adapter';
+import { dbAdapter } from '@/lib/db-adapter.server';
 import { DifficultyTier, TestHubLevel } from '@/types';
 import { encryptPayload } from '@/lib/payload-crypto';
 

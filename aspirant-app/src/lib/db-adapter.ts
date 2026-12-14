@@ -16,8 +16,10 @@ import {
   QuestionReport,
   MockExamMeta
 } from '@/types';
-import seedData from '@/data/seed-data.json';
-import g4_2022_data from '@/data/tnpsc_g4_2022_questions.json';
+// P1b: CLIENT-SAFE adapter. The seed question bank (826 questions with
+// answers) must never be bundled into browser JS. Server routes use
+// '@/lib/db-adapter.server', which loads the seed server-side only.
+// This client adapter works from Supabase + localStorage customs only.
 import { MOCK_EXAMS_CATALOG, INITIAL_QUESTION_REPORTS } from '@/data/mock-exams-data';
 import { supabase, isSupabaseConfigured } from './supabase';
 
@@ -61,9 +63,10 @@ export interface IDatabaseAdapter {
 // Local JSON / Offline Adapter (Runs 100% locally out-of-the-box)
 // ------------------------------------------------------------------------------
 class LocalJsonAdapter implements IDatabaseAdapter {
-  private subjects: Subject[] = (seedData.subjects || []) as Subject[];
-  private topics: SyllabusTopic[] = (seedData.topics || []) as SyllabusTopic[];
-  private pillars: TopicStudyPillars[] = (seedData.pillars || []) as TopicStudyPillars[];
+  // No bundled seed on the client (P1b) — populated from localStorage customs.
+  private subjects: Subject[] = [];
+  private topics: SyllabusTopic[] = [];
+  private pillars: TopicStudyPillars[] = [];
   private questions: Question[] = [];
   private reports: QuestionReport[] = [...INITIAL_QUESTION_REPORTS];
   private mockExams: MockExamMeta[] = [...MOCK_EXAMS_CATALOG];
@@ -88,10 +91,8 @@ class LocalJsonAdapter implements IDatabaseAdapter {
   };
 
   constructor() {
-    // Combine 2024 and 2022 initial questions
-    const q2024 = (seedData.questions || []) as Question[];
-    const q2022 = (g4_2022_data || []) as Question[];
-    this.questions = [...q2024, ...q2022];
+    // Client adapter starts empty (P1b); server adapter preloads the seed.
+    this.questions = [];
 
     if (typeof window !== 'undefined') {
       try {

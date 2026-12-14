@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { dbAdapter } from '@/lib/db-adapter';
+import { dbAdapter } from '@/lib/db-adapter.server';
 
 export async function GET(
   request: NextRequest,

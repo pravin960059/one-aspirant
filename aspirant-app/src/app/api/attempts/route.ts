@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { dbAdapter } from '@/lib/db-adapter';
+import { dbAdapter } from '@/lib/db-adapter.server';
 import { getVerifiedSession } from '@/lib/session-token';
 
 export async function POST(request: NextRequest) {

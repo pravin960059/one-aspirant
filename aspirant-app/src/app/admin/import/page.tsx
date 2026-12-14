@@ -300,21 +300,19 @@ export default function AdminBulkImporterPage() {
 
   // 1-Click Import pre-packaged paper
   const handlePrePackagedImport = async (paperId: string) => {
-    if (paperId === 'g4_2022') {
-      try {
-        const res = await import('@/data/tnpsc_g4_2022_questions.json');
-        handleExecuteImport(res.default || res);
-      } catch (e: any) {
-        alert('Failed to load pre-packaged file: ' + e.message);
+    // P1b: seed papers are fetched from the admin-only API, never bundled.
+    try {
+      const res = await fetch('/api/admin/seed');
+      const json = await res.json();
+      if (!json.success) throw new Error(json.error || 'Seed request failed');
+      if (paperId === 'g4_2022') {
+        handleExecuteImport(json.data.g4_2022 || []);
+      } else {
+        alert(`Paper ${paperId} is already in the database seed! Re-importing will refresh its schema.`);
+        handleExecuteImport(json.data.seedQuestions || []);
       }
-    } else {
-      alert(`Paper ${paperId} is already in the database seed! Re-importing will refresh its schema.`);
-      try {
-        const res = await import('@/data/seed-data.json');
-        handleExecuteImport(res.questions || []);
-      } catch (e: any) {
-        alert('Failed to load seed questions: ' + e.message);
-      }
+    } catch (e: any) {
+      alert('Failed to load pre-packaged file: ' + e.message);
     }
   };
 
